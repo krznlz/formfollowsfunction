@@ -10,7 +10,7 @@ function createPages(template, filename, chunks) {
 
 const htmlPages = [
   createPages('./src/index.html', './index.html', ['index']),
-  createPages('./src/pages/brief.html', './brief.html', ['index','brief'])
+  createPages('./src/pages/brief.html', './brief.html', ['brief'])
 ]
 
 module.exports = htmlPages

@@ -1,11 +1,11 @@
 import React from 'react';
 
 const navigation = [
-  { label: 'Главная', href: './' },
-  { label: 'Услуги', href: './#services' },
-  { label: 'Команда', href: './#team' },
-  { label: 'Проекты', href: './#projects' },
-  { label: 'История и опыт', href: './#about' },
+  { label: 'Главная', href: './index.html' },
+  { label: 'Услуги', href: './index.html#services' },
+  { label: 'Команда', href: './index.html#partners' },
+  { label: 'Проекты', href: './index.html#case-alfa' },
+  { label: 'История и опыт', href: './index.html#history' },
 ];
 
 export default function BriefHeader({ menuOpen, onToggleMenu, onCloseMenu, onGoToBrief }) {

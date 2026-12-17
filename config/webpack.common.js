@@ -37,24 +37,24 @@ module.exports = {
         loader: 'html-loader'
       },
       {
-        test: /\.(png|jpg|jpeg|gif|svg)$/i,
+        test: /\.(png|jpg|jpeg|gif|svg|webp)$/i,
         type: 'asset/resource',
         generator: {
-          filename: 'images/[hash][ext][query]'
+          filename: 'images/[name][ext][query]'
         }
       },
       {
-        test: /\.(ttf|otf|woff|woff2)$/i,
+        test: /(?:\.(ttf|otf|woff|woff2)|OFL\.txt)$/i,
         type: 'asset/resource',
         generator: {
-          filename: 'fonts/[hash][ext][query]'
+          filename: 'fonts/[name][ext][query]'
         }
       }
     ]
   },
   plugins: [new MiniCssExtractPlugin(), ...htmlPages],
   optimization: {
-    minimizer: [new CssMinimizerPlugin()]
+    minimizer: ['...', new CssMinimizerPlugin()]
   },
   resolve: {
     fallback: {
