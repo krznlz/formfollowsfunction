@@ -1,5 +1,4 @@
 const hero = document.querySelector('.hero')
-const mast = document.querySelector('.mast')
 const stage = hero.querySelector('.hero-stage')
 const wordmark = hero.querySelector('.hero-wordmark')
 const buttons = [...hero.querySelectorAll('[data-lang]')]
@@ -9,14 +8,15 @@ let english = false, frame = 0
 const board = hero.querySelector('.hero-board')
 const fold = hero.querySelector('.hero-fold')
 const mask = fold.getContext('2d')
-let lastReveal = -1
+let lastReveal = -1, lastFold = -1
 
 // Retain the original two-module fold between the two exact vector end frames.
 // The diagonal changes which side of the silhouette carries the photograph.
-function drawFold(reveal) {
-  if (!mask || reveal === lastReveal) return
+function drawFold(reveal, proportion) {
+  if (!mask || (reveal === lastReveal && proportion === lastFold)) return
   lastReveal = reveal
-  const moving = reveal > 0 && reveal < 1
+  lastFold = proportion
+  const moving = (reveal > 0 && reveal < 1) || (proportion > 0 && proportion < 1)
   hero.classList.toggle('is-folding', moving)
   fold.hidden = !moving
   if (!moving) {
@@ -28,7 +28,6 @@ function drawFold(reveal) {
   const width = stage.clientWidth, height = stage.clientHeight
   const dpr = Math.min(window.devicePixelRatio || 1, 2, 3360 / Math.max(width, height))
   const panel = {x:box.left - rect.left, y:box.top - rect.top, w:box.width, h:box.height}
-  const proportion = Math.sin(Math.PI * reveal) ** 2
   if (fold.width !== Math.round(width * dpr) || fold.height !== Math.round(height * dpr)) {
     fold.width = Math.round(width * dpr)
     fold.height = Math.round(height * dpr)
@@ -45,7 +44,7 @@ function drawFold(reveal) {
 
   const point = (x, y) => [panel.x + x * panel.w / 1360, panel.y + y * panel.h / 685.191]
   const mirror = Math.cos(Math.PI * proportion)
-  const left = (x, y) => point(342.38 + x * mirror, 342.597 + y)
+  const left = (x, y) => point(342.38 - 2.38 * proportion + x * mirror * (1 - .00695 * proportion), 342.597 + y)
   mask.moveTo(...left(-342.38, 0))
   mask.bezierCurveTo(...left(-342.38, -189.21), ...left(-189.09, -342.597), ...left(0, -342.597))
   mask.bezierCurveTo(...left(189.09, -342.597), ...left(342.38, -189.21), ...left(342.38, 0))
@@ -55,7 +54,7 @@ function drawFold(reveal) {
 
   const angle = -Math.PI * proportion / 2
   const cos = Math.cos(angle), sin = Math.sin(angle)
-  const right = (x, y) => point(1017.62 + x * cos - y * sin, 342.597 + x * sin + y * cos)
+  const right = (x, y) => point(1017.62 + 2.38 * proportion + (x * cos - y * sin) * (1 - .0076 * proportion), 342.597 + x * sin + y * cos)
   mask.moveTo(...right(0, -342.597))
   mask.bezierCurveTo(...right(189.09, -342.597), ...right(342.38, -189.21), ...right(342.38, 0))
   mask.bezierCurveTo(...right(342.38, 189.21), ...right(189.09, 342.594), ...right(0, 342.594))
@@ -74,18 +73,26 @@ function language(value) {
   buttons.forEach(button => button.setAttribute('aria-pressed', String((button.dataset.lang === 'en') === value)))
 }
 
+function ramp(a, b, p) {
+  const x = Math.max(0, Math.min(1, (p-a)/(b-a)))
+  return x*x*(3-2*x)
+}
+
 function paint() {
   frame = 0
   const rect = hero.getBoundingClientRect()
   const travel = rect.height - stage.offsetHeight
   const p = reduce.matches || travel < 1 ? Number(english) : Math.min(1, Math.max(0, -rect.top / travel))
-  const t = Math.min(1, Math.max(0, (p - .14) / .70))
-  const reveal = t * t * (3 - 2 * t)
-  drawFold(reveal)
-  hero.style.setProperty('--reveal', reveal)
+  // RU window → RU white → FF white → FF window. Hold every composition still.
+  const enter = ramp(.07, .27, p)
+  const turn = ramp(.39, .61, p)
+  const exit = ramp(.73, .93, p)
+  const reveal = enter - exit
   if (english !== (p >= .5)) language(p >= .5)
-  mast.classList.toggle('over-hero', rect.bottom >= mast.offsetHeight)
-  mast.classList.toggle('on-photo', english && rect.bottom >= mast.offsetHeight)
+  hero.style.setProperty('--turn', turn)
+  hero.style.setProperty('--reveal', reveal)
+  hero.style.setProperty('--copy', ramp(.19,.28,p) - ramp(.37,.45,p) + ramp(.86,.95,p))
+  drawFold(reveal, turn)
 }
 
 function schedule() {

@@ -227,7 +227,7 @@ body:has(dialog[open]) {overflow:hidden}
 .map-pins {position:absolute; inset:0; padding:0; border:0; margin:0; min-width:0}
 .map-pins label {
   position:absolute; display:block; cursor:pointer; pointer-events:auto;
-  color:var(--white); font-size:clamp(1rem,1.67vw,2rem); font-variant-numeric:tabular-nums;
+  color:var(--white); font:400 clamp(1rem,1.666667vw,2rem)/normal var(--sans); letter-spacing:0;
 }
 .map-pins label:nth-child(1) {left:58.7%; top:61.65%; width:6.98%; height:18.47%}
 .map-pins label:nth-child(2) {right:43.07%; top:67.64%; width:8.54%; height:12.23%}
@@ -239,7 +239,7 @@ body:has(dialog[open]) {overflow:hidden}
   left:0; bottom:0; translate:-50% 50%;
   background: url(../assets/map-dot.svg) center/contain no-repeat;
 }
-.map-pins label:has(input:checked)::before {background:currentColor; mask:url(../assets/window-ru.svg) left center / 198.5% 100% no-repeat}
+.map-pins label:has(input:checked)::before {width:10px; height:10px; background:white}
 .map-pins label:nth-child(2)::before {left:100%}
 .map-leader {width:100%; height:100%; filter:brightness(0) invert(1); pointer-events:none}
 .map-pins span {
@@ -258,25 +258,32 @@ body:has(dialog[open]) {overflow:hidden}
 .map-pins:has([value="sochi"]:checked) .map-focus {left:21.09%; top:79.12%}
 .is-instant .map-focus {transition:none}
 .fz-geo-intro {
-  position:absolute; top:40%; left:50%; transform:translate(-50%,-50%);
-  width:64%; max-width:55ch; text-wrap:balance; text-align:center;
-  font:500 clamp(1.125rem,2.08vw,2.75rem)/1.18 var(--sans); letter-spacing:-.035em;
+  position:absolute; top:36.416667%; left:50.14%; transform:translate(-50%,-50%);
+  width:64.166667%; text-align:center;
+  font:var(--lead); letter-spacing:-.02em;
 }
 .map-caption {
-  position:absolute; top:90%; left:50%; translate:-50% 0; width:max-content;
-  font:500 12px/16px var(--sans); letter-spacing:.44px; font-variant-numeric:tabular-nums;
+  position:absolute; top:89.176667%; left:58.7%; translate:-50% 0; width:max-content; text-align:center;
+  font:var(--caption); letter-spacing:-.02em;
 }
 .map-caption span {display:none}
 .fz-geo-atlas:has(input[value="ulan"]:checked) .map-caption span:nth-child(1),
 .fz-geo-atlas:has(input[value="irkutsk"]:checked) .map-caption span:nth-child(2),
 .fz-geo-atlas:has(input[value="vladivostok"]:checked) .map-caption span:nth-child(3),
 .fz-geo-atlas:has(input[value="sochi"]:checked) .map-caption span:nth-child(4) {display:block}
+@media(min-width:901px) {
+  .fz-geo-atlas:has(input[value="irkutsk"]:checked) .map-caption {left:56.93%}
+  .fz-geo-atlas:has(input[value="vladivostok"]:checked) .map-caption {left:74.64%; top:92.91%}
+  .fz-geo-atlas:has(input[value="sochi"]:checked) .map-caption {left:21.09%}
+}
 @media(max-width:900px) {
+  .map-caption {left:50%; top:92%}
+  .fz-geo-intro br {display:none}
   .map-field {width:132%; left:-16%}
   .fz-geo-intro {width:77%; top:36%}
 }
 @media(max-width:620px) {
-  .fz-geo-atlas {padding:68px 0 64px}
+  .fz-geo-atlas {padding:120px 0 72px}
   .map-field {width:144%; left:-22%}
   .fz-geo-intro {width:calc(100% - 40px); top:24%}
   .map-pins label::before {width:8px; height:8px}
@@ -286,6 +293,6 @@ body:has(dialog[open]) {overflow:hidden}
   .map-pins span {font-size:.875rem}
 }
 @media(max-width:430px) {
-  .fz-geo-atlas {padding-top:116px}
+  .fz-geo-atlas {padding-top:156px}
   .fz-geo-intro {top:22%; text-wrap:pretty}
 }

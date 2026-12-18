@@ -1,24 +1,26 @@
 /* Type, figures and the two scroll sequences from the 1440 layout. */
-.clients {padding:clamp(44px,4.72vw,100px) var(--gutter) clamp(56px,8.05vw,156px)}
-.rubric,.cap-head h2,.method-subject,.fz-partners h2 {display:flex; align-items:flex-start; gap:16px}
+.clients {padding:4.722222vw var(--gutter) 9.305556vw}
+.rubric,.cap-head h2,.method-subject,.fz-partners h2 {
+  display:flex; align-items:flex-start; gap:16px; font:var(--rubric); letter-spacing:-.02em;
+}
+.rubric {gap:12px}
 .rubric::before,.cap-head h2::before,.method-subject::before,.fz-partners h2::before {
   content:""; flex:none; width:16px; height:16px;
 }
 .rubric::before {background:currentColor; margin-top:3px}
-.clients h2 {
-  font:600 clamp(1.875rem,6.111vw,9rem)/1.093 var(--sans); letter-spacing:-.02em;
-  margin:4.44vw 0; text-indent:11.94vw;
-}
+.clients h2,.fz-method h2 {font:var(--display); letter-spacing:-.02em; text-indent:11.944444vw}
+.clients h2 {margin:4.444444vw 0 4.513889vw}
 .clients-notes {display:grid; grid-template-columns:var(--columns); gap:var(--gap); align-items:start}
-.clients-notes p {grid-column:6/10; max-width:384px}
-.rule-link {grid-column:10/-1; justify-self:end; text-decoration:underline; text-underline-offset:.32em}
+.clients-notes p {grid-column:6/10; max-width:24em; letter-spacing:-.02em}
+.rule-link {grid-column:10/-1; justify-self:end; font:var(--rubric); letter-spacing:-.025em; text-decoration:underline; text-underline-offset:.32em}
 .rule-link:hover {text-decoration-thickness:2px}
 .method-subject::before {background:url(../assets/marker-pre.svg) center/contain no-repeat}
-.method-prose {max-width:27.22em}
+.method-prose {max-width:30.625em; font:var(--body); letter-spacing:-.02em}
+.method-prose p + p {margin-top:16px}
 .method-subject {max-width:none}
-.fz-method-link {margin:0}
+.method-prose .fz-method-link {margin-top:24px; min-height:0; font:var(--caption); letter-spacing:-.02em}
 @media(min-width:950px) {
-  .fz-method {padding-block:4.17vw 5vw; min-height:max(56.39vw,calc(100svh - var(--mast-height)))}
+  .fz-method {padding-block:4.444444vw 14.722222vw; min-height:56.666667vw; align-content:start; gap:12.5vw}
 }
 @media(max-width:760px) {
   .clients h2 {text-indent:0; margin:40px 0; font-size:clamp(1.875rem,9vw,4rem)}
@@ -31,119 +33,118 @@
 .capabilities {background:var(--paper)}
 .cap-stage {padding:48px var(--gutter)}
 .cap-head {display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between}
-.cap-head h2 {font:var(--body); letter-spacing:-.025em}
 .cap-head h2::before {margin:3px 1px 0 3px; transform:rotate(45deg); background:var(--ink)}
 .cap-index {display:flex}
-.cap-index a {display:grid; place-items:center; width:44px; height:44px; font-size:14px; letter-spacing:-.025em; font-variant-numeric:tabular-nums}
+.cap-index a {display:grid; place-items:center; width:44px; height:44px; font-size:14px; line-height:16px; letter-spacing:-.025em}
 .cap-entry {display:grid; grid-template-columns:1fr 1fr; gap:24px; padding-block:40px}
 .cap-note {grid-column:2; grid-row:1}
 .cap-note h3 {font:var(--heading); font-size:4.44vw; line-height:1.01; letter-spacing:-.02em}
-.cap-note p {margin-top:28px; max-width:24.28em}
+.cap-note p {margin-top:28px; max-width:27.3125em; letter-spacing:-.02em}
 .cap-plate {grid-column:1; grid-row:1}
 .cap-window {overflow:hidden; aspect-ratio:16/9}
 .cap-window img {width:100%; height:100%; object-fit:cover}
-.cap-plate figcaption {margin-top:8px; color:var(--graphite); font-size:12px; line-height:16px; letter-spacing:-.016em}
-.scrub {height:calc(100svh - var(--mast-height) + clamp(1440px,232svh,3100px))}
+.cap-plate figcaption {margin-top:8px; color:var(--graphite); font:var(--caption); letter-spacing:-.02em}
+.scrub {height:calc(100svh + clamp(2040px,360svh,4600px))}
 .scrub .cap-stage {
-  --axis:57.57%;
+  --axis:57.572254%;
   --cell:clamp(26px,3.05556vw,44px);
-  position:sticky; top:var(--mast-height); height:calc(100svh - var(--mast-height));
+  position:sticky; top:0; height:100svh;
   overflow:clip; container-type:size; padding:0;
 }
-.scrub .cap-head h2 {position:absolute; left:var(--gutter); top:9.25%}
+.scrub .cap-head h2 {position:absolute; left:var(--gutter); top:max(76px,9.248555%); opacity:var(--label,1)}
 .scrub .cap-rule {position:absolute; top:var(--axis); left:0; width:100%; height:1px; background:var(--graphite)}
 .scrub .cap-rule span {display:block; position:relative; height:1px; width:var(--ink-width,0%); background:var(--ink)}
-.scrub .cap-rule span::after {content:""; position:absolute; right:0; height:16px; top:-7px; width:1px; background:var(--ink)}
+.scrub .cap-rule span::after {content:""; opacity:var(--tick,1); position:absolute; right:0; height:16px; top:-7px; width:1px; background:var(--ink)}
 .cap-index a:nth-child(1) {--i:0}
 .cap-index a:nth-child(2) {--i:1}
 .cap-index a:nth-child(3) {--i:2}
 .cap-index a:nth-child(4) {--i:3}
 .scrub .cap-index a {
-  position:absolute; top:calc(var(--axis) - 45px); width:var(--cell); z-index:2;
+  position:absolute; top:calc(var(--axis) - 43px); width:var(--cell); z-index:2;
   left:calc(100% - var(--gutter) - (4 - var(--i)) * var(--cell));
-  color:var(--graphite); transition:left 0s .15s, color .25s ease;
+  color:var(--graphite); transition:color .25s ease;
 }
-.scrub .cap-index a.crossed {left:calc(var(--gutter) + var(--i) * var(--cell))}
+.scrub .cap-index {opacity:var(--label,1)}
+.scrub .cap-index a.crossed {top:calc(var(--axis) - 45px); left:calc(var(--gutter) + var(--i) * var(--cell))}
 .scrub .cap-index a:is([aria-current],:hover,:focus-visible) {color:var(--ink)}
 .scrub .cap-entry {display:contents}
-.scrub .cap-entry:not(.current) :is(.cap-note,.cap-plate) {opacity:0; visibility:hidden; pointer-events:none; transition:opacity .15s ease,visibility 0s .15s}
-.scrub .cap-entry.current :is(.cap-note,.cap-plate) {transition:opacity .32s ease .14s}
-.scrub .cap-note h3,.scrub .cap-note p {position:absolute; left:50.833%}
-.scrub .cap-note h3 {top:9.25%; font-size:min(4.44cqw,9.3cqh); white-space:nowrap}
-.scrub .cap-note p {top:77.8%; width:36%; margin:0; font-size:min(clamp(15px,1.25cqw,25px),3.05cqh)}
-.scrub .cap-plate {position:absolute; left:10.76%; width:min(38.33cqw,63.82cqh); top:24.16%}
+.scrub .cap-entry:not(.visible) {display:none}
+.scrub .cap-note {opacity:var(--text-alpha,1)}
+.scrub .cap-plate {opacity:var(--alpha,1)}
+.scrub .cap-note h3,.scrub .cap-note p {position:absolute; right:var(--gutter)}
+.scrub .cap-note h3 {top:max(76px,9.248555%); font-size:min(4.444444cqw,8.35cqh); white-space:nowrap; text-align:right}
+.scrub .cap-note p {top:24.16185%; width:min(30.347222cqw, calc(34.79cqw - var(--gutter) - 12px)); margin:0; font-size:clamp(14px,1.111111cqw,22px)}
+.scrub .cap-plate {position:absolute; left:var(--plate-x,10.763889%); width:min(38.333333cqw,63.815029cqh); top:24.16185%; background:var(--paper)}
 .scrub .cap-window {aspect-ratio:1}
-.scrub #fx-service-2 .cap-plate {left:18.89%; top:38.6%; width:min(38.26cqw,63.7cqh)}
-.scrub #fx-service-2 .cap-window {aspect-ratio:16/9}
-.scrub #fx-service-3 .cap-plate {left:26.8%; top:18.15%; width:min(22.36cqw,37.22cqh)}
+.scrub #fx-service-2 .cap-plate {top:38.612717%; width:min(38.263889cqw,63.699422cqh)}
+.scrub #fx-service-2 .cap-window {aspect-ratio:551/310}
+.scrub #fx-service-3 .cap-plate {top:18.150289%; width:min(22.361111cqw,37.225434cqh)}
 .scrub #fx-service-3 .cap-window {aspect-ratio:9/16}
 .scrub #fx-service-3 img {width:331%; height:114.6%; max-width:none; transform:translateX(-50%)}
-.scrub #fx-service-4 .cap-plate {left:34.79%; top:38.03%; width:min(22.36cqw,37.22cqh)}
+.scrub #fx-service-4 .cap-plate {top:30.982659%; width:min(30.416667cqw,50.635838cqh)}
+.scrub #fx-service-4 figcaption {line-height:9.33px; letter-spacing:-.016em}
 .scrub #fx-service-4 img {object-position:10% 50%}
+@media(min-width:761px) and (max-height:680px) {
+  .scrub .cap-note h3 {font-size:min(4.444444cqw,7.5cqh)}
+  .scrub #fx-service-3 .cap-plate {top:22%}
+}
 @media(max-width:760px) {
   .cap-entry {display:flex; flex-direction:column}
   .cap-note h3 {font-size:8.1vw}
   .scrub .cap-stage {--axis:63%; --cell:min(10vw,44px)}
-  .scrub .cap-head h2 {top:4%}
-  .scrub .cap-note h3 {top:12%; left:var(--gutter); font-size:8.1vw}
+  .scrub .cap-head h2 {top:76px}
+  .scrub .cap-note h3 {top:108px; left:var(--gutter); text-align:left; font-size:min(8.1vw,6cqh)}
   .scrub .cap-note p {left:var(--gutter); width:calc(100% - var(--gutter) * 2); top:70%; max-width:32em; font-size:min(4.2vw,2.95cqh)}
   .scrub .cap-plate, .scrub #fx-service-2 .cap-plate, .scrub #fx-service-3 .cap-plate, .scrub #fx-service-4 .cap-plate {
-    left:50%; top:39%; transform:translate(-50%, -50%); width:min(65cqw,32cqh);
+    left:50%; top:calc(31.5% + 58px); transform:translate(-50%, -50%); width:min(65cqw,calc(63cqh - 226px),32cqh);
   }
-  .scrub #fx-service-2 .cap-plate {width:min(82cqw,56cqh)}
-  .scrub #fx-service-3 .cap-plate {width:min(46cqw,18cqh)}
+  .scrub #fx-service-2 .cap-plate {width:min(82cqw,calc((63cqh - 226px) * 1.77),56cqh)}
+  .scrub #fx-service-3 .cap-plate {width:min(46cqw,calc((63cqh - 226px) * .5625),18cqh)}
   .scrub .cap-plate figcaption {margin-top:4px; font-size:10px}
-  .scrub .cap-index a {top:calc(var(--axis) - 32px); height:32px}
+  .scrub .cap-index a,.scrub .cap-index a.crossed {top:calc(var(--axis) - 32px); height:32px}
 }
 
 /* Stages. Both the index and the cursor share the photo's vertical span. */
 .fx-stages {
   --frame:calc(100svh - var(--mast-height));
-  --photo:min(28.125vw, var(--frame) * .5);
-  --meta:clamp(124px, min(11.111vw, var(--frame) * .2), 232px);
-  --x:44.70588%;
+  --photo:min(29.930556vw, var(--frame) * .530788);
+  --meta:clamp(136px, min(10.208333vw, var(--frame) * .181035), 232px);
+  --x:43.602941%;
   --step:0;
   background:var(--white);
 }
-.fx-stages:has(.fx-stages-index a:not(:first-child)[data-active=true]) {
-  --photo:min(30vw,var(--frame) * .53);
-  --x:43.603%;
-}
 .fx-story-frame {
   display:grid; grid-template-columns:minmax(0,1fr); align-content:center;
-  padding:clamp(24px,3.8svh,64px) var(--gutter);
+  padding:calc(var(--mast-height) + 10px) var(--gutter) 0;
 }
-.fx-stages-head h2 {font:var(--heading); font-size:min(4.445vw,8svh); letter-spacing:-.02em}
-.fx-stages-grid {position:relative; margin-top:clamp(20px,min(3.2vw,5.25svh),72px)}
+.fx-stages-head h2 {font:var(--heading); font-size:min(4.444444vw,8svh); letter-spacing:-.02em}
+.fx-stages-grid {position:relative; margin-top:clamp(20px,min(3.263889vw,5.32svh),72px)}
 .fx-stages-index {display:flex; flex-direction:column; justify-content:space-between; gap:20px; margin-bottom:32px}
 .fx-stages-index a {
-  display:flex; align-items:center; gap:clamp(12px,1.66vw,26px);
-  font-size:clamp(15px,1.25vw,25px); letter-spacing:-.028em;
+  display:flex; align-items:center; gap:clamp(12px,1.666667vw,26px);
+  font:var(--rubric); letter-spacing:-.02em;
   color:var(--graphite); transition:color .25s ease; width:fit-content;
 }
-.fx-stages-index small {font-size:14px; letter-spacing:.03em; line-height:16px; font-variant-numeric:tabular-nums}
+.fx-stages-index small {font:inherit; letter-spacing:inherit}
 .fx-stages-index a:is([data-active=true],:hover,:focus-visible) {color:var(--ink)}
 .fx-stages-index span {display:flex; align-items:center}
 .fx-stages-index span::before {
-  content:""; height:.82em; width:1px; margin-right:0; transform:scaleY(0);
+  content:""; height:.82em; width:1px; margin-right:-1px; transform:scaleY(0);
   background:currentColor; transition:transform .28s var(--ease), margin .36s var(--ease);
 }
-.fx-stages-index a[data-active=true] span::before {transform:scaleY(1); margin-right:clamp(12px,1.66vw,26px)}
+.fx-stages-index a[data-active=true] span::before {transform:scaleY(1); margin-right:clamp(16px,1.944444vw,28px)}
 .fx-stage-panel {display:grid; grid-template-columns:28% 1fr; gap:20px 0}
 .fx-static-title {grid-column:1/-1}
-.fx-folio {grid-column:1; font:500 min(10vw,16svh)/.85 var(--sans); letter-spacing:-.02em}
-.fx-stage-copy {display:flex; flex-direction:column; align-items:start; justify-content:space-between; gap:8px; letter-spacing:-.023em}
-.fx-stage-copy a {font-size:clamp(13px,1.011vw,19px); line-height:1.24; letter-spacing:-.025em; border-bottom:1px solid; padding-bottom:3px}
+.fx-folio {grid-column:1; font:600 min(10vw,16.3svh)/.847222 var(--sans); letter-spacing:-.02em}
+.fx-stage-copy {display:flex; flex-direction:column; align-items:start; justify-content:space-between; gap:8px; letter-spacing:-.02em}
+.fx-stage-copy a {font:var(--caption); letter-spacing:-.02em; border-bottom:1px solid; padding-bottom:3px}
 .fx-stage-copy a:hover {border-bottom-width:2px}
 .fx-stage-window {grid-column:1/-1; grid-row:3; overflow:hidden; background:var(--paper); aspect-ratio:16/9}
 .fx-stage-window img {width:100%; height:100%; object-fit:cover}
 .fx-stage-panel + .fx-stage-panel {margin-top:64px}
 .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-stages-grid {
-  display:grid; grid-template-columns:var(--x) min(100% - var(--x), 50vw);
+  display:grid; grid-template-columns:var(--x) minmax(0,1fr);
   grid-template-rows:var(--meta) var(--photo);
-}
-.fx-stages:has(.fx-stages-index a:not(:first-child)[data-active=true]) .fx-stages-grid {
-  grid-template-columns:var(--x) calc(100% - var(--x));
 }
 .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-stages-index {
   grid-column:1; grid-row:2; height:var(--photo); margin:0; gap:0; padding-right:24px;
@@ -152,13 +153,13 @@
   grid-column:2; grid-row:1/3; display:grid; min-width:0;
 }
 .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-stage-panel {
-  grid-area:1/1; margin:0; gap:0; grid-template-columns: min(14.86vw,31%) 1fr;
+  grid-area:1/1; margin:0; gap:0; grid-template-columns: min(14.861111vw,31%) 1fr;
   grid-template-rows:var(--meta) var(--photo);
 }
 .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-static-title {display:none}
 .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-stage-copy {
-  grid-area:1/2; max-width:35.14vw; padding-bottom:min(1.94vw,3.2svh);
-  font-size:min(clamp(14px,1.25vw,25px),2.3svh); line-height:1.22;
+  grid-area:1/2; max-width:32.916667vw; padding-bottom:min(1.736111vw,3svh);
+  font-size:min(clamp(14px,1.111111vw,22px),2.3svh); line-height:1;
 }
 .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-stage-window {grid-row:2; aspect-ratio:auto; height:var(--photo)}
 .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-stage-panel[data-active=false] {visibility:hidden; pointer-events:none}
@@ -174,7 +175,7 @@
   .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-stage-copy {font-size:14px}
 }
 @media(max-width:760px) {
-  .fx-stages,.fx-stages:has(.fx-stages-index a:not(:first-child)[data-active=true]) {
+  .fx-stages {
     --meta:clamp(166px,28svh,200px); --photo:clamp(202px,35svh,366px); --x:47%;
   }
   .fx-stages-head h2 {font-size:clamp(30px,7.6vw,48px)}
@@ -191,4 +192,29 @@
   .is-scroll-story .stage-cursor {--square:10px}
   .fx-folio {font-size:17vw}
   .fx-stage-copy {font-size:15px}
+}
+
+
+/* Overlap exactly one viewport. The second sticky frame takes over only
+   once the first line is complete, in both directions. */
+.stages-wipe {display:none}
+.fx-stages.is-linked {margin-top:-100svh; background:transparent; z-index:2}
+.is-linked .fx-story-frame {background:white; overflow:clip; isolation:isolate}
+.is-linked.before-intro {visibility:hidden; pointer-events:none}
+.is-linked .stages-wipe {display:block; position:absolute; inset:0; z-index:-1; pointer-events:none}
+.stages-wipe::before {content:""; position:absolute; inset:0; background:var(--paper); opacity:var(--paper-fade)}
+.stages-wipe div {
+  position:absolute; left:50%; top:calc(57.572254% * (1 - var(--lift)) - 2px * var(--lift));
+  width:150vmax; height:1px; background:var(--ink); transform:translateX(-50%) rotate(var(--rotation));
+}
+.is-linked .fx-stages-head {--in:var(--heading-in)}
+.is-linked .fx-stages-index {--in:var(--list-in)}
+.is-linked :is(.fx-folio,.fx-stage-copy) {--in:var(--number-in)}
+.is-linked .fx-stage-window {--in:var(--photo-in)}
+.is-linked .stage-cursor {opacity:var(--photo-in)}
+.is-linked :is(.fx-stages-head,.fx-stages-index,.fx-folio,.fx-stage-copy,.fx-stage-window) {
+  opacity:var(--in); translate:0 calc((1 - var(--in)) * 24px);
+}
+@media(max-width:760px) {
+  .stages-wipe div {top:calc(63% * (1 - var(--lift)) - 2px * var(--lift))}
 }

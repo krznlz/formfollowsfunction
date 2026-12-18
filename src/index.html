@@ -12,11 +12,22 @@
   <noscript><style>.hero-language{display:none}</style></noscript>
 </head>
 <body id="top">
-<div class="flight" hidden aria-hidden="true"><canvas></canvas></div>
+<div class="loader" hidden aria-hidden="true">
+  <div class="loader-line"><span></span></div>
+  <div class="loader-sign">
+    <img src="assets/footer-1.svg" alt="">
+    <img src="assets/footer-2.svg" alt="">
+    <img src="assets/footer-3.svg" alt="">
+    <img src="assets/footer-4.svg" alt="">
+    <img src="assets/footer-5.svg" alt="">
+    <img src="assets/footer-6.svg" alt="">
+    <img src="assets/footer-7.svg" alt="">
+  </div>
+  <i class="pentagon"></i><i class="diamond"></i><i class="square"></i><i class="circle"></i>
+</div>
 <a class="skip" href="#main">К содержанию</a>
 <header class="mast">
   <a class="brand" href="#top" aria-label="Форма следует за функцией — в начало"><span class="brand-sign" aria-hidden="true"></span></a>
-  <span class="mast-scale" aria-hidden="true"></span>
   <nav class="mast-links" aria-label="Основная навигация">
     <a href="#services">услуги</a>
     <a href="#case-alfa" data-open-case="alfa">проекты</a>
@@ -34,7 +45,8 @@
     <div class="hero-veil" aria-hidden="true"></div>
     <canvas class="hero-fold" aria-hidden="true" hidden></canvas>
     <div class="hero-board">
-      <img class="hero-inverse" src="assets/hero-white.svg" alt="" width="1360" height="686">
+      <img class="hero-inverse ru-mark" src="assets/hero-white.svg" alt="" width="1360" height="686">
+      <img class="hero-inverse en-mark" src="assets/hero-ff.svg" alt="" width="1360" height="680">
       <div class="hero-sign">
         <h1 id="hero-title" aria-label="Форма следует за функцией">
           <button type="button" class="hero-wordmark" aria-label="Форма следует за функцией. Показать знак FF" aria-pressed="false">
@@ -48,7 +60,7 @@
         </div>
       </div>
     </div>
-    <p class="hero-statement">Проектируем жилую и&nbsp;общественную застройку</p>
+    <p class="hero-statement">Проектируем жилую и общественную застройку</p>
   </div>
 </section>
 
@@ -56,7 +68,7 @@
   <div class="rubric">Клиенты</div>
   <h2 id="clients-heading">Работаем с&nbsp;застройщиками, девелоперами и&nbsp;частными инвесторами</h2>
   <div class="clients-notes">
-    <p>Ведём проект от оценки площадки и концепции застройки до проектной документации и рабочих чертежей</p>
+    <p>Ведём проект от&nbsp;оценки площадки и концепции застройки до проектной документации и рабочих чертежей</p>
     <a class="rule-link" href="#stages">С какого этапа начать?</a>
   </div>
 </section>
@@ -178,6 +190,7 @@
 
 <section id="stages" class="fx-stages fx-story" aria-labelledby="fx-stages-title">
   <div class="fx-story-frame" data-story-stage>
+    <div class="stages-wipe" aria-hidden="true"><div></div></div>
     <div class="fx-stages-head"><h2 id="fx-stages-title">На каком этапе ваш проект?</h2></div>
     <div class="fx-stages-grid">
       <nav class="fx-stages-index" data-step-nav aria-label="Этап проекта">
@@ -192,13 +205,13 @@
           <h3 class="fx-static-title">Оценка площадки</h3>
           <div class="fx-stage-window"><img src="assets/waterfront.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Вид сверху на территорию вдоль реки"></div>
           <span class="fx-folio" aria-hidden="true">01</span>
-          <div class="fx-stage-copy"><p>Нужно понять, что можно построить на участке. Изучаем ограничения, сравниваем варианты застройки и рассчитываем технико-экономические показатели</p><a href="brief.html">Об оценке площадки</a></div>
+          <div class="fx-stage-copy"><p>Нужно понять, что можно построить на участке.<br> Изучаем ограничения, сравниваем варианты застройки и рассчитываем технико-экономические показатели</p><a href="brief.html">Об оценке площадки</a></div>
         </article>
         <article data-story-step class="fx-stage-panel" id="fx-stage-2" aria-labelledby="fx-stage-tab-2">
           <h3 class="fx-static-title">Разработка концепции</h3>
           <div class="fx-stage-window"><img src="assets/model.webp" width="867" height="386" loading="lazy" decoding="async" alt="Объёмная модель квартала на чертежах"></div>
           <span class="fx-folio" aria-hidden="true">02</span>
-          <div class="fx-stage-copy"><p>Определяем, как разместить здания на участке. Прорабатываем объёмы, планировки, архитектурный облик и принципиальные инженерные решения</p><a href="brief.html">О разработке концепции</a></div>
+          <div class="fx-stage-copy"><p>Определяем, как разместить здания на участке. Прорабатываем объёмы, планировки, архитектурный облик и&nbsp;принципиальные инженерные решения</p><a href="brief.html">О разработке концепции</a></div>
         </article>
         <article data-story-step class="fx-stage-panel" id="fx-stage-3" aria-labelledby="fx-stage-tab-3">
           <h3 class="fx-static-title">Проектная документация</h3>
@@ -248,12 +261,12 @@
           <img class="map-focus" src="assets/map-locator.svg" alt="">
         </fieldset>
       </div>
-      <p class="fz-geo-intro">Практика в регионах с высокой сейсмической активностью определила наш подход. Архитектурно-планировочные решения мы разрабатываем вместе с конструктивной системой здания</p>
+      <p class="fz-geo-intro">Практика в регионах с высокой сейсмической активностью<br> определила наш подход. Архитектурно-планировочные решения мы разрабатываем вместе с конструктивной системой здания</p>
       <div class="map-caption">
-        <span>Улан-Удэ · 51,8° N / 107,6° E</span>
-        <span>Иркутск · 52,3° N / 104,3° E</span>
-        <span>Владивосток · 43,1° N / 131,9° E</span>
-        <span>Сочи · 43,6° N / 39,7° E</span>
+        <span>Улан-Удэ<br>51,8° N / 107,6° E</span>
+        <span>Иркутск<br>52,3° N / 104,3° E</span>
+        <span>Владивосток<br>43,1° N / 131,9° E</span>
+        <span>Сочи<br>43,6° N / 39,7° E</span>
       </div>
     </div>
   </div>
@@ -292,7 +305,7 @@
       <section id="facade" class="facade" aria-labelledby="facade-title">
         <div class="facade-copy">
           <h2 id="facade-title"><span>Архитектура</span> <span>не&nbsp;заканчивается</span> <span>на&nbsp;фасаде</span></h2>
-          <p>За выразительной формой стоят планировка, конструкция и десятки взаимосвязанных систем. Мы проектируем их как единое целое</p>
+          <p>За выразительной формой стоят планировка, конструкция и десятки взаимосвязанных систем. Мы&nbsp;проектируем их как единое целое</p>
         </div>
         <img class="facade-marker" src="assets/marker-facade.svg" alt="" width="24" height="24">
       </section>
@@ -301,13 +314,16 @@
     <div class="closing-rule" aria-hidden="true"></div>
   </div>
 </div>
+<div class="flight" hidden aria-hidden="true">
+  <div class="flight-stage"><canvas></canvas></div>
+</div>
 </main>
 
 <footer id="contact" class="fz-contact services-contact" aria-label="Контакты">
   <div class="fc-grid">
     <div class="fc-invitation">
-      <p class="fc-prompt">Расскажите, что планируете и какие исходные данные уже есть. Определим состав работ для первого этапа</p>
       <a class="mast-cta fc-cta" href="brief.html">Обсудить задачу</a>
+      <p class="fc-prompt">Расскажите, что планируете и какие исходные данные уже есть. Определим состав работ для первого этапа</p>
     </div>
     <a class="fc-mark" href="#top" aria-label="Форма следует за функцией — в начало">
       <img src="assets/footer-logo.svg" alt="" loading="lazy">
@@ -317,7 +333,6 @@
       <img src="assets/footer-5.svg" alt="" loading="lazy">
       <img src="assets/footer-6.svg" alt="" loading="lazy">
       <img src="assets/footer-7.svg" alt="" loading="lazy">
-      <img src="assets/footer-1.svg" alt="" loading="lazy">
     </a>
     <div class="fc-copy" id="contact-details" tabindex="-1" role="group" aria-label="Почта, телефон и социальные сети">
       <dl class="fc-directory">

@@ -1,3 +1,5 @@
+import {makeSign} from './sign.js'
+
 (() => {
   const footer = document.querySelector('.services-contact');
   const mast = document.querySelector('.mast');
@@ -12,28 +14,10 @@
   });
   headerObserver.observe(footer);
 
-  // Exchange silhouettes across a moving diagonal without changing the box.
   const mark = footer.querySelector('.fc-mark')
-  const images = [...mark.children]
+  const rotate = makeSign(mark, 620)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let visible = false, timer, current = 0
-  function rotate() {
-    const next = (current + 1) % images.length
-    const incoming = images[next], outgoing = images[current]
-    if (incoming.naturalWidth === 0) return
-    const sweep = current % 2 === 0
-    const from = sweep ? 'polygon(0 0,0 0,-50% 100%,0 100%)' : 'polygon(150% 0,100% 0,100% 100%,100% 100%)'
-    const to = sweep ? 'polygon(0 0,150% 0,100% 100%,0 100%)' : 'polygon(0 0,100% 0,100% 100%,-50% 100%)'
-    const options = {duration:620,easing:'cubic-bezier(.58,.04,.22,1)'}
-    const opposite = sweep
-      ? ['polygon(0 0,100% 0,100% 100%,-50% 100%)','polygon(150% 0,100% 0,100% 100%,100% 100%)']
-      : ['polygon(0 0,150% 0,100% 100%,0 100%)','polygon(0 0,0 0,-50% 100%,0 100%)']
-    outgoing.animate(opposite.map(clipPath => ({opacity:1,clipPath})),options)
-    incoming.animate([{clipPath:from},{clipPath:to}],options)
-    outgoing.style.opacity = 0
-    incoming.style.opacity = 1
-    current = next
-  }
+  let visible = false, timer
   function sync() {
     clearInterval(timer)
     if (visible && !document.hidden && !reduced.matches && mark.animate) {

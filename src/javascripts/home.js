@@ -2,7 +2,7 @@
 const setupScrollSteps = (() => {
   const chapters = [];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mast = document.querySelector('.mast');
+  const services = document.getElementById('services');
   let scheduled = false;
   let resizing = false;
 
@@ -12,9 +12,9 @@ const setupScrollSteps = (() => {
 
   function measure(chapter) {
     const {section, stage, count} = chapter;
-    chapter.top = 4 * Math.ceil(mast.getBoundingClientRect().height / 4);
+    chapter.top = chapter.scrollFocus ? 72 : 0;
     section.style.setProperty('--fz-pin-top', chapter.top + 'px');
-    section.classList.remove('is-scroll-story', 'is-reading-story');
+    section.classList.remove('is-scroll-story', 'is-reading-story', 'is-linked', 'before-intro');
     section.classList.add('is-measuring-story');
     const compactHeight = Math.ceil(stage.getBoundingClientRect().height);
     const available = viewport() - chapter.top;
@@ -29,7 +29,10 @@ const setupScrollSteps = (() => {
       section.style.setProperty('--fz-pin-top', chapter.top + 'px');
     }
     chapter.stride = Math.min(472, Math.max(220, 4 * Math.round(available * .57 / 4)));
-    section.style.setProperty('--fz-travel', (count - 1) * chapter.stride + 'px');
+    const linked = !chapter.scrollFocus && chapter.pinned && services.classList.contains('scrub');
+    chapter.lead = linked ? Math.round(available * 1.48) : 0;
+    section.classList.toggle('is-linked', linked);
+    section.style.setProperty('--fz-travel', chapter.lead + (count - 1) * chapter.stride + 'px');
     section.classList.remove('is-measuring-story');
     section.classList.add(chapter.pinned ? 'is-scroll-story' : 'is-reading-story');
   }
@@ -44,18 +47,38 @@ const setupScrollSteps = (() => {
     return chapter.top + (viewport() - chapter.top) * .46;
   }
 
+  // The stages share the last viewport of services. Start with the same full
+  // rule, rotate it, then move it above the heading before revealing the list.
+  function introduce({section, lead}, top) {
+    section.classList.toggle('before-intro', top > 0);
+    if (top > 0) return;
+    const p = Math.min(1, -top / lead);
+    const ease = (a,b) => {
+      const t = Math.max(0, Math.min(1, (p-a)/(b-a)));
+      return t*t*(3-2*t);
+    };
+    section.style.setProperty('--rotation', (180*ease(0,.42)) + 'deg');
+    section.style.setProperty('--lift', ease(.34,.59));
+    section.style.setProperty('--paper-fade', 1-ease(.03,.52));
+    section.style.setProperty('--heading-in', ease(.5,.645));
+    section.style.setProperty('--list-in', ease(.645,.765));
+    section.style.setProperty('--number-in', ease(.765,.88));
+    section.style.setProperty('--photo-in', ease(.88,1));
+  }
+
   function refresh(chapter, motion) {
     if (!chapter.pinned && chapter.scrollFocus) {
       if (chapter.index === -1) setIndex(chapter, 0, false);
       return;
     }
     const position = chapter.section.getBoundingClientRect();
+    if (chapter.lead) introduce(chapter, position.top);
     let index = 0;
     if (position.bottom <= chapter.top) {
       index = chapter.count - 1;
     } else if (position.top <= viewport()) {
       if (chapter.pinned) {
-        index = Math.round((chapter.top - position.top) / chapter.stride);
+        index = Math.round((chapter.top - position.top - chapter.lead) / chapter.stride);
       } else {
         const line = readingLine(chapter);
         chapter.markers.forEach((marker, i) => {
@@ -101,7 +124,7 @@ const setupScrollSteps = (() => {
           return;
         }
         const offset = chapter.pinned
-          ? section.getBoundingClientRect().top - chapter.top + index * chapter.stride
+          ? section.getBoundingClientRect().top - chapter.top + chapter.lead + index * chapter.stride
           : chapter.markers[index].getBoundingClientRect().top - readingLine(chapter);
         setIndex(chapter, index, true);
         window.scrollTo({top: window.scrollY + offset, behavior: 'instant'});
@@ -122,10 +145,19 @@ const setupScrollSteps = (() => {
   }));
   let pending = false;
   let wasVisible = false;
+  let previousY = window.scrollY;
+  const darkSections = [clients, document.getElementById('history')];
   function renderScroll() {
     pending = false;
     const top = mast.offsetHeight;
     const height = document.documentElement.clientHeight;
+    const y = Math.max(0, window.scrollY);
+    if (y === 0 || y !== previousY) mast.classList.toggle('is-rising', y > 0 && y < previousY);
+    previousY = y;
+    mast.classList.toggle('is-dark', darkSections.some(section => {
+      const area = section.getBoundingClientRect();
+      return area.top <= top / 2 && area.bottom > top / 2;
+    }));
     const rect = clients.getBoundingClientRect();
     if (rect.top < height && rect.bottom > 0) {
       const t = reduced.matches ? 1 : Math.max(0, Math.min(1,(height*.99-rect.top)/(height*.48)));
@@ -309,6 +341,15 @@ const setupScrollSteps = (() => {
     });
     const target = panels.findIndex(panel => '#' + panel.id === location.hash);
     if (target >= 0) requestAnimationFrame(() => story.go(target));
+    else if (location.hash === '#' + section.id) requestAnimationFrame(() => story.go(0));
+    document.querySelectorAll('a[href="#stages"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        story.go(0);
+        tabs[0].focus({preventScroll:true});
+      });
+    });
   }
 })();
 
