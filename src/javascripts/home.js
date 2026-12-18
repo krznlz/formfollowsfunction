@@ -120,29 +120,12 @@ const setupScrollSteps = (() => {
     element: document.getElementById(id),
     link: navLinks.find(link => link.hash === '#' + (id === 'stages' ? 'services' : id))
   }));
-  const facade = document.getElementById('facade');
-  const spread = facade.querySelector('.facade-stage');
-  const bounded = value => Math.max(0, Math.min(1, value));
-  facade.classList.add('is-drawing');
-
-  function renderClosing(mastHeight) {
-    if (reduced.matches) return;
-    const rect = facade.getBoundingClientRect();
-    const travel = rect.height - spread.offsetHeight;
-    if (travel > 1) {
-      const pin = (mastHeight - rect.top) / travel;
-      const progress = bounded((pin + .015) / .95);
-      facade.style.setProperty('--roof-remaining', (1 - progress).toFixed(4));
-    }
-  }
-
   let pending = false;
   let wasVisible = false;
   function renderScroll() {
     pending = false;
     const top = mast.offsetHeight;
     const height = document.documentElement.clientHeight;
-    renderClosing(top);
     const rect = clients.getBoundingClientRect();
     if (rect.top < height && rect.bottom > 0) {
       const t = reduced.matches ? 1 : Math.max(0, Math.min(1,(height*.99-rect.top)/(height*.48)));
@@ -240,7 +223,7 @@ const setupScrollSteps = (() => {
     const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
     if (!panels.length || panels.some(panel => !panel)) continue;
 
-    const vertical = !nav.classList.contains('fx-stages-index');
+    const vertical = nav.classList.contains('fx-stages-index');
     let active = 0;
     let animation;
     let lastReading;
@@ -285,6 +268,7 @@ const setupScrollSteps = (() => {
       if (!changed && reading === lastReading) return;
       const focusHidden = !reading && changed && panels[active].contains(document.activeElement);
       active = index;
+      section.style.setProperty('--step', String(index));
       updateAccess();
       if (focusHidden) tabs[index].focus({preventScroll: true});
       if (animation) animation.cancel();
@@ -350,61 +334,4 @@ const setupScrollSteps = (() => {
       if (radio.checked) cityScroll.go(index);
     });
   });
-})();
-
-/* Each service keeps its own text and image in normal reading order. */
-(() => {
-  const section = document.querySelector('.capabilities');
-  const gallery = section.querySelector('.cap-gallery');
-  const guide = section.querySelector('.cap-rule');
-  const links = Array.from(section.querySelectorAll('.cap-index a'));
-  const entries = Array.from(gallery.querySelectorAll('.cap-entry'));
-  const windows = entries.map(entry => entry.querySelector('.cap-window'));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current = -1;
-  let frame = 0;
-  let visible = true;
-
-  function clamp(value) {return Math.max(0, Math.min(1, value))}
-
-  function paint() {
-    frame = 0;
-    const rect = gallery.getBoundingClientRect();
-    const height = document.documentElement.clientHeight;
-    const guideStyle = getComputedStyle(guide);
-    const axis = guideStyle.position === 'sticky' ? parseFloat(guideStyle.top) : height * .52;
-    const amount = clamp((axis - rect.top) / Math.max(1, rect.height));
-    guide.style.setProperty('--cap-progress', amount.toFixed(4));
-    let active = 0;
-    entries.forEach((entry, index) => {
-      if (entry.getBoundingClientRect().top <= axis) active = index;
-      if (reduced.matches) return;
-      const image = windows[index];
-      const box = image.getBoundingClientRect();
-      if (box.bottom < -height * .2 || box.top > height * 1.2) return;
-      const position = clamp((height - box.top) / (height + box.height));
-      image.style.setProperty('--cap-shift', ((position - .5) * 7).toFixed(2) + '%');
-    });
-    if (active !== current) {
-      if (current >= 0) links[current].removeAttribute('aria-current');
-      links[active].setAttribute('aria-current', 'location');
-      current = active;
-    }
-  }
-  function requestPaint() {
-    if (visible && !frame) frame = requestAnimationFrame(paint);
-  }
-  section.classList.add('cap-motion');
-  paint();
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      requestPaint();
-    }, {rootMargin:'15% 0px'}).observe(section);
-  }
-  window.addEventListener('scroll', requestPaint, {passive:true});
-  window.addEventListener('resize', requestPaint, {passive:true});
-  window.addEventListener('pageshow', requestPaint);
-  reduced.addEventListener('change', requestPaint);
-  document.fonts?.ready.then(requestPaint);
 })();

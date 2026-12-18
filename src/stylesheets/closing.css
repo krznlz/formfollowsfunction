@@ -1,0 +1,71 @@
+/* One coordinate space for the heading, the wipe and both halves of the moving word. */
+.closing {
+  position:relative; z-index:1; background:var(--paper);
+  --screen:calc(100svh - var(--mast-height));
+  --title:min(6.875vw, var(--screen) * .122);
+  --statement:min(4.445vw, var(--screen) * .08);
+}
+.closing-screen {position:relative; overflow:hidden}
+.closing-white,.closing-tint,.closing-rule,.closing-under {display:none; pointer-events:none}
+.fz-partners,.facade {position:relative; min-height:var(--screen); display:grid; align-content:center}
+.fz-partners {
+  background:var(--white); padding:36px var(--gutter) 0;
+  grid-template-columns:var(--columns); column-gap:var(--gap); align-items:start;
+}
+.fz-partners h2 {grid-column:1/5; font:var(--body); letter-spacing:-.035em}
+.fz-partners h2::before {background:url(../assets/marker-partners.svg) center/contain no-repeat}
+.fz-partners p {grid-column:6/-1; font:600 var(--statement)/1.07 var(--sans); letter-spacing:-.02em; max-width:12.25em}
+.facade {text-align:center; box-shadow:inset 0 1px var(--graphite)}
+.facade-marker {position:absolute; left:50%; translate:-50% 0; top:11.45%}
+.facade-copy {position:relative}
+.facade-copy h2,.closing-echo {font:600 var(--title)/1.04 var(--sans); letter-spacing:-.02em; text-align:center}
+.facade-copy h2 span {display:block}
+.facade-copy p {padding:4px 0; margin:min(2.222vw,4svh) auto 0; max-width:min(23.56em,90vw); letter-spacing:-.022em}
+.closing.is-animated {height:calc(var(--screen) + clamp(1250px,238svh,3000px))}
+.is-animated .closing-screen {position:sticky; top:var(--mast-height); isolation:isolate; height:var(--screen)}
+.is-animated :is(.closing-plane,.closing-white,.closing-tint,.closing-under,.fz-partners,.facade) {position:absolute; inset:0}
+.is-animated :is(.closing-white,.closing-tint,.closing-under,.closing-rule) {display:block}
+.is-animated .closing-white {background:var(--white)}
+.is-animated .closing-tint {background:var(--paper)}
+.is-animated .fz-partners {background:none}
+.is-animated .facade {box-shadow:none}
+.is-animated .facade::before {content:""; position:absolute; inset:0 0 auto; height:1px; background:var(--graphite); opacity:var(--seam,0)}
+.closing-echo {position:absolute; top:0; left:0; right:0}
+.closing-rule {position:absolute; left:0; top:0; height:1px; transform-origin:0 50%; background:var(--ink)}
+@media (max-aspect-ratio:11/10), (max-width:760px) {
+  .closing {--statement:min(7.5vw,var(--screen) * .072); --title:min(10.6vw,var(--screen) * .12)}
+  .fz-partners {padding:0 5vw; grid-template-columns:1fr; gap:clamp(28px,6svh,80px)}
+  .fz-partners h2,.fz-partners p {grid-column:1}
+  .facade-copy p {font-size:clamp(12px,3.55vw,18px); margin-top:4svh}
+  .facade-marker {top:14%; width:20px; height:auto}
+}
+@media(max-height:620px) {
+  .closing {--screen:max(400px,100svh - var(--mast-height))}
+  .facade-copy p {font-size:14px}
+  .facade-marker {top:6%}
+}
+
+/* Each Figma silhouette occupies the same two-module footprint, even mid-wipe. */
+.fz-contact {padding:12.5vw var(--gutter) 5.5556vw; color:var(--paper)}
+.fc-grid {display:flex; align-items:flex-start; justify-content:space-between; gap:0; padding:0}
+.fc-invitation {width:30.35vw}
+.fc-prompt,.fc-directory dd {font-size:2.25vw; letter-spacing:-.045em; text-wrap:wrap}
+.fc-cta {margin-top:2.778vw}
+.fc-mark {position:relative; flex:none; width:22.36vw; aspect-ratio:322/162.126; overflow:hidden; isolation:isolate}
+.fc-mark img {position:absolute; inset:0; width:100%; height:100%; object-fit:fill; opacity:0}
+.fc-mark img:first-child {opacity:1}
+.fc-copy {width:22.43vw}
+.fc-directory dt {color:inherit}
+@media(max-width:900px) {
+  .fz-contact {padding-block:80px}
+  .fc-prompt,.fc-directory dd {font-size:clamp(18px,2.4vw,25px)}
+  .fc-copy {width:27vw}
+}
+@media(max-width:700px) {
+  .fz-contact {padding-block:60px}
+  .fc-grid {display:grid; grid-template-columns:1fr; gap:48px}
+  .fc-invitation,.fc-copy {width:100%}
+  .fc-prompt,.fc-directory dd {font-size:clamp(22px,6.6vw,32px)}
+  .fc-cta {margin-top:28px}
+  .fc-mark {width:58vw; justify-self:center; grid-row:3}
+}
