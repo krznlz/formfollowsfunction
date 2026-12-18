@@ -135,7 +135,6 @@ const setupScrollSteps = (() => {
 })();
 
 (() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mast = document.querySelector('.mast');
   const clients = document.getElementById('clients');
   const navLinks = [...mast.querySelectorAll('.mast-links a')];
@@ -144,7 +143,6 @@ const setupScrollSteps = (() => {
     link: navLinks.find(link => link.hash === '#' + (id === 'stages' ? 'services' : id))
   }));
   let pending = false;
-  let wasVisible = false;
   let previousY = window.scrollY;
   const darkSections = [clients, document.getElementById('history')];
   function renderScroll() {
@@ -158,16 +156,6 @@ const setupScrollSteps = (() => {
       const area = section.getBoundingClientRect();
       return area.top <= top / 2 && area.bottom > top / 2;
     }));
-    const rect = clients.getBoundingClientRect();
-    if (rect.top < height && rect.bottom > 0) {
-      const t = reduced.matches ? 1 : Math.max(0, Math.min(1,(height*.99-rect.top)/(height*.48)));
-      const eased = t*t*(3-2*t);
-      clients.style.setProperty('--clients-progress', eased);
-      clients.style.setProperty('--clients-ink', eased >= .55 ? 'var(--white)' : 'var(--ink)');
-      wasVisible = true;
-    } else if (wasVisible) {
-      clients.style.removeProperty('--clients-progress');clients.style.removeProperty('--clients-ink');wasVisible=false;
-    }
     const line = top + Math.min(height * .2, 130);
     const active = navigationSections.find(({element}) => {
       const area = element.getBoundingClientRect();
@@ -181,7 +169,6 @@ const setupScrollSteps = (() => {
   function queueScroll() { if (!pending) {pending=true;requestAnimationFrame(renderScroll);} }
   window.addEventListener('scroll',queueScroll,{passive:true});
   window.addEventListener('resize',queueScroll,{passive:true});
-  reduced.addEventListener('change',() => {queueScroll()});
   renderScroll();
 
 })();

@@ -1,5 +1,10 @@
 /* Type, figures and the two scroll sequences from the 1440 layout. */
-.clients {padding:4.722222vw var(--gutter) 9.305556vw}
+.clients {
+  position:relative; z-index:1; min-height:100vh; min-height:100dvh;
+  display:grid; grid-template-columns:minmax(0,1fr); align-content:center;
+  padding:max(4.722222vw,calc(var(--mast-height) + 16px)) var(--gutter) 9.305556vw;
+  background:var(--ink); color:var(--white);
+}
 .rubric,.cap-head h2,.method-subject,.fz-partners h2 {
   display:flex; align-items:flex-start; gap:16px; font:var(--rubric); letter-spacing:-.02em;
 }

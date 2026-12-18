@@ -93,9 +93,6 @@ body:has(dialog[open]) {overflow:hidden}
   text-decoration-thickness: 2px;
 }
 
-/* The solid ink layer brings the paper section into its dark scroll state. */
-.clients {position:relative;isolation:isolate;background:var(--paper);color:var(--clients-ink,var(--white))}
-.clients::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--ink);opacity:var(--clients-progress,1)}
 .is-scroll-story { position: relative; }
 .is-scroll-story > [data-story-stage] {
   position: sticky;

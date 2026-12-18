@@ -1,4 +1,6 @@
-const hero = document.querySelector('.hero')
+const opening = document.querySelector('.opening')
+const clients = opening.querySelector('.clients')
+const hero = opening.querySelector('.hero')
 const stage = hero.querySelector('.hero-stage')
 const wordmark = hero.querySelector('.hero-wordmark')
 const buttons = [...hero.querySelectorAll('[data-lang]')]
@@ -8,31 +10,26 @@ let english = false, frame = 0
 const board = hero.querySelector('.hero-board')
 const fold = hero.querySelector('.hero-fold')
 const mask = fold.getContext('2d')
+opening.classList.toggle('has-fold', Boolean(mask))
 let lastReveal = -1, lastFold = -1
 
-// Retain the original two-module fold between the two exact vector end frames.
-// The diagonal changes which side of the silhouette carries the photograph.
+// Keep the window cutouts on the canvas at both endpoints as well. Swapping
+// to an external CSS mask there can hide the photograph on a local file URL.
 function drawFold(reveal, proportion) {
   if (!mask || (reveal === lastReveal && proportion === lastFold)) return
   lastReveal = reveal
   lastFold = proportion
-  const moving = (reveal > 0 && reveal < 1) || (proportion > 0 && proportion < 1)
-  hero.classList.toggle('is-folding', moving)
-  fold.hidden = !moving
-  if (!moving) {
-    fold.width = fold.height = 0
-    return
-  }
   const rect = stage.getBoundingClientRect()
   const box = board.getBoundingClientRect()
-  const width = stage.clientWidth, height = stage.clientHeight
+  const {width, height} = rect
+  if (!width || !height) return
   const dpr = Math.min(window.devicePixelRatio || 1, 2, 3360 / Math.max(width, height))
   const panel = {x:box.left - rect.left, y:box.top - rect.top, w:box.width, h:box.height}
   if (fold.width !== Math.round(width * dpr) || fold.height !== Math.round(height * dpr)) {
     fold.width = Math.round(width * dpr)
     fold.height = Math.round(height * dpr)
   }
-  mask.setTransform(dpr, 0, 0, dpr, 0, 0)
+  mask.setTransform(fold.width / width, 0, 0, fold.height / height, 0, 0)
   mask.clearRect(0, 0, width, height)
   mask.fillStyle = '#fff'
   mask.beginPath()
@@ -78,11 +75,17 @@ function ramp(a, b, p) {
   return x*x*(3-2*x)
 }
 
+// Only the space before the clients panel drives the fold. While the panel
+// travels up over the sticky hero, the final English frame stays unchanged.
+function travel() {
+  return Math.max(0, clients.offsetTop - stage.offsetHeight)
+}
+
 function paint() {
   frame = 0
-  const rect = hero.getBoundingClientRect()
-  const travel = rect.height - stage.offsetHeight
-  const p = reduce.matches || travel < 1 ? Number(english) : Math.min(1, Math.max(0, -rect.top / travel))
+  const distance = travel()
+  const p = reduce.matches || distance < 1 ? Number(english)
+    : Math.min(1, Math.max(0, -opening.getBoundingClientRect().top / distance))
   // RU window → RU white → FF white → FF window. Hold every composition still.
   const enter = ramp(.07, .27, p)
   const turn = ramp(.39, .61, p)
@@ -100,20 +103,25 @@ function schedule() {
 }
 
 function choose(next) {
-  if (reduce.matches) {
+  if (reduce.matches || !travel()) {
     language(next)
     paint()
     return
   }
-  const rect = hero.getBoundingClientRect()
-  const offset = next ? rect.height - stage.offsetHeight : 0
+  const rect = opening.getBoundingClientRect()
+  const offset = next ? travel() : 0
   window.scrollTo({top: window.scrollY + rect.top + offset, behavior: 'smooth'})
 }
 
 wordmark.addEventListener('click', () => choose(!english))
 buttons.forEach(button => button.addEventListener('click', () => choose(button.dataset.lang === 'en')))
 window.addEventListener('scroll', schedule, {passive: true})
-window.addEventListener('resize', () => { lastReveal = -1; schedule() })
-window.addEventListener('pageshow', schedule)
+function resize() {
+  lastReveal = -1
+  schedule()
+}
+window.addEventListener('resize', resize)
+window.addEventListener('pageshow', resize)
+if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage)
 reduce.addEventListener('change', schedule)
 paint()

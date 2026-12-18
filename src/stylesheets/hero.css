@@ -20,42 +20,35 @@
 .loader .diamond {top:90.84%; left:43.61%; translate:-50% -50%; rotate:45deg}
 
 main {padding-top:0}
+/* Keep the last photograph pinned until the clients panel has covered it. */
+.opening {position:relative; isolation:isolate}
 .hero {
   position:relative;
   background:white;
-  --reveal:0; --turn:0; --shape:url(../assets/window-ru.svg);
-  --size:min(calc(100vw - 2 * var(--gutter)),calc((100svh - var(--mast-height) - 48px) * 1.985));
-  --center:calc(50% + var(--mast-height) / 2 + min(1.88svh,16.595px) - 2.595px * var(--turn));
+  --reveal:0;
+  --turn:0;
+  --group-top:calc(var(--mast-height) + 48px);
+  --board-top:var(--group-top);
+  --size:min(calc(100vw - 2 * var(--gutter)),calc((max(360px,100svh) - var(--board-top) - 16px) * 1.9848));
   --logo-h:calc(var(--size) * (.503817 - .003817 * var(--turn)));
 }
-.hero-stage {position:sticky; top:0; height:100svh; min-height:360px; overflow:hidden; isolation:isolate}
-@media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
-  .hero {height:370svh}
+.hero-stage {position:relative; height:100vh; height:100dvh; min-height:360px; overflow:hidden; isolation:isolate}
+@media (prefers-reduced-motion:no-preference) {
+  .opening.has-fold .hero {position:sticky; top:0}
+  .opening.has-fold .clients {margin-top:270svh}
 }
-.hero.show-ff {--shape:url(../assets/hero-ff.svg)}
-.show-ff .ru-mark,.hero:not(.show-ff) .en-mark {display:none}
-.is-folding .hero-veil, .is-folding .hero-inverse {visibility:hidden}
-.hero-fold {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
-.hero-scene, .hero-veil {position:absolute; inset:0; pointer-events:none}
+.hero-fold,.hero-scene {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 .hero-scene img {position:absolute; width:108.45%; left:-4.225%; height:108.71%; bottom:calc((1 - var(--reveal)) * 1.4%); max-width:none; object-fit:cover; object-position:50% 80%}
-.hero-veil {
-  background:white;
-  mask:linear-gradient(white 0 0),var(--shape) center var(--center) / var(--size) var(--logo-h) no-repeat;
-  mask-composite:exclude;
-  clip-path:polygon(0 0, 100% 0, 100% calc(115% - var(--reveal) * 125%), 0 calc(100% - var(--reveal) * 125%));
-}
+
+/* The canvas measures this same box. The lettering and copy move with it. */
 .hero-board {
   width:var(--size);
   height:var(--logo-h);
   position:absolute;
   left:50%;
-  top:var(--center);
-  transform:translate(-50%,-50%);
+  top:var(--board-top);
+  transform:translateX(-50%);
   pointer-events:none;
-}
-.hero-inverse {
-  position:absolute; inset:0; width:100%; height:100%;
-  clip-path:polygon(0 calc(100% - var(--reveal) * 125%),100% calc(115% - var(--reveal) * 125%),100% 100%,0 100%);
 }
 .hero-sign {
   position: absolute;
@@ -104,30 +97,30 @@ main {padding-top:0}
 .hero-language button:hover {text-decoration: underline; text-underline-offset: 3px}
 
 .hero-statement {
-  position:absolute; top:calc(var(--center) + var(--logo-h) * .094);
-  left:calc(50% + var(--size) * .17867647);
-  width:calc(var(--size) * .23676471);
+  position:absolute; top:59.4%; left:67.867647%; width:23.676471%;
   font:600 calc(var(--size) * .02352941)/1.28125 var(--sans); letter-spacing:-.02em;
   opacity:var(--copy,0);
 }
-@media(min-aspect-ratio:6/5) {
-  .show-ff .hero-statement {left:calc(50% - var(--size) * .22647); top:calc(var(--center) + var(--logo-h) * .31912)}
-}
+.show-ff .hero-statement {left:27.353%; top:81.912%}
 @media(max-aspect-ratio:6/5) {
-  .hero {--size:min(calc(100vw - 2 * var(--gutter)),85svh); --center:calc(50% + 46px)}
-  .hero-stage {min-height:480px}
+  /* Stack the wordmark above the photo. The group still starts at mast + 48px. */
+  .hero {
+    --title-w:min(76vw,42svh,422px);
+    --board-top:calc(var(--group-top) + var(--title-w) * 154 / 422 + 48px);
+    --size:min(calc(100vw - 2 * var(--gutter)),calc((max(540px,100svh) - var(--board-top) - 124px) * 1.9848));
+  }
+  .hero-stage {min-height:540px}
   .hero-sign {
-    width:min(88%,45svh,calc((50svh - var(--mast-height) - var(--logo-h) / 2 - 20px) * 2.45));
+    width:var(--title-w);
     left:50%; top:auto; bottom:calc(100% + 48px); transform:translateX(-50%);
   }
   .hero-language {font-size:14px; top:100%; right:0; transform:none}
   .hero-language button {min-width:34px}
-  .hero-statement {top:calc(var(--center) + var(--logo-h) / 2 + 28px); left:50%; transform:translateX(-50%); width:min(90%,18em); text-align:center; font-size:clamp(16px,4.5vw,24px)}
+  .hero .hero-statement {top:calc(100% + 28px); left:50%; transform:translateX(-50%); width:min(90vw,18em); text-align:center; font-size:clamp(16px,4.5vw,24px)}
   .hero-scene img {object-position:67% center}
   .hero-scene::after {content:""; position:absolute; inset:0; background:linear-gradient(white,rgba(255,255,255,.82) 24%,transparent 42%,transparent 62%,rgba(255,255,255,.96) 84%,white)}
 }
 @media(max-height:520px) and (orientation:landscape) {
-  .hero {--center:calc(50% + var(--mast-height) / 2)}
   .hero-language {font-size:10px}
 }
 @media(prefers-reduced-motion:reduce) {.loader {display:none}}
