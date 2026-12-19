@@ -1,13 +1,20 @@
-// The catalogue is shared with the services page. Only the arrangement of
-// the conditions, display labels and line breaks differ in this layout.
-const plan = require('../assets/services/master.webp')
-const locations = require('../assets/services/master-a.webp')
-const massing = require('../assets/services/master-b.webp')
+const plates = require.context('../assets/services', false, /\.webp$/)
+const picture = name => plates('./' + name + '.webp')
+const covers = {
+  'master-plan': ['master', 1144, 845, 'Мастер-план жилого квартала с двором, проездами и пешеходными связями'],
+  sketch: ['sketch', 1098, 779, 'Аксонометрический эскиз квартала с жилыми корпусами'],
+  project: ['project', 1800, 687, 'План здания с цветной схемой инженерных сетей'],
+  working: ['working', 1800, 687, 'Рабочие чертежи с планами и разрезами здания']
+}
 const number = i => String(i + 1).padStart(2, '0')
-const workShapes = [3,0,1,2,3]
 const mark = i => `<i class="form form-${i}" aria-hidden="true"></i>`
+const workShape = i => mark((i+3)%4)
 
 function hero(service, services) {
+  const [asset, width, height, alt] = covers[service.id]
+  const requirement = service.id === 'master-plan'
+    ? 'Необходимо оценить возможности участка, сравнить варианты застройки и выбрать направление дальнейшего проектирования'
+    : service.when
   return `<section class="mp-hero">
     <div class="mp-hero-pin">
       <div class="mp-lead night" data-night>
@@ -24,19 +31,21 @@ function hero(service, services) {
             <h1>${service.name}</h1>
           </div>
           <dl class="mp-summary">
-            <div><dt>Что нужно</dt><dd>Необходимо оценить возможности участка, сравнить варианты застройки и выбрать направление дальнейшего проектирования</dd></div>
+            <div><dt>Что нужно</dt><dd>${requirement}</dd></div>
             <div><dt>Что делаем</dt><dd>${service.what}</dd></div>
           </dl>
         </div>
       </div>
       <figure class="mp-plan">
-        <img src="${plan}" width="1144" height="845" fetchpriority="high" alt="Мастер-план жилого квартала с двором, проездами и пешеходными связями">
+        <img src="${picture(asset)}" width="${width}" height="${height}" fetchpriority="high" alt="${alt}">
       </figure>
     </div>
   </section>`
 }
 
 function conditions(s) {
+  const [asset] = covers[s.id]
+  const order = s.id === 'master-plan' ? [0,2,1] : [0,1,2]
   const view = (src, i) => `<figure class="mp-photo">
     <a href="${src}" aria-label="Увеличить. ${s.captions[i]}">
       <img src="${src}" alt="${s.captions[i]}" loading="lazy">
@@ -49,11 +58,11 @@ function conditions(s) {
   </div>`
   return `<section class="mp-conditions grid">
     <h2 class="mp-title" data-reveal>Условия для этапа</h2>
-    ${view(locations,0)}
-    ${note(0,1)}
-    ${note(2,2)}
-    ${view(massing,1)}
-    ${note(1,3)}
+    ${view(picture(asset+'-a'),0)}
+    ${note(order[0],1)}
+    ${note(order[1],2)}
+    ${view(picture(asset+'-b'),1)}
+    ${note(order[2],3)}
   </section>`
 }
 
@@ -72,13 +81,13 @@ function chapter(previous, name, content) {
 
 function work(s) {
   return `<div class="mp-work-inner">
-    <h2 class="mp-label"><span class="mp-emblem">${workShapes.map(mark).join('')}</span>Что входит в работу</h2>
+    <h2 class="mp-label"><span class="mp-emblem">${s.scope.map((_,i) => workShape(i)).join('')}</span>Что входит в работу</h2>
     <ol class="mp-rows">
       ${s.scope.map(([name, text], i) => `<li>
         <button type="button" class="mp-choose" aria-label="${number(i)}. ${name}" aria-controls="mp-step-${i}"></button>
         <span class="mp-small" aria-hidden="true"><span>${number(i)}</span>${name}</span>
         <div class="mp-expanded" id="mp-step-${i}">
-          <h3><span>${number(i)}</span>${mark(workShapes[i])}<span>${name}</span></h3>
+          <h3><span>${number(i)}</span>${workShape(i)}<span>${name}</span></h3>
           <p>${text}</p>
         </div>
       </li>`).join('')}
@@ -88,11 +97,11 @@ function work(s) {
 }
 
 function results(s) {
-  const metrics = [
+  const metrics = s.id === 'master-plan' ? [
     ['до 4','Вариантов<br> планировочной схемы'],
     ['ТЭП','Для сравнения<br> вариантов'],
     ['1','Схема предварительных<br> инженерных сетей']
-  ]
+  ] : s.results
   return `<section class="mp-results">
     <div class="mp-result-pin">
       <div class="mp-result-content grid">
@@ -113,8 +122,8 @@ function inputs(s) {
   return `<section class="mp-stack night" data-night>
     <h2 class="mp-label" data-reveal>${mark(2)}Что нужно на входе</h2>
     ${s.inputs.map(([name,text], i) => `<article>
-      <div>${mark([0,3,1][i])}
-        <h3>${name.replace(' ','<br>')}</h3>
+      <div>${mark([0,3,1,2][i])}
+        <h3${name.length > 32 ? ' class="mp-long"' : ''}>${name.replace(/^(\S+) (\S+)$/,'$1<br>$2')}</h3>
         <p>${text}</p>
       </div>
     </article>`).join('')}
@@ -131,7 +140,7 @@ function limits(s) {
   </div>`
 }
 
-exports.masterPlan = (s, services) => `
+exports.serviceDetail = (s, services) => `
   ${hero(s, services)}
   ${chapter(conditions(s), 'work', work(s))}
   ${results(s)}
@@ -141,8 +150,8 @@ exports.masterPlan = (s, services) => `
     <img alt=""><p></p>
   </dialog>`
 
-exports.masterDate = s => `<section class="mp-date turn-source grid">
+exports.serviceDate = s => `<section class="mp-date turn-source grid">
   <h2 class="mp-title" data-reveal>Срок</h2>
-  <p data-reveal>${s.duration[0]}</p>
+  <p data-reveal>${s.duration[0].replace(' / ', ' /<br> ')}</p>
   <p data-reveal>${s.duration[1]}</p>
 </section>`

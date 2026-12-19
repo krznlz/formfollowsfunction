@@ -33,7 +33,7 @@ function turnPaper({layer,axis,stage}, t, w, h, finish, guide) {
   }
 }
 
-export function mountMasterPlan(motion) {
+export function mountServiceDetail(motion) {
   const body=document.body, mast=one('.mast')
   const hero=one('.mp-hero'), intro=one('.mp-lead-copy'), plate=one('.mp-plan')
   const conditions=one('.mp-conditions')
@@ -112,7 +112,7 @@ export function mountMasterPlan(motion) {
     step=h*1.12
     turn=h*1.22
     first=turn+h*.46
-    drift=h*2.52
+    drift=h*(cards.length-1+.52)
     work.style.setProperty('--travel',px(first+(stepCount-.36)*step))
     boundary.style.setProperty('--deck-space',px(drift-h))
     boundary.style.setProperty('--travel',px(turn+h*1.14))
@@ -191,7 +191,7 @@ export function mountMasterPlan(motion) {
 
   function drawResults(p){
     stats.forEach((stat,i)=>{
-      const progress=clamp(3*p-i)
+      const progress=clamp(stats.length*p-i)
       stat.style.setProperty('--fill',progress*100+'%')
       const dark=ease((progress-.39)/.22)
       targets[i].style.opacity=.31+.69*dark
@@ -199,7 +199,7 @@ export function mountMasterPlan(motion) {
   }
 
   function drawInputs(travel) {
-    const phase=2.52*(1+travel/drift)
+    const phase=(drift+travel)/h
     cards.forEach((card,i)=>{
       const p=i===0?1:ease((phase-i+.82)/.82)
       card.style.transform='translate3d(0,'+((1-p)*100)+'%,0)'

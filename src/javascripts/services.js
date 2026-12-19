@@ -3,8 +3,7 @@ import '../stylesheets/base.css'
 import '../stylesheets/footer.css'
 import '../stylesheets/services.css'
 import '../stylesheets/service-detail.css'
-import '../stylesheets/master-plan.css'
-import { mountMasterPlan } from './master-plan.js'
+import { mountServiceDetail } from './service-detail.js'
 import './roll.js'
 // ФЗ • Чертежи • начало
 // Было import {planView} from './quarter.js'
@@ -56,8 +55,7 @@ const footer = one('.fz-contact')
 const rows = all('.focus-list li')
 const dark = all('[data-night]')
 const zoom = one('.zoom')
-const master = one('.master-plan') && mountMasterPlan(motion)
-const photo = one('.hero-pair figure')
+const detail = one('.detail') && mountServiceDetail(motion)
 const hero = one('.sv-hero')
 const heroFrame = one('.sv-hero-frame')
 let fixedTime=false, spinning=false, height, width, lastY=scrollY, frame=0
@@ -222,13 +220,9 @@ function sweep(){
 
 function draw(){
   frame=0
-  if(master)master.draw()
+  if(detail)detail.draw()
   if(hero)updateHero()
   if(compare)updateSteps()
-  if(motion.matches && photo){
-    const box=photo.getBoundingClientRect()
-    css(photo,'--departure',clamp(1-box.bottom/height))
-  }
   const focus=height*.48
   let nearest=0, distance=Infinity
   rows.forEach((row,i)=>{
@@ -256,7 +250,7 @@ function measure(){
   document.body.classList.toggle('motion',motion.matches)
   width=document.documentElement.clientWidth
   height=document.documentElement.clientHeight
-  if(master)master.measure()
+  if(detail)detail.measure()
   if(compare){
     const turnSpace=paperTurn ? paperTurn.extra() : 0
     step=Math.max(1,(compare.offsetHeight-screen.offsetHeight-turnSpace)/3.75)
@@ -360,7 +354,7 @@ for(const item of items){
 }
 
 if(zoom && zoom.showModal){
-  for(const link of all('.plates a, .mp-photo a'))link.addEventListener('click',event=>{
+  for(const link of all('.mp-photo a'))link.addEventListener('click',event=>{
     if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
     event.preventDefault()
     const image=link.querySelector('img')

@@ -1,18 +1,16 @@
 // Rendered at build time. Each URL has its own complete, readable HTML.
 const { overview, services } = require('./catalogue.json')
-const { masterPlan, masterDate } = require('./master-plan.js')
+const { serviceDetail, serviceDate } = require('./service-detail.js')
 const footer = require('../footer.html').default
 const panorama = require('../assets/services/panorama.webp')
-const plates = require.context('../assets/services', false, /\.webp$/)
-const picture = name => plates('./' + name + '.webp')
 const number = i => String(i + 1).padStart(2, '0')
 const shape = i => `<i class="form form-${i % 4}" aria-hidden="true"></i>`
 
-function tabs(current) {
+function tabs() {
   return `<nav class="sv-tabs" aria-label="Виды услуг">
     ${services.map(({ id, name }, i) => `
-      <a id="tab-${id}" href="${current ? id + '.html' : '#stage-' + id}" ${current === id ? 'aria-current="page"' : ''}>
-        <span>${number(i)}</span><span${current ? ' class="roll-text"' : ''}>${name}</span>
+      <a id="tab-${id}" href="#stage-${id}">
+        <span>${number(i)}</span><span>${name}</span>
       </a>`).join('')}
   </nav>`
 }
@@ -80,10 +78,10 @@ function questions() {
   </section>`
 }
 
-function breadcrumbs(service) {
+function breadcrumbs() {
   return `<nav class="crumbs" aria-label="Навигационная цепочка">
     <a class="rule-link" href="index.html">Главная</a> /
-    ${service ? `<a class="rule-link" href="services.html">Услуги</a> / <span aria-current="page">${service.name}</span>` : '<span aria-current="page">Услуги</span>'}
+    <span aria-current="page">Услуги</span>
   </nav>`
 }
 
@@ -110,82 +108,8 @@ function catalogue() {
     ${schedule()}`
 }
 
-function register(title, rows) {
-  return `<section class="register">
-    <h2 data-reveal>${title}</h2>
-    <ol>${rows.map(([name, copy], i) => `
-      <li class="grid" data-reveal>
-        <span>${number(i)}</span><h3>${name}</h3><p>${copy}</p>
-      </li>`).join('')}</ol>
-  </section>`
-}
-
-function detail(s, index) {
-  const title = s.title.split(': ')
-  const asset = s.id
-  return `<section class="detail-hero">
-      <div class="grid title-grid">
-        <h1><span>${shape(index)}${title[0]}:</span> ${title[1]}</h1>
-        <span aria-hidden="true">${number(index)}</span>
-      </div>
-      <div class="grid hero-pair">
-        <figure><img src="${picture(asset)}" alt="${s.name}" fetchpriority="high"></figure>
-        <div><p>${s.when}</p><p>${s.what}</p></div>
-      </div>
-      ${tabs(s.id)}
-    </section>
-    <section class="needs grid warm">
-      <h2>Когда нужен этот этап</h2>${focusRows(s.needs)}
-    </section>
-    ${register('Что входит в работу', s.scope)}
-    <div class="plates grid">
-      ${s.captions.map((caption, i) => `<figure data-reveal>
-        <a href="${picture(asset + (i ? '-b' : '-a'))}" aria-label="Увеличить. ${caption}">
-          <img loading="lazy" src="${picture(asset + (i ? '-b' : '-a'))}" alt="${caption}">
-        </a><figcaption>${caption}</figcaption>
-      </figure>`).join('')}
-    </div>
-    <section class="outputs night" data-night>
-      <div class="grid">
-        <h2 data-reveal>Что получает заказчик</h2><p data-reveal>${s.takeaway}</p>
-      </div>
-      <dl class="facts">${s.results.map(([value, name], i) => `
-        <div data-reveal><dt>${shape(i)}${name}</dt><dd>${value}</dd></div>`).join('')}
-      </dl>
-    </section>
-    ${register('Что нужно на входе', s.inputs)}
-    <section class="limits warm">
-      <h2 data-reveal>Граница этапа</h2>
-      <div class="grid">${s.limits.map(([name, copy], i) => `
-        <div data-reveal>
-          <h3>${shape(index + i)}${name}</h3>
-          <p>${copy}</p>
-        </div>`).join('')}</div>
-    </section>
-    <dialog class="zoom" aria-label="Иллюстрация">
-      <button type="button" aria-label="Закрыть"></button>
-      <img alt=""><p></p>
-    </dialog>`
-}
-
-function durationSection(s, index) {
-  const next = services[index + 1]
-  return `<section class="detail-date turn-source">
-    <div class="grid">
-      <h2>Сроки</h2>
-      <p>${s.duration[0]}</p>
-      <p>${s.duration[1]}</p>
-    </div>
-    <div class="next-stage">
-      <a class="rule-link more" href="${next ? next.id : 'services'}.html">${next ? next.name : 'Услуги'}</a>
-    </div>
-  </section>`
-}
-
 module.exports = ({ htmlWebpackPlugin }) => {
-  const index = services.findIndex(s => s.id === htmlWebpackPlugin.options.page)
-  const service = services[index]
-  const master = service?.id === 'master-plan'
+  const service = services.find(s => s.id === htmlWebpackPlugin.options.page)
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -197,9 +121,9 @@ module.exports = ({ htmlWebpackPlugin }) => {
   <link rel="preload" href="${require('../assets/fonts/onest-medium.woff')}" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="${require('../assets/fonts/onest-semibold.woff')}" as="font" type="font/woff" crossorigin>
 </head>
-<body id="top" class="${master ? 'detail master-plan' : service ? 'detail' : 'catalogue'}">
+<body id="top" class="${service ? 'detail ' + service.id : 'catalogue'}">
 <a class="skip" href="#main">К содержанию</a>
-<header class="mast${master ? ' is-dark' : ''}">
+<header class="mast${service ? ' is-dark' : ''}">
   <a class="brand" href="index.html" aria-label="Форма следует за функцией — на главную"><span class="brand-sign" aria-hidden="true"></span></a>
   <nav class="mast-links" aria-label="Основная навигация">
     <a href="services.html" aria-current="${service ? 'location' : 'page'}">услуги</a>
@@ -210,10 +134,10 @@ module.exports = ({ htmlWebpackPlugin }) => {
   <a class="mast-cta" href="brief.html">Обсудить задачу</a>
 </header>
 <main id="main">
-  ${master ? masterPlan(service, services) : service ? breadcrumbs(service) + detail(service, index) : catalogue()}
+  ${service ? serviceDetail(service, services) : catalogue()}
 </main>
 <div class="turn">
-  ${master ? masterDate(service) : service ? durationSection(service, index) : questions()}
+  ${service ? serviceDate(service) : questions()}
   <div class="turn-mask night">
     <div class="turn-line" aria-hidden="true"></div>
     ${footer}
