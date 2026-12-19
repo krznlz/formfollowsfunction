@@ -65,8 +65,9 @@ function drawFold(reveal, proportion) {
 function language(value) {
   english = value
   hero.classList.toggle('show-ff', value)
+  document.querySelector('.brand').classList.toggle('is-english', value)
   wordmark.setAttribute('aria-pressed', String(value))
-  wordmark.setAttribute('aria-label', value ? 'Form follows function. Показать знак ФЗ' : 'Форма следует за функцией. Показать знак FF')
+  wordmark.setAttribute('aria-label', value ? 'Form follows function. Показать по-русски' : 'Форма следует за функцией. Показать по-английски')
   buttons.forEach(button => button.setAttribute('aria-pressed', String((button.dataset.lang === 'en') === value)))
 }
 

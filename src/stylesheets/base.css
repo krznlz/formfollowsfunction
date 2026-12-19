@@ -22,6 +22,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Onest";
+  src: url("../assets/fonts/onest-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --white: #FFFFFF;
   --ink: #181916;
@@ -32,11 +40,11 @@
   --light-rule: rgb(255 255 255 / 32%);
   --light-note: rgb(255 255 255 / 72%);
   --sans:"Onest",sans-serif;
-  --mast-height: 72px;
+  --mast-height: 64px;
   --ease: cubic-bezier(.22,.62,.22,1);
-  --display: 600 clamp(2.5rem, 6.111111vw, 9rem)/1.090909 var(--sans);
+  --display: 600 clamp(2.5rem, 5.972222vw, 9rem)/1.1 var(--sans);
   --heading: 600 clamp(2rem, 4.444444vw, 6rem)/1.07 var(--sans);
-  --body: 500 clamp(1rem, 1.111111vw, 1.375rem)/1 var(--sans);
+  --body: 500 clamp(1rem, 1.111111vw, 1.375rem)/1.1 var(--sans);
   --rubric: 500 clamp(1rem, 1.25vw, 1.5rem)/1.222222 var(--sans);
   --caption: 500 .75rem/1.330833 var(--sans);
   --lead: 600 clamp(1.125rem,2.222222vw,3rem)/1.28125 var(--sans);
@@ -94,7 +102,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible {
 .skip:focus {transform:none}
 .eyebrow {font:500 .75rem/1.35 var(--sans);letter-spacing:.065em}
 html {scroll-padding-top:var(--mast-height)}
-main {padding-top:var(--mast-height)}
 .mast {
   position:fixed; inset:0 0 auto; z-index:25;
   display:grid; grid-template-columns:42.45% auto 1fr; align-items:center;
@@ -106,16 +113,19 @@ main {padding-top:var(--mast-height)}
 .mast-links {justify-self:start;gap:16px;gap:round(nearest, clamp(16px,2.78vw,40px), 4px)}
 .mast-links a {
   position:relative;display:inline-flex;align-items:center;min-height:44px;
-  font:500 1rem/1 var(--sans);letter-spacing:-.02em;
+  font:500 1rem/1.1 var(--sans);letter-spacing:-.02em;
 }
 .mast-links a::before {
-  content:""; position:absolute; left:-15px; top:calc(50% - 3.5px); width:2px; height:2px;
-  background:currentColor; box-shadow:5px 0,0 5px,5px 5px;
-  opacity:0; transform:translateX(-4px); transition:opacity .22s,transform .28s var(--ease);
+  content:""; position:absolute; left:50%; bottom:calc(50% + 13px);
+  width:1px; height:var(--mast-height); background:currentColor;
+  transform-origin:bottom; transform:scaleY(0); transition:transform .32s var(--ease);
 }
-.mast-links a:is(:hover,:focus-visible,[aria-current])::before {opacity:1;transform:none}
+.mast-links a:is(:hover,:focus-visible,[aria-current])::before {transform:scaleY(1)}
+.nav-roll {display:block; height:1.26em; line-height:1.26; overflow:hidden}
+.nav-roll span {display:block; transition:transform .36s cubic-bezier(.33,.04,.16,1)}
+.mast-links a:is(:hover,:focus-visible) .nav-roll span {transform:translateY(-100%)}
 .mast-cta {
-  justify-self:end;justify-content:center;gap:8px;min-height:40px;padding:8px 12px;
+  justify-self:end;justify-content:center;gap:11.3137px;min-height:40px;padding:8px 12px;
   font-size:1rem;line-height:1.159375;letter-spacing:-.02em;
   color:var(--white);background:var(--ink);transition:background .3s;
 }
@@ -131,50 +141,6 @@ main {padding-top:var(--mast-height)}
 
 main section[id] {scroll-margin-top:0}
 
-/* Contacts */
-.fz-contact {
-  --night: var(--ink);
-  color: var(--white);
-  background: var(--night);
-  padding: 32px var(--gutter) 36px;
-  padding: round(nearest, clamp(32px, 6.5svh, 90px), 4px) var(--gutter) round(nearest, clamp(36px, 9svh, 116px), 4px);
-}
-.fc-directory dt {font:500 .875rem/1.15 var(--sans); letter-spacing:-.025em}
-.fc-grid {
-  display: grid;
-  grid-template-columns: var(--columns);
-  gap: var(--gap);
-  align-items: start;
-  padding: 56px 0 60px;
-  padding: round(nearest, clamp(54px, 8.3svh, 120px), 4px) 0 round(nearest, clamp(58px, 10svh, 145px), 4px);
-}
-.fc-invitation { grid-column: 1 / 7; }
-.fc-prompt {
-  max-width: 29ch;
-  font: 500 clamp(1.35rem, 2.25vw, 2.7rem)/1.15 var(--sans);
-  letter-spacing: -.045em;
-  text-wrap: pretty;
-}
-.fc-cta {
-  margin-top: 24px;
-  margin-top: round(nearest, clamp(24px, 4.5svh, 52px), 4px);
-  color: var(--ink);
-  background: var(--white);
-}
-.fc-cta:is(:hover, :focus-visible) { background: var(--paper); }
-.fc-copy { grid-column: 8 / -1; width: fit-content; max-width: 100%; }
-.fc-copy:focus-visible, .fz-contact a:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
-.fc-directory dt { margin-bottom: 4px; color: var(--light-note); }
-.fc-directory dd {
-  font: 500 clamp(1.3rem, 2.25vw, 2.65rem)/1.14 var(--sans);
-  letter-spacing: -.045em;
-  overflow-wrap: anywhere;
-}
-.fc-directory dd+dt { margin-top: 20px; }
-.fc-socials { display: flex; align-items: center; gap: 8px; list-style: none; margin: 24px 0 0; padding: 0; }
-.fc-socials img { width: 32px; height: 32px; border-radius: 50%; }
-.fc-pending { margin-top: 16px; color: var(--light-note); font-size: .81rem; }
-
 .mast {
   transition:opacity .32s ease, transform .5s var(--ease), visibility 0s, background-color .22s, color .22s;
 }
@@ -185,19 +151,18 @@ main section[id] {scroll-margin-top:0}
   visibility: hidden;
   transition-delay: 0s, 0s, .5s;
 }
-@media (max-width: 620px) {
-  .fc-grid { grid-template-columns: 1fr; gap: 44px; padding-block: 36px 48px; }
-  .fc-invitation, .fc-copy { grid-column: 1; }
-  .fc-prompt { max-width: 28ch; }
-  .fc-cta { min-height: 44px; }
-}
 
 .brand-sign {
-  width: 79.442px;
-  height: 40px;
-  display: block;
-  background: url(../assets/mark-rus.svg) center/contain no-repeat;
+  position:relative; width:63.553px; height:32px; display:block;
 }
+.brand-sign::before,.brand-sign::after {
+  content:""; position:absolute; inset:0;
+  background:url(../assets/mark-rus.svg) center/contain no-repeat;
+  transition:opacity .32s ease;
+}
+.brand-sign::after {background-image:url(../assets/mark-eng.svg); opacity:0}
+.brand:is(.is-english,:hover,:focus-visible) .brand-sign::before {opacity:0}
+.brand:is(.is-english,:hover,:focus-visible) .brand-sign::after {opacity:1}
 .mast.is-rising {background:var(--white)}
 .mast.is-dark:not(.is-rising) {color:var(--white)}
 .mast.is-dark:not(.is-rising) .brand-sign {filter:brightness(0) invert(1)}
@@ -212,16 +177,37 @@ main section[id] {scroll-margin-top:0}
   .brand-sign {width:64px; height:32px}
 }
 @media (max-width: 760px) {
-  :root {--gutter:20px; --gap:12px}
+  :root {--gutter:20px; --gap:12px; --mast-height:72px}
   .mast {grid-template-columns:1fr auto; grid-template-rows:40px 32px}
   .brand {grid-column:1; grid-row:1; min-height:40px}
   .brand-sign {width:56px; height:28px}
   .mast .mast-cta {grid-column:2; grid-row:1; min-height:32px}
   .mast-links {grid-column:1/-1; grid-row:2; width:min(100%,400px); gap:8px; justify-content:space-between}
   .mast-links a {min-height:32px}
-  .mast-links a::before {left:-11px; scale:.8}
+  .mast-links a::before {bottom:calc(50% + 10px); height:7px}
 }
 @media (max-width: 360px) {
   :root {--gutter:16px}
   .mast-links a {font-size:13px}
+}
+
+/* Text links use the same one-pixel track as the links component. */
+a:is(.rule-link,.fx-stage-copy a,.fz-method-link,.fw-contact-link) {
+  position:relative; display:inline-flex; width:fit-content; max-width:100%;
+  line-height:1.1; color:inherit; letter-spacing:-.02em; text-decoration:none;
+}
+a:is(.rule-link,.fx-stage-copy a,.fz-method-link,.fw-contact-link)::after {
+  content:""; position:absolute; inset:calc(50% + .55em + 3px) 0 auto; height:1px;
+  background:linear-gradient(var(--ink),var(--ink)) left/0% 100% no-repeat var(--graphite);
+  transition:background-size .44s var(--ease);
+}
+a:is(.rule-link,.fx-stage-copy a,.fz-method-link,.fw-contact-link):is(:hover,:focus-visible)::after {
+  background-size:100% 100%;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  :is(.clients,.fz-geo,.fz-contact,.mast-cta,.mast.is-dark:not(.is-rising),.flight-stage.dark,.development-frame.has-motto),
+  body:has(.loader:not([hidden]):not(.is-leaving)) {--pointer:var(--light-pointer)}
+  .mast.is-dark:not(.is-rising) .mast-cta,.fz-contact .fc-cta {--pointer:var(--dark-pointer)}
+  .fw-dialog::backdrop {cursor:var(--light-pointer)}
 }

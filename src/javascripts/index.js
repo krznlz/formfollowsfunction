@@ -1,3 +1,4 @@
+import '../stylesheets/pointer.css'
 import '../stylesheets/base.css'
 import '../stylesheets/home.css'
 import '../stylesheets/hero.css'

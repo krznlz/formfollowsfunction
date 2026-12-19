@@ -1,3 +1,5 @@
+import {createGlobe} from './globe.js'
+
 /* Each chapter follows the document scroll. On short viewports all entries flow normally. */
 const setupScrollSteps = (() => {
   const chapters = [];
@@ -12,20 +14,17 @@ const setupScrollSteps = (() => {
 
   function measure(chapter) {
     const {section, stage, count} = chapter;
-    chapter.top = chapter.scrollFocus ? 72 : 0;
+    chapter.top = 0;
     section.style.setProperty('--fz-pin-top', chapter.top + 'px');
     section.classList.remove('is-scroll-story', 'is-reading-story', 'is-linked', 'before-intro');
     section.classList.add('is-measuring-story');
     const compactHeight = Math.ceil(stage.getBoundingClientRect().height);
     const available = viewport() - chapter.top;
-    // With controls in a single row, let the introduction scroll past on short screens.
-    // Once the map and its caption are in view, the usual four scroll stops take over.
+    // On short screens let the intro pass before pinning the globe and its controls.
     chapter.pinned = !reduced.matches && (Boolean(chapter.scrollFocus) || compactHeight <= available + 1);
     const focusMap = chapter.pinned && chapter.scrollFocus && compactHeight > available;
-    if (chapter.scrollFocus) section.classList.toggle('is-map-focused', Boolean(focusMap));
     if (focusMap) {
-      const introHeight = chapter.scrollFocus.getBoundingClientRect().top - stage.getBoundingClientRect().top;
-      chapter.top -= 4 * Math.ceil(Math.max(compactHeight - available, introHeight) / 4);
+      chapter.top -= Math.ceil(compactHeight - available);
       section.style.setProperty('--fz-pin-top', chapter.top + 'px');
     }
     chapter.stride = Math.min(472, Math.max(220, 4 * Math.round(available * .57 / 4)));
@@ -67,18 +66,23 @@ const setupScrollSteps = (() => {
   }
 
   function refresh(chapter, motion) {
+    const position = chapter.section.getBoundingClientRect();
+    const progress = (chapter.top - position.top - chapter.lead) / chapter.stride;
+    if (chapter.scrub && position.top < viewport() * 1.4 && position.bottom > -viewport() * .4) {
+      const current = chapter.pinned ? progress : chapter.index;
+      chapter.scrub(Math.max(0, Math.min(chapter.count - 1, current)));
+    }
     if (!chapter.pinned && chapter.scrollFocus) {
       if (chapter.index === -1) setIndex(chapter, 0, false);
       return;
     }
-    const position = chapter.section.getBoundingClientRect();
     if (chapter.lead) introduce(chapter, position.top);
     let index = 0;
     if (position.bottom <= chapter.top) {
       index = chapter.count - 1;
     } else if (position.top <= viewport()) {
       if (chapter.pinned) {
-        index = Math.round((chapter.top - position.top - chapter.lead) / chapter.stride);
+        index = Math.round(progress);
       } else {
         const line = readingLine(chapter);
         chapter.markers.forEach((marker, i) => {
@@ -110,8 +114,8 @@ const setupScrollSteps = (() => {
   reduced.addEventListener('change', () => schedule(true));
   if (document.fonts) document.fonts.ready.then(() => schedule(true));
 
-  return function ({section, stage, count, activate, scrollFocus = null}) {
-    const chapter = {section, stage, count, activate, scrollFocus, index: -1,
+  return function ({section, stage, count, activate, scrub, scrollFocus = null}) {
+    const chapter = {section, stage, count, activate, scrub, scrollFocus, index: -1,
       markers: Array.from(section.querySelectorAll('[data-story-step]'))};
     chapters.push(chapter);
     measure(chapter);
@@ -121,6 +125,7 @@ const setupScrollSteps = (() => {
         if (!Number.isInteger(index) || index < 0 || index >= count) return;
         if (!chapter.pinned && chapter.scrollFocus) {
           setIndex(chapter, index, true);
+          chapter.scrub?.(index);
           return;
         }
         const offset = chapter.pinned
@@ -144,7 +149,8 @@ const setupScrollSteps = (() => {
   }));
   let pending = false;
   let previousY = window.scrollY;
-  const darkSections = [clients, document.getElementById('history')];
+  const flight = document.querySelector('.flight-stage');
+  const darkSections = [clients, document.getElementById('history'), flight];
   function renderScroll() {
     pending = false;
     const top = mast.offsetHeight;
@@ -153,6 +159,7 @@ const setupScrollSteps = (() => {
     if (y === 0 || y !== previousY) mast.classList.toggle('is-rising', y > 0 && y < previousY);
     previousY = y;
     mast.classList.toggle('is-dark', darkSections.some(section => {
+      if (section === flight && !flight.classList.contains('dark')) return false;
       const area = section.getBoundingClientRect();
       return area.top <= top / 2 && area.bottom > top / 2;
     }));
@@ -161,12 +168,14 @@ const setupScrollSteps = (() => {
       const area = element.getBoundingClientRect();
       return area.top <= line && area.bottom > line;
     });
+    const current = document.querySelector('.fw-dialog[open]') ? navLinks[1] : active?.link;
     for (const link of navLinks) {
-      if (link === active?.link) link.setAttribute('aria-current', 'location');
+      if (link === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
   }
   function queueScroll() { if (!pending) {pending=true;requestAnimationFrame(renderScroll);} }
+  new MutationObserver(queueScroll).observe(document.querySelector('.fw-dialog'), {attributes:true, attributeFilter:['open']});
   window.addEventListener('scroll',queueScroll,{passive:true});
   window.addEventListener('resize',queueScroll,{passive:true});
   renderScroll();
@@ -287,7 +296,6 @@ const setupScrollSteps = (() => {
       if (!changed && reading === lastReading) return;
       const focusHidden = !reading && changed && panels[active].contains(document.activeElement);
       active = index;
-      section.style.setProperty('--step', String(index));
       updateAccess();
       if (focusHidden) tabs[index].focus({preventScroll: true});
       if (animation) animation.cancel();
@@ -351,8 +359,8 @@ const setupScrollSteps = (() => {
     stage,
     count: cities.length,
     scrollFocus: atlas,
-    activate(index, animate) {
-      atlas.classList.toggle('is-instant', !animate);
+    scrub: createGlobe(atlas),
+    activate(index) {
       cities[index].checked = true;
     }
   });

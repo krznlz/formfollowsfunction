@@ -19,7 +19,6 @@
 .loader .square {top:59.16%; left:66.875%}
 .loader .diamond {top:90.84%; left:43.61%; translate:-50% -50%; rotate:45deg}
 
-main {padding-top:0}
 /* Keep the last photograph pinned until the clients panel has covered it. */
 .opening {position:relative; isolation:isolate}
 .hero {
@@ -38,7 +37,7 @@ main {padding-top:0}
   .opening.has-fold .clients {margin-top:270svh}
 }
 .hero-fold,.hero-scene {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
-.hero-scene img {position:absolute; width:108.45%; left:-4.225%; height:108.71%; bottom:calc((1 - var(--reveal)) * 1.4%); max-width:none; object-fit:cover; object-position:50% 80%}
+.hero-scene img {position:absolute; width:108.45%; left:-4.225%; height:108.71%; bottom:min(calc((1 - var(--reveal)) * 5.92873%), calc(100% - var(--board-top) - var(--logo-h))); max-width:none; object-fit:cover; object-position:50% 80%}
 
 /* The canvas measures this same box. The lettering and copy move with it. */
 .hero-board {
@@ -51,43 +50,25 @@ main {padding-top:0}
   pointer-events:none;
 }
 .hero-sign {
-  position: absolute;
-  width: 31.03%;
-  left: 8.46%;
-  top: calc(20.43% + var(--turn) * .16%);
-  pointer-events: auto;
-  container-type: inline-size;
+  position:absolute; width:32.205882%; left:8.455882%; top:15.625%;
+  pointer-events:auto; container-type:inline-size;
 }
-.hero-wordmark {color:var(--ink); position: relative; display: block; width: 100%; aspect-ratio: 422/154; padding: 0}
-.logo-slice {
-  position: absolute;
-  inset: var(--cut) 0 auto;
-  height: 33.3334%;
-  overflow: clip;
+.hero-wordmark {
+  display:grid; width:100%; padding:0; text-align:left; color:var(--ink);
+  text-transform:uppercase; font:700 13.47032cqw/1 var(--sans); letter-spacing:-.01em;
 }
-.logo-slice:first-child {--cut: 0%; --shift: 0%; --delay: 0s}
-.logo-slice:nth-child(2) {--cut: 33.3333%; --shift: -100%; --delay: 40ms}
-.logo-slice:last-child {--cut: 66.6667%; --shift: -200%; --delay: 80ms}
-.logo-slice::before, .logo-slice::after {
-  content: "";
-  position: absolute;
-  inset: var(--shift) 0 auto;
-  height: 300%;
-  background: url(../assets/title-ru.svg) left top/contain no-repeat;
-  transition: transform .48s var(--ease) var(--delay), opacity .32s ease var(--delay);
+.slogan {
+  grid-area:1/1; white-space:nowrap; align-self:start;
+  transition:opacity .24s ease, transform .46s var(--ease), clip-path .46s var(--ease);
+  clip-path:inset(0);
 }
-.logo-slice::after {background-image: url(../assets/title-en.svg); transform: translateY(36%); opacity: 0}
-.show-ff .logo-slice::before {transform: translateY(-36%); opacity: 0}
-.show-ff .logo-slice::after {transform: translateY(0); opacity: 1}
+.slogan[lang=en] {font-size:15.981735cqw; letter-spacing:-.01em}
+.hero:not(.show-ff) .slogan[lang=en] {transform:translateY(12%); opacity:0; clip-path:inset(100% 0 0)}
+.show-ff .slogan:first-child {transform:translateY(-12%); opacity:0; clip-path:inset(0 0 100%)}
 .hero-language {
-  position: absolute;
-  top: calc(85.77% + 4.95% * var(--turn));
-  right: -2.37%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center; gap: .28em;
-  font: 500 3.79147cqw/1 var(--sans);
-  letter-spacing: -.02em;
+  position:absolute; top:6.16cqw; right:0; transform:translateY(-50%);
+  display:flex; align-items:center; gap:.28em;
+  font:500 max(12px,3.653cqw)/1.1 var(--sans); letter-spacing:-.02em;
 }
 .hero-language button {padding: 0; min-height: 40px; letter-spacing: inherit}
 .hero-language button::before {content: "["; display:none}
@@ -103,10 +84,10 @@ main {padding-top:0}
 }
 .show-ff .hero-statement {left:27.353%; top:81.912%}
 @media(max-aspect-ratio:6/5) {
-  /* Stack the wordmark above the photo. The group still starts at mast + 48px. */
+  /* Keep the slogans and language controls clear of the mask on narrow screens. */
   .hero {
-    --title-w:min(76vw,42svh,422px);
-    --board-top:calc(var(--group-top) + var(--title-w) * 154 / 422 + 48px);
+    --title-w:min(78vw,40svh,438px);
+    --board-top:calc(var(--group-top) + var(--title-w) * 210 / 438 + 48px);
     --size:min(calc(100vw - 2 * var(--gutter)),calc((max(540px,100svh) - var(--board-top) - 124px) * 1.9848));
   }
   .hero-stage {min-height:540px}
@@ -121,6 +102,6 @@ main {padding-top:0}
   .hero-scene::after {content:""; position:absolute; inset:0; background:linear-gradient(white,rgba(255,255,255,.82) 24%,transparent 42%,transparent 62%,rgba(255,255,255,.96) 84%,white)}
 }
 @media(max-height:520px) and (orientation:landscape) {
-  .hero-language {font-size:10px}
+  .hero-language {font-size:min(10px,4cqw)}
 }
 @media(prefers-reduced-motion:reduce) {.loader {display:none}}

@@ -18,7 +18,6 @@ body:has(dialog[open]) {overflow:hidden}
   cursor: pointer; list-style: none;
   padding: 0;
 }
-.fw-contact-link { text-decoration: underline; text-underline-offset: .26em; }
 .fw-case-file { padding-top: 16px; }
 .fw-detail-photo { margin: 0; min-width: 0; }
 .fw-detail-photo img {
@@ -78,21 +77,6 @@ body:has(dialog[open]) {overflow:hidden}
   .fw-dialog-content { grid-template-columns: minmax(0,1fr); }
   .fw-dialog-nav { position: sticky; z-index: 1; top: -1px; background: var(--paper); }
 }
-.fz-method-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 16px;
-  margin-top: round(nearest, clamp(15px, 2.5vw, 36px), 4px);
-  font: 500 1rem/1.2 var(--sans);
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: .35em;
-}
-.fz-method-link:hover {
-  text-decoration-thickness: 2px;
-}
-
 .is-scroll-story { position: relative; }
 .is-scroll-story > [data-story-stage] {
   position: sticky;
@@ -129,7 +113,7 @@ body:has(dialog[open]) {overflow:hidden}
 .fz-method h2 {
   font: var(--display);
   letter-spacing: -.02em;
-  text-indent: round(nearest, 7.6%, 4px);
+  text-indent: 11.944444vw;
 }
 .method-notes {
   display: grid;
@@ -186,12 +170,27 @@ body:has(dialog[open]) {overflow:hidden}
   object-position: 50% 50%;
 }
 .development-model { visibility: hidden; }
+.development-frame::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(transparent 40%,rgb(0 0 0 / .03) 46%,rgb(0 0 0 / .56) 62%,rgb(0 0 0 / .6) 68%);
+  opacity:var(--motto,1);
+}
+.development-motto {
+  position:absolute; z-index:1; inset:auto var(--gutter) 10.222222%;
+  color:white; font:var(--display); letter-spacing:-.01em; text-indent:11.944444vw;
+  opacity:var(--motto,1); transform:translateY(calc((1 - var(--motto,1))*32px));
+}
+@media (max-width:760px) {
+  .development-frame::after {background:linear-gradient(transparent 12%, rgb(0 0 0 / .62) 72%)}
+  .development-motto {font-size:clamp(28px,min(9vw,7.5svh),52px); text-indent:0}
+}
 @media (prefers-reduced-motion: no-preference) {
   .fz-method-story.has-track .fz-method {
     position: sticky;
     top: min(var(--mast-height), calc(100svh - var(--approach-height, 100svh)));
   }
-  .has-track .development { height: 310vh; height: 310svh; }
+  .has-model .development {--motto:0}
+  .has-track .development { height: 460vh; height: 460svh; }
   /* Hold the finished model for the next screen of scroll, under the incoming section. */
   .has-track .development-pin {
     position: absolute;
@@ -205,91 +204,82 @@ body:has(dialog[open]) {overflow:hidden}
 @media (max-width: 680px) {
   .fz-method { padding: 48px var(--gutter) 32px; gap: 44px; gap: round(nearest, clamp(44px, 8svh, 76px), 4px); }
   .fz-method h2 { font-size: clamp(2.85rem, 9.5vw, 4.7rem); line-height: .99; letter-spacing: -.02em; }
-  .fz-method h2 { text-indent: 0; }
+
   .method-notes { row-gap: 24px; }
   .method-prose { grid-column: 2 / -1; max-width: 40ch; font-size: clamp(1.08rem, 4.8vw, 1.6rem); line-height: 1.28; }
   .method-subject { grid-column: 1 / -1; max-width: none; }
 
 }
 
-/* Geography: the pin positions use the coordinates of the original 1440 × 600 map. */
-.fz-geo, .fz-geo-stage {color:var(--white); background:var(--ink)}
-.fz-geo-stage {position:relative; overflow:clip; display:grid; align-items:center}
-.fz-geo-atlas {position:relative}
-.map-field {position:relative; width:100%; aspect-ratio: 1440 / 600; pointer-events:none}
-.map-field img {position:absolute; max-width:none}
-.map-dots {top:-.67%; left:0; width:100%}
-.map-grid {top:-142.01%; left:-146.2%; width:393.46%}
-.map-outline {top:6.58%; left:20.61%; width:58.75%}
-.map-pins {position:absolute; inset:0; padding:0; border:0; margin:0; min-width:0}
-.map-pins label {
-  position:absolute; display:block; cursor:pointer; pointer-events:auto;
-  color:var(--white); font:400 clamp(1rem,1.666667vw,2rem)/normal var(--sans); letter-spacing:0;
+/* The copy and the target occupy separate rows even on short screens. */
+.fz-geo, .fz-geo-stage {color:white; background:var(--ink)}
+.fz-geo-stage {position:relative; overflow:clip}
+.fz-geo-atlas {
+  position:relative; min-height:100svh; display:grid;
+  grid-template-rows:minmax(min-content,1fr) max(300px,50svh);
+  isolation:isolate;
 }
-.map-pins label:nth-child(1) {left:58.7%; top:61.65%; width:6.98%; height:18.47%}
-.map-pins label:nth-child(2) {right:43.07%; top:67.64%; width:8.54%; height:12.23%}
-.map-pins label:nth-child(3) {left:74.64%; top:71.63%; width:4.79%; height:12.23%}
-.map-pins label:nth-child(4) {left:21.09%; top:65.89%; width:5.42%; height:13.23%}
-.map-pins input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer}
-.map-pins label::before {
-  content:""; position:absolute; width:12px; height:12px;
-  left:0; bottom:0; translate:-50% 50%;
-  background: url(../assets/map-dot.svg) center/contain no-repeat;
+.map-dots {
+  position:absolute; z-index:-1; pointer-events:none; top:50%; left:50%;
+  width:max(100%,1040px); max-width:none; transform:translate(-50%,-50%);
+  mask-image:linear-gradient(transparent,black 16% 84%,transparent);
 }
-.map-pins label:has(input:checked)::before {width:10px; height:10px; background:white}
-.map-pins label:nth-child(2)::before {left:100%}
-.map-leader {width:100%; height:100%; filter:brightness(0) invert(1); pointer-events:none}
-.map-pins span {
-  position:absolute; top:0; left:100%; padding: 12px 8px; transform:translateY(-50%);
-  opacity:.64; transition:opacity .32s;
-}
-.map-pins label:nth-child(2) span {left:auto; right:100%}
-.map-pins label:is(:hover,:has(input:checked)) span {opacity:1}
-.map-pins label:has(input:focus-visible) span {outline:1px solid}
-.map-focus {
-  top:80.12%; left:58.7%; translate:-50% -50%; width:5.2%; min-width:36px;
-  transition:top .72s var(--ease), left .72s var(--ease);
-}
-.map-pins:has([value="irkutsk"]:checked) .map-focus {left:56.93%; top:79.87%}
-.map-pins:has([value="vladivostok"]:checked) .map-focus {left:74.64%; top:83.86%}
-.map-pins:has([value="sochi"]:checked) .map-focus {left:21.09%; top:79.12%}
-.is-instant .map-focus {transition:none}
 .fz-geo-intro {
-  position:absolute; top:36.416667%; left:50.14%; transform:translate(-50%,-50%);
-  width:64.166667%; text-align:center;
-  font:var(--lead); letter-spacing:-.02em;
+  position:relative; z-index:1; justify-self:center; align-self:end;
+  width:min(28.875em,100% - 2*var(--gutter)); padding-top:calc(var(--mast-height) + 32px);
+  text-align:center; font:var(--lead); letter-spacing:-.02em;
+}
+.map-field {position:relative}
+.globe {
+  position:absolute; top:35%; left:50%; width:min(87svh,94vw,1050px);
+  aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none;
+}
+.globe canvas {
+  width:100%; height:100%; display:block; opacity:.82;
+  mask-image:linear-gradient(transparent,rgba(0,0,0,.25) 22%,black 45%,black 83%,transparent);
+}
+.globe-target {position:absolute; left:50%; top:50%; --acquired:1}
+.globe-target::before {
+  content:""; position:absolute; translate:-50% -50%; width:10px; height:10px;
+  background:white; opacity:var(--acquired);
+}
+.map-focus {
+  position:absolute; max-width:none; width:clamp(54px,8.5svh,75px);
+  translate:-50% -50%; rotate:var(--angle,0deg);
 }
 .map-caption {
-  position:absolute; top:89.176667%; left:58.7%; translate:-50% 0; width:max-content; text-align:center;
-  font:var(--caption); letter-spacing:-.02em;
+  position:absolute; top:clamp(36px,5.3svh,48px); translate:-50% 0;
+  width:max-content; text-align:center; font:var(--caption); letter-spacing:-.02em;
+  opacity:var(--acquired); transform:translateY(calc((1 - var(--acquired))*6px));
 }
 .map-caption span {display:none}
-.fz-geo-atlas:has(input[value="ulan"]:checked) .map-caption span:nth-child(1),
-.fz-geo-atlas:has(input[value="irkutsk"]:checked) .map-caption span:nth-child(2),
-.fz-geo-atlas:has(input[value="vladivostok"]:checked) .map-caption span:nth-child(3),
-.fz-geo-atlas:has(input[value="sochi"]:checked) .map-caption span:nth-child(4) {display:block}
-@media(min-width:901px) {
-  .fz-geo-atlas:has(input[value="irkutsk"]:checked) .map-caption {left:56.93%}
-  .fz-geo-atlas:has(input[value="vladivostok"]:checked) .map-caption {left:74.64%; top:92.91%}
-  .fz-geo-atlas:has(input[value="sochi"]:checked) .map-caption {left:21.09%}
+.fz-geo-atlas:has([value="ulan"]:checked) .map-caption span:nth-child(1),
+.fz-geo-atlas:has([value="irkutsk"]:checked) .map-caption span:nth-child(2),
+.fz-geo-atlas:has([value="vladivostok"]:checked) .map-caption span:nth-child(3),
+.fz-geo-atlas:has([value="sochi"]:checked) .map-caption span:nth-child(4) {display:block}
+.map-pins {
+  position:absolute; left:50%; bottom:clamp(20px,5svh,56px); transform:translateX(-50%);
+  display:flex; gap:clamp(10px,2.4vw,36px); margin:0; border:0; padding:0;
 }
+.map-pins label {
+  position:relative; display:grid; place-items:center; width:44px; height:44px;
+  font:400 clamp(18px,1.666667vw,32px)/1 var(--sans); letter-spacing:0;
+}
+.map-pins input {position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0}
+.map-pins span {opacity:.52; transition:opacity .32s}
+.map-pins label:is(:hover,:has(input:checked)) span {opacity:1}
+.map-pins label:has(input:focus-visible) {outline:1px solid}
+.map-pins label::after {
+  content:""; position:absolute; bottom:-5px; background:white;
+  width:6px; height:6px; transform:scale(0); transition:transform .32s var(--ease);
+}
+.map-pins label:has(input:checked)::after {transform:scale(1)}
 @media(max-width:900px) {
-  .map-caption {left:50%; top:92%}
   .fz-geo-intro br {display:none}
-  .map-field {width:132%; left:-16%}
-  .fz-geo-intro {width:77%; top:36%}
+  .fz-geo-intro {text-wrap:balance}
+  .globe {width:min(92svh,108vw)}
 }
-@media(max-width:620px) {
-  .fz-geo-atlas {padding:120px 0 72px}
-  .map-field {width:144%; left:-22%}
-  .fz-geo-intro {width:calc(100% - 40px); top:24%}
-  .map-pins label::before {width:8px; height:8px}
-  .map-pins label:nth-child(3) {left:74.64%; top:60%; height:24%}
-  .map-pins label:nth-child(4) {top:56%; height:23%}
-  .map-caption {top:auto; bottom:20px}
-  .map-pins span {font-size:.875rem}
-}
-@media(max-width:430px) {
-  .fz-geo-atlas {padding-top:156px}
-  .fz-geo-intro {top:22%; text-wrap:pretty}
+@media(max-height:680px) {
+  .map-pins {bottom:18px}
+  .globe {top:32%}
 }

@@ -204,3 +204,9 @@
 .brief .menu-button span::after {
   background: #fff;
 }
+
+@media (hover:hover) and (pointer:fine) {
+  .brief :is(.menu-button,.menu-cta,.outline:hover,.next:not(:hover),.social) {
+    --pointer:var(--light-pointer);
+  }
+}

@@ -215,7 +215,11 @@ import grading from '../assets/development-grade.webp'
     frameId = 0;
     if (!prepared || motion.matches) return;
     const rect = section.getBoundingClientRect();
-    const progress = clamp(-rect.top / Math.max(1,rect.height-frame.offsetHeight));
+    const travel = clamp(-rect.top / Math.max(1,rect.height-frame.offsetHeight));
+    // Reserve the last quarter for the motto, then hold under the next section.
+    const progress = clamp(travel / .76);
+    frame.style.setProperty('--motto', ease(clamp((travel - .77) / .13)));
+    frame.classList.toggle('has-motto', travel > .835);
     if (Math.abs(progress-lastProgress) < .00005) return;
     lastProgress = progress;
     const w = canvas.width, h = canvas.height;
@@ -246,6 +250,7 @@ import grading from '../assets/development-grade.webp'
   }
   function size() {
     story.style.setProperty('--approach-height', intro.offsetHeight+'px');
+    if (motion.matches) frame.style.removeProperty('--motto');
     if (!prepared || motion.matches) return;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2, 2400/Math.max(1,frame.clientWidth));
     const w = Math.max(1,Math.round(frame.clientWidth*pixelRatio));

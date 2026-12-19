@@ -1,5 +1,3 @@
-import {makeSign} from './sign.js'
-
 (() => {
   const footer = document.querySelector('.services-contact');
   const mast = document.querySelector('.mast');
@@ -13,21 +11,4 @@ import {makeSign} from './sign.js'
     mast.classList.toggle('at-footer', entry.isIntersecting);
   });
   headerObserver.observe(footer);
-
-  const mark = footer.querySelector('.fc-mark')
-  const rotate = makeSign(mark, 620)
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let visible = false, timer
-  function sync() {
-    clearInterval(timer)
-    if (visible && !document.hidden && !reduced.matches && mark.animate) {
-      timer = setInterval(rotate, 1500)
-    }
-  }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    sync()
-  }).observe(mark)
-  reduced.addEventListener('change', sync)
-  document.addEventListener('visibilitychange', sync)
 })()
