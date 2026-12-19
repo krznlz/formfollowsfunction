@@ -17,9 +17,18 @@ const current = (el,selected) => el.classList.toggle('active',selected)
 const compare = one('.comparison')
 const screen = one('.compare-screen')
 const panels = all('.compare-copy')
+const descriptions = all('.compare-description')
+const headings = all('.compare-copy h2')
 const dots = all('.compare-dots button')
 const tabs = all('.comparison .sv-tabs a')
-const drawing = compare && planView(one('.evolution'))
+const figure = one('.evolution')
+const drawing = compare && planView(figure)
+const sheetLabels = [
+  'Мастер-план жилого квартала с озеленённым двором',
+  'На плане поднимаются корпуса. На втором эскизе виден фасад северного корпуса',
+  'Поверх эскизов лежит план типового этажа северного корпуса',
+  'Разрез восьмиэтажного корпуса и увеличенный узел примыкания перекрытия к фасаду'
+]
 const schedule = one('.schedule')
 const timeline = one('.schedule-screen')
 const periods = all('.periods button')
@@ -33,7 +42,7 @@ const rows = all('.focus-list li')
 const dark = all('[data-night]')
 const zoom = one('.zoom')
 const photo = one('.hero-pair figure, .panorama')
-let pinned=false, fixedTime=false, spinning=false, height, width, lastY=scrollY, frame=0
+let fixedTime=false, spinning=false, height, width, lastY=scrollY, frame=0
 let selected=-1, period=0, step=0, interval=0, overlap=0
 
 function choose(index) {
@@ -43,37 +52,31 @@ function choose(index) {
   panels.forEach((panel,i)=>{
     const active = i===index
     current(panel,active)
-    panel.classList.toggle('before', i<index)
-    panel.inert=!active && pinned
+    panel.inert=!active
     current(dots[i],active)
-    if(pinned){
-      tabs[i].tabIndex=active ? 0 : -1
-      tabs[i].setAttribute('aria-selected',String(active))
-    }
+    tabs[i].tabIndex=active ? 0 : -1
+    tabs[i].setAttribute('aria-selected',String(active))
   })
-  screen.classList.toggle('negative',index===2)
-  screen.style.backgroundColor=['var(--paper)','white','var(--ink)','var(--paper)'][index]
-  const top = panels[index].querySelector('h2').offsetHeight - panels[0].querySelector('h2').offsetHeight
-  css(screen,'--extra',Math.max(0,top)+'px')
+  figure.setAttribute('aria-label',sheetLabels[index])
   if(keepFocus) tabs[index].focus({preventScroll:true})
-  const alt=['Мастер-план квартала','Объёмы зданий по контурам плана','Схематичное размещение инженерных сетей','Детализация планов и размерные линии']
-  one('.evolution img').alt=alt[index]
 }
 
 function goToStage(i,instant=false){
-  if(!pinned) return
   const y=scrollY+compare.getBoundingClientRect().top+(.26+i)*step
-  window.scrollTo({top:y,behavior:instant?'instant':'smooth'})
+  window.scrollTo({top:y,behavior:instant || !motion.matches?'instant':'smooth'})
 }
 tabs.forEach((tab,i)=>{
+  tab.setAttribute('role','tab')
+  tab.setAttribute('aria-controls',panels[i].id)
+  panels[i].setAttribute('role','tabpanel')
+  panels[i].setAttribute('aria-labelledby',tab.id)
   dots[i].addEventListener('click',()=>goToStage(i))
   tab.addEventListener('click',event=>{
-    if(!pinned || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
+    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
     event.preventDefault()
     goToStage(i)
   })
   tab.addEventListener('keydown',event=>{
-    if(!pinned) return
     const next={Home:0,End:3,ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,ArrowUp:(i+2)%4,ArrowDown:(i+2)%4}[event.key]
     if(next===undefined) return
     event.preventDefault()
@@ -81,31 +84,37 @@ tabs.forEach((tab,i)=>{
     tabs[next].focus({preventScroll:true})
   })
 })
-function setTabMode(){
-  const nav=one('.comparison .sv-tabs')
-  if(pinned) nav.setAttribute('role','tablist')
-  else nav.removeAttribute('role')
-  one('.compare-dots').hidden=!pinned
-  selected=-1
-  tabs.forEach((tab,i)=>{
-    if(pinned){
-      tab.setAttribute('role','tab')
-      tab.setAttribute('aria-controls',panels[i].id)
-      panels[i].setAttribute('role','tabpanel')
-      panels[i].setAttribute('aria-labelledby',tab.id)
-    }else{
-      for(const attr of ['role','aria-controls','aria-selected','tabindex'])tab.removeAttribute(attr)
-      panels[i].removeAttribute('role')
-      panels[i].removeAttribute('aria-labelledby')
-      panels[i].inert=false
+if(compare){
+  compare.classList.add('pinned')
+  one('.comparison .sv-tabs').setAttribute('role','tablist')
+  one('.compare-dots').hidden=false
+}
+
+// The paper, type and navigation share one reversible timeline. Each stop
+// has a reading interval. No independent timeouts run after scrolling stops.
+let lastStage=-1
+function compareAt(progress){
+  const from=Math.min(3,Math.max(0,Math.floor(progress-.06)))
+  const t=from===3 ? 0 : clamp((progress-from-.38)/.68)
+  const index=from+Math.round(t)
+  const value=motion.matches ? from+t : index
+  if(lastStage!==value){
+    lastStage=value
+    choose(index)
+    // The title leads the copy slightly so the entire column never goes blank.
+    function reveal(node,offset){
+      const fade=smooth((Math.abs(offset)-.2)/.3)
+      node.style.opacity=1-fade
+      node.style.transform='translate3d(0,'+Math.sign(offset)*fade*20+'px,0)'
     }
-  })
-  if(!pinned){
-    screen.style.backgroundColor=''
-    screen.classList.remove('negative')
-    one('.evolution img').alt='Мастер-план квартала'
-    drawing(0)
+    panels.forEach((panel,i)=>{
+      const offset=i-value
+      panel.style.opacity=Math.abs(offset)<.61 ? 1 : 0
+      reveal(headings[i],offset-.1)
+      reveal(descriptions[i],offset+.1)
+    })
   }
+  drawing(value)
 }
 
 // White cells mark the minimum. The quieter extension shows the upper limit.
@@ -132,14 +141,7 @@ periods.forEach((button,i)=>button.addEventListener('click',()=>{
 
 function updateSteps(){
   const box=compare.getBoundingClientRect()
-  if(pinned){
-    const progress=-box.top/step
-    const index=Math.max(0,Math.min(3,Math.floor(progress+.25)))
-    // Keep an identical pose through the reading part of each stop.
-    choose(index)
-    const from=Math.min(3,Math.max(0,Math.floor(progress-.05)))
-    drawing(Math.min(3,from+smooth((progress-from-.45)/.6)))
-  }
+  compareAt(-box.top/step)
   if(fixedTime){
     const pos=-schedule.getBoundingClientRect().top/interval
     const from=Math.min(2,Math.max(0,Math.floor(pos)))
@@ -194,7 +196,7 @@ function draw(){
     const rect=element.getBoundingClientRect()
     return rect.top<=sample && rect.bottom>sample
   }
-  const inDark=dark.some(atTop) || (pinned && selected===2 && atTop(screen))
+  const inDark=dark.some(atTop)
   mast.classList.toggle('is-dark',inDark)
   mast.classList.toggle('at-footer', leaving || footer.getBoundingClientRect().top < height*.5 && !spinning)
 }
@@ -205,20 +207,7 @@ function measure(){
   width=document.documentElement.clientWidth
   height=document.documentElement.clientHeight
   if(compare){
-    pinned=motion.matches && height>=550
-    compare.classList.toggle('pinned',pinned)
-    if(pinned){
-      css(screen,'--extra','0px')
-      const grid=one('.compare-grid')
-      const bottom=grid.offsetTop+grid.offsetHeight
-      if(bottom>screen.clientHeight-12 || panels.some(panel=>{
-        const text=panel.querySelector('.compare-description')
-        return text.scrollHeight>text.clientHeight+1
-      }))pinned=false
-    }
-    compare.classList.toggle('pinned',pinned)
-    setTabMode()
-    step=(compare.offsetHeight-screen.offsetHeight)/3.75
+    step=Math.max(1,(compare.offsetHeight-screen.offsetHeight)/3.75)
     fixedTime=motion.matches && height>=580
     schedule.classList.add('timed')
     schedule.classList.toggle('fixed-time',fixedTime)
@@ -254,6 +243,7 @@ motion.addEventListener('change',measure)
 document.fonts?.ready.then(measure)
 if('ResizeObserver' in window){
   const observer=new ResizeObserver(measure)
+  if(figure)observer.observe(figure)
   observer.observe(source)
   observer.observe(footer)
 }

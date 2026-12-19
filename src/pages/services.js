@@ -2,7 +2,6 @@
 const { overview, services } = require('./catalogue.json')
 const footer = require('../footer.html').default
 const panorama = require('../assets/services/panorama.webp')
-const quarter = require('../assets/services/quarter.webp')
 const plates = require.context('../assets/services', false, /\.webp$/)
 const picture = name => plates('./' + name + '.webp')
 const number = i => String(i + 1).padStart(2, '0')
@@ -22,13 +21,11 @@ function comparison() {
     <div class="compare-screen">
       ${tabs()}
       <div class="compare-grid grid">
-        <figure class="evolution">
-          <img src="${quarter}" width="1144" height="845" alt="Мастер-план квартала">
+        <figure class="evolution" role="img" aria-label="Мастер-план жилого квартала">
           <canvas aria-hidden="true"></canvas>
         </figure>
         ${services.map(({ id, name, summary, link }, i) => `
           <article class="compare-copy" id="stage-${id}" data-step="${i}">
-            <img class="static-stage" src="${picture(i === 0 ? 'master' : id)}" loading="lazy" alt="">
             <h2>${name}</h2>
             <div class="compare-description">
               <p>${summary}</p>
