@@ -1,0 +1,89 @@
+/* The original SVGs, layout boxes and margins remain intact. Filter both
+   endpoints so the return rotation can reverse from any intermediate frame. */
+.questions .answers details summary > .form {
+  flex: none;
+  transform-origin: 50% 50%;
+  transform: rotate(0turn);
+  filter: brightness(1) invert(0%);
+  transition: transform 560ms var(--ease, ease), filter 440ms ease;
+}
+.questions .answers details[open]:not(.closing) summary > .form {
+  transform: rotate(1turn);
+  filter: brightness(0) invert(71.765%);
+}
+.fz-paper-arrival > .needs { background-color: var(--paper,#f4f3ec) }
+.fz-paper-distance, .fz-paper-sweep { display: none }
+.comparison.pinned.fz-paper-origin.fz-paper-moving {
+  --fz-added: 144svh;
+  position: relative;
+  height: calc(580svh + var(--fz-added));
+}
+.fz-paper-moving > .fz-paper-distance {
+  display:block;
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:0;
+  height:var(--fz-added);
+  pointer-events:none;
+}
+.fz-paper-moving .fz-paper-sweep {
+  position:absolute;
+  display:block;
+  inset:0;
+  z-index:12;
+  overflow:hidden;
+  visibility:hidden;
+  pointer-events:none;
+}
+.fz-paper-sector {
+  position:absolute;
+  inset:0;
+  background:var(--paper,#f4f3ec);
+  clip-path:inset(100% 0 0 0);
+}
+.fz-paper-ray {
+  position:absolute;
+  top:calc(50% - .5px);
+  left:50%;
+  width:1px;
+  height:1px;
+  transform-origin:0 50%;
+  background:var(--ink,#181916);
+  opacity:0;
+}
+.fz-paper-arrival.fz-paper-moving {
+  position:relative;
+  margin-top:calc(-1 * var(--fz-viewport));
+  z-index:1;
+  opacity:var(--fz-arrived,0);
+  pointer-events:none;
+}
+.fz-paper-arrival.fz-paper-moving::after {
+  content:"";
+  display:block;
+  height:54svh;
+}
+.fz-paper-arrival.fz-paper-moving > .needs {
+  position:sticky;
+  top:0;
+  min-height:var(--fz-viewport);
+  padding-top:max(var(--space,88px),calc(.48 * var(--fz-viewport) - clamp(82.5px,7vw,137.5px) + 2vw));
+}
+.fz-paper-arrival.fz-paper-moving > .needs > h2 {
+  opacity:var(--fz-title,0);
+  translate:0 var(--fz-title-shift,18px);
+}
+.fz-paper-arrival.fz-paper-moving > .needs > .focus-list {
+  opacity:var(--fz-list,0);
+  translate:0 var(--fz-list-shift,24px);
+}
+@media (max-width:760px) {
+  .fz-paper-arrival.fz-paper-moving > .needs {
+    padding-top:clamp(60px,calc(.48 * var(--fz-viewport) - 176px + 2vw),32svh);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .questions .answers details summary > .form {transition:none}
+  .questions .answers details[open]:not(.closing) summary > .form {transform:none}
+}

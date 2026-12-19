@@ -94,10 +94,10 @@ html:has(.zoom[open]) {overflow:hidden}
   .detail-date p:first-of-type {margin-top:48px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .detail-hero h1,.sv-intro h1,.sv-intro > div,.hero-pair div {animation:rise .75s var(--ease) both}
-  .hero-pair div,.sv-intro > div {animation-delay:.1s}
-  .hero-pair figure,.panorama {animation:unfold .92s var(--ease) both}
-  .hero-pair img,.panorama img {transform:scale(calc(1 + .055*var(--departure,0)))}
+  .detail-hero h1,.hero-pair div {animation:rise .75s var(--ease) both}
+  .hero-pair div {animation-delay:.1s}
+  .hero-pair figure {animation:unfold .92s var(--ease) both}
+  .hero-pair img {transform:scale(calc(1 + .055*var(--departure,0)))}
   .facts [data-reveal]:nth-child(2) {transition-delay:.09s}
   .facts [data-reveal]:nth-child(3) {transition-delay:.18s}
   .plates [data-reveal]:nth-child(2) {transition-delay:.12s}

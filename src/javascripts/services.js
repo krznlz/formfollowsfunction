@@ -3,8 +3,22 @@ import '../stylesheets/base.css'
 import '../stylesheets/footer.css'
 import '../stylesheets/services.css'
 import '../stylesheets/service-detail.css'
+import '../stylesheets/master-plan.css'
+import { mountMasterPlan } from './master-plan.js'
 import './roll.js'
-import {planView} from './quarter.js'
+// ФЗ • Чертежи • начало
+// Было import {planView} from './quarter.js'
+// ФЗ • Чертежи v2 • начало
+// Было graphite-v1
+import '../stylesheets/graphite-v2.css'
+// ФЗ • Поворот к списку • начало
+// Подключение ["v2","import {planView} from './graphite-v2.js'"]
+import {planView} from './graphite-v2.js'
+import '../stylesheets/paper-turn.css'
+import {mountPaperTurn} from './paper-turn.js'
+// ФЗ • Поворот к списку • конец
+// ФЗ • Чертежи v2 • конец
+// ФЗ • Чертежи • конец
 
 const one = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -23,6 +37,7 @@ const dots = all('.compare-dots button')
 const tabs = all('.comparison .sv-tabs a')
 const figure = one('.evolution')
 const drawing = compare && planView(figure)
+const paperTurn = compare && mountPaperTurn(compare,screen,motion)
 const sheetLabels = [
   'Мастер-план жилого квартала с озеленённым двором',
   'На плане поднимаются корпуса. На втором эскизе виден фасад северного корпуса',
@@ -41,9 +56,41 @@ const footer = one('.fz-contact')
 const rows = all('.focus-list li')
 const dark = all('[data-night]')
 const zoom = one('.zoom')
-const photo = one('.hero-pair figure, .panorama')
+const master = one('.master-plan') && mountMasterPlan(motion)
+const photo = one('.hero-pair figure')
+const hero = one('.sv-hero')
+const heroFrame = one('.sv-hero-frame')
 let fixedTime=false, spinning=false, height, width, lastY=scrollY, frame=0
 let selected=-1, period=0, step=0, interval=0, overlap=0
+
+// Use native scrolling. The space after the sticky frame sets the pace.
+let lastTravel=-1, lastRelease=0
+function updateHero(){
+  const bounds=hero.getBoundingClientRect()
+  const inset=mast.offsetHeight
+  mast.classList.toggle('over-plan',bounds.bottom>inset)
+  const view=heroFrame.offsetHeight
+  const distance=bounds.height-view
+  const t=distance>1 ? clamp((inset-bounds.top)/distance) : 0
+  if(t!==lastTravel){
+    lastTravel=t
+    css(heroFrame,'--travel',t*.75+smooth(t)*.25)
+  }
+  // Ease the plan into the page's normal speed as the tabs rise into view.
+  const exit=t===1 ? clamp((inset+view-bounds.bottom)/view) : 0
+  const release=view*.25*(1-(1-exit)**3)
+  if(release!==lastRelease){
+    lastRelease=release
+    css(heroFrame,'--release',release+'px')
+  }
+}
+
+hero?.addEventListener('focusin',event=>{
+  if(!event.target.matches(':focus-visible') || hero.offsetHeight<=heroFrame.offsetHeight)return
+  const link=event.target.getBoundingClientRect()
+  if(link.top<mast.offsetHeight || link.bottom>innerHeight)
+    hero.scrollIntoView({block:'start',behavior:'instant'})
+})
 
 function choose(index) {
   if(index===selected) return
@@ -140,6 +187,7 @@ periods.forEach((button,i)=>button.addEventListener('click',()=>{
 }))
 
 function updateSteps(){
+  if(paperTurn)paperTurn.draw()
   const box=compare.getBoundingClientRect()
   compareAt(-box.top/step)
   if(fixedTime){
@@ -174,6 +222,8 @@ function sweep(){
 
 function draw(){
   frame=0
+  if(master)master.draw()
+  if(hero)updateHero()
   if(compare)updateSteps()
   if(motion.matches && photo){
     const box=photo.getBoundingClientRect()
@@ -206,8 +256,10 @@ function measure(){
   document.body.classList.toggle('motion',motion.matches)
   width=document.documentElement.clientWidth
   height=document.documentElement.clientHeight
+  if(master)master.measure()
   if(compare){
-    step=Math.max(1,(compare.offsetHeight-screen.offsetHeight)/3.75)
+    const turnSpace=paperTurn ? paperTurn.extra() : 0
+    step=Math.max(1,(compare.offsetHeight-screen.offsetHeight-turnSpace)/3.75)
     fixedTime=motion.matches && height>=580
     schedule.classList.add('timed')
     schedule.classList.toggle('fixed-time',fixedTime)
@@ -228,7 +280,9 @@ function measure(){
     height=mask.offsetHeight
     const stay=Math.min(0,height-source.offsetHeight)
     css(turn,'--stay',stay+'px')
-    turnLength=Math.max(1,turn.offsetHeight-source.offsetHeight-overlap)
+    // Let the last answer settle before the line starts covering the page.
+    const readingSpace=parseFloat(getComputedStyle(turn,'::after').marginTop) || 0
+    turnLength=Math.max(1,turn.offsetHeight-source.offsetHeight-overlap-readingSpace)
   }else{
     mask.style.clipPath=''
     footer.style.transform=''
@@ -306,7 +360,7 @@ for(const item of items){
 }
 
 if(zoom && zoom.showModal){
-  for(const link of all('.plates a'))link.addEventListener('click',event=>{
+  for(const link of all('.plates a, .mp-photo a'))link.addEventListener('click',event=>{
     if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
     event.preventDefault()
     const image=link.querySelector('img')

@@ -1,0 +1,336 @@
+/* ФЗ. Виды услуг — общий чертёж. Стили ограничены одним разделом. */
+.comparison.fz-drawing {
+  --ink-fz: var(--ink, #181916);
+  --gray-fz: var(--graphite, #b7b7b7);
+  --edge-fz: 3.75vw;
+  --bar-fz: clamp(56px, 7.805svh, 76px);
+  /* Two optical guides on the reference frame 1440 × 820. */
+  --fz-guide: 53.66%;
+  --fz-base: 74.51%;
+  --fz-top: 25.73%;
+  --fz-square: 12px;
+  --fz-summary: clamp(16px,min(1.25vw,2.4svh),26px);
+  --fz-square-right: 3.33333vw;
+  position: relative;
+  background: white;
+  color: var(--ink-fz);
+  padding: 0;
+  isolation: isolate;
+}
+.comparison.fz-drawing.pinned { height: 580svh }
+.fz-drawing.pinned .compare-screen {
+  display: block;
+  position: sticky;
+  inset: 0 0 auto;
+  padding: 0;
+  margin: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  isolation: isolate;
+}
+body.fz-in-drawing .mast:not(:focus-within) {
+  transform: translateY(-102%);
+  pointer-events: none;
+}
+.fz-drawing.pinned .sv-tabs {
+  position:absolute;
+  inset:0 0 auto;
+  z-index: 4;
+  display:flex;
+  align-items: flex-end;
+  justify-content:space-between;
+  height:var(--bar-fz);
+  width:100%;
+  padding:0 3.3333vw;
+  margin:0;
+  border:0;
+  box-shadow:inset 0 -1px var(--gray-fz);
+  background:white;
+  overflow:visible;
+  gap: 0;
+  color: var(--ink-fz);
+}
+.fz-drawing .sv-tabs a[id] {
+  display:flex;
+  width:auto;
+  height:100%;
+  margin:0;
+  padding:0 0 min(1.95svh, 17px);
+  justify-content:center;
+  align-items:flex-end;
+  gap:1.111vw;
+  font-size:clamp(13px,1.1111vw,22px);
+  font-weight:500;
+  line-height:1.25;
+  white-space:nowrap;
+  letter-spacing:-.02em;
+  color:var(--gray-fz);
+  transition: color .28s ease;
+  border:0;
+  background:none;
+  text-decoration:none;
+}
+.fz-drawing .sv-tabs a[id] span {color:inherit; font:inherit}
+.fz-drawing .sv-tabs a[id]:is([aria-selected="true"],[aria-current="true"],:hover,:focus-visible) {
+  color:var(--ink-fz);
+}
+.fz-drawing .sv-tabs a[id]::after, .fz-drawing .sv-tabs a[id]::before {content:none}
+.fz-drawing .sv-tabs::after, .fz-drawing .sv-tabs::before {
+  content:"";
+  display:block;
+  position:absolute;
+  pointer-events:none;
+  top:auto;
+  bottom:0;
+  left:0;
+  width:var(--fz-end, 0px);
+  height:1px;
+  background:var(--ink-fz);
+}
+.fz-drawing .sv-tabs::after {
+  left:var(--fz-end, 0px);
+  width:1px;
+  bottom:-7px;
+  height:16px;
+}
+.fz-drawing.pinned .compare-grid {
+  display:block;
+  position:absolute;
+  inset:0;
+  max-width:none;
+  margin:0;
+  padding:0;
+  height:100%;
+  width:100%;
+}
+.fz-drawing.pinned .compare-grid .evolution {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-height:none;
+  max-width:none;
+  margin:0;
+  aspect-ratio:auto;
+  z-index:0;
+  pointer-events:none;
+  background:white;
+  opacity:1;
+  transform:none;
+  overflow:hidden;
+}
+.fz-drawing .evolution canvas {
+  display:block;
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+}
+.fz-drawing.pinned .evolution::after, .fz-drawing.pinned .evolution::before {
+  content:none;
+}
+.fz-drawing.pinned .evolution, .fz-drawing.pinned .evolution canvas {
+  mask:none;
+  filter:none;
+}
+.fz-drawing.pinned .compare-grid .compare-copy {
+  position:absolute;
+  inset:0;
+  margin:0; padding:0;
+  width:100%; height:100%;
+  max-width:none;
+  display:block;
+  z-index:1;
+  color:var(--ink-fz);
+  pointer-events:none;
+  transition:none;
+}
+.fz-drawing.pinned .compare-copy h2 {
+  position:absolute;
+  /* Onest 600, last baseline at the x-height plus the optical guide. */
+  top:auto;
+  bottom:calc(100% - var(--fz-guide) - .740em);
+  left:var(--edge-fz);
+  width:45.7%;
+  max-width:none;
+  margin:0; padding:0;
+  font-size:min(6.1111vw,11.1svh);
+  font-weight:600;
+  line-height:1.09091;
+  letter-spacing:-.02em;
+  color:inherit;
+  text-transform:none;
+  hyphens:none;
+  transition:none;
+}
+.fz-drawing.pinned .compare-copy .compare-description {
+  position:absolute;
+  display:block;
+  top:calc(var(--fz-guide) - .2366 * var(--fz-summary));
+  bottom:calc(100% - var(--fz-base));
+  height:auto;
+  left:51.1111%;
+  width:30%;
+  margin:0;
+  padding:0;
+  max-width:none;
+  color:inherit;
+  transition:none;
+}
+.fz-drawing.pinned .compare-description p {
+  margin:0; padding:0;
+  font-size:var(--fz-summary);
+  line-height:1.22222;
+  letter-spacing:-.02em;
+  font-weight:500;
+  max-width:none;
+  width:100%;
+  color:inherit;
+}
+.fz-drawing.pinned .compare-description a.more {
+  position:absolute;
+  left:0;
+  top:auto;
+  bottom:0;
+  padding:0 0 4px;
+  margin:0 0 0 32px;
+  font-size:clamp(14px,1.111vw,22px);
+  font-weight:500;
+  letter-spacing:-.02em;
+  line-height:1.25;
+  width:max-content;
+  white-space:nowrap;
+  max-width:calc(41vw - 32px);
+  color:inherit;
+}
+.fz-drawing .compare-copy.active .compare-description a { pointer-events:auto }
+/* Keep the 44px targets, but position the squares by their own edges.
+   Explicit track height also overrides the original grid's intrinsic cap. */
+.comparison.fz-drawing.pinned .compare-grid .compare-dots:not([hidden]) {
+  position:absolute;
+  inset:var(--fz-top) calc(var(--fz-square-right) + var(--fz-square) / 2 - 22px) auto auto;
+  width:44px;
+  height:calc(var(--fz-base) - var(--fz-top)) !important;
+  min-height:0;
+  max-height:none !important;
+  align-self:stretch;
+  margin:0;
+  padding:0;
+  transform:none;
+  display:block;
+  overflow:visible;
+  z-index:3;
+}
+.fz-drawing.pinned .compare-grid .compare-dots button[data-to] {
+  --slot:0;
+  position:absolute;
+  left:0;
+  top:calc((100% - var(--fz-square)) * var(--slot) + var(--fz-square) / 2 - 22px);
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  margin:0;
+  padding:0;
+  border:none;
+  transform:none;
+  background:none;
+  color:var(--square-color,var(--gray-fz));
+}
+.fz-drawing .compare-dots button[data-to]:nth-child(2) {--slot:.33333333 !important}
+.fz-drawing .compare-dots button[data-to]:nth-child(3) {--slot:.66666667 !important}
+.fz-drawing .compare-dots button[data-to]:nth-child(4) {--slot:1 !important}
+.comparison.fz-drawing.pinned .compare-dots button[data-to]::before {
+  content:"";
+  display:block;
+  position:static;
+  margin:0;
+  width:var(--fz-square);
+  height:var(--fz-square);
+  background:currentColor;
+  transform-origin:center;
+  transform:rotate(var(--spin,0deg));
+  transition:none;
+  animation:none;
+}
+.fz-drawing.pinned .compare-grid .compare-dots button[data-to]:is(:focus-visible,:hover) {color:var(--ink-fz)}
+/* Couple all the transitions to the same eased scroll position. */
+.comparison.fz-drawing.pinned .compare-grid .compare-copy {
+  opacity:var(--fz-opacity,0) !important;
+  transform:none !important;
+}
+.comparison.fz-drawing.pinned .compare-copy :is(h2,.compare-description) {
+  opacity:1 !important;
+  transform:translate3d(0,var(--fz-shift,0px),0) !important;
+  transition:none;
+}
+.fz-drawing .sv-tabs a[id][role="tab"]:not(:hover):not(:focus-visible) {
+  color:var(--tab-color,var(--gray-fz));
+  transition:none;
+}
+@media(max-width:1090px) {
+  .fz-drawing.pinned .compare-copy .compare-description {width:39%}
+  .fz-drawing.pinned .compare-description a.more {margin-left:26px}
+  .fz-drawing .sv-tabs a[id] {font-size:clamp(11px,1.36vw,14px)}
+}
+@media(max-width:760px) {
+  .fz-drawing .sv-tabs a[id] {font-size:14px; padding:0 12px 12px; position:relative}
+  .fz-drawing .sv-tabs a[id] span:last-child {
+    position:absolute;
+    clip-path:inset(50%); width:1px; height:1px; overflow:hidden;
+  }
+}
+@media(max-width:760px) and (orientation:portrait), (max-aspect-ratio: 9/10) {
+  .comparison.fz-drawing {
+    --fz-base:77%;
+    --fz-top:24%;
+    --fz-square:8px;
+    --fz-square-right:4vw;
+  }
+  .fz-drawing.pinned .compare-copy h2 {
+    width:85%;
+    font-size:min(11.15vw,8svh);
+    bottom:54%;
+    left:5vw;
+  }
+  .fz-drawing.pinned .compare-copy .compare-description {
+    width:min(80%, 460px);
+    top:50%;
+    bottom:calc(100% - var(--fz-base));
+    left:5vw;
+  }
+  .fz-drawing.pinned .compare-description p {font-size:clamp(14px,4vw,19px); line-height:1.26}
+  .fz-drawing.pinned .compare-description a.more {
+    position:absolute;
+    display:inline-flex;
+    left:0; top:auto;
+    margin:0 0 0 26px;
+    font-size:clamp(12px,3.55vw,16px);
+    max-width:calc(89vw - 26px);
+  }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .comparison.fz-drawing {
+    --bar-fz:42px;
+    --fz-summary:clamp(11px,3.3svh,15px);
+    --fz-guide:49%;
+    --fz-base:83%;
+    --fz-top:21%;
+    --fz-square:8px;
+  }
+  .fz-drawing.pinned .compare-copy .compare-description {width:40%}
+  .fz-drawing.pinned .compare-copy h2 {font-size:min(6vw,11svh)}
+  .fz-drawing.pinned .compare-description a.more {font-size:clamp(10px,2.65svh,14px); margin-left:22px}
+  .fz-drawing .sv-tabs a[id] {padding-bottom:10px}
+}
+@media(min-height:501px) and (max-height:690px) and (min-aspect-ratio:9/10) {
+  .comparison.fz-drawing {--fz-guide:51%; --fz-base:78%; --fz-summary:clamp(13px,2.44svh,16px)}
+  .fz-drawing.pinned .compare-copy .compare-description {width:36%}
+}
+@media (prefers-reduced-motion: reduce) {
+  .comparison.fz-drawing.pinned {height:475svh}
+  .fz-drawing *,.fz-drawing *::before,.fz-drawing *::after {transition:none!important}
+}

@@ -1,0 +1,148 @@
+// The catalogue is shared with the services page. Only the arrangement of
+// the conditions, display labels and line breaks differ in this layout.
+const plan = require('../assets/services/master.webp')
+const locations = require('../assets/services/master-a.webp')
+const massing = require('../assets/services/master-b.webp')
+const number = i => String(i + 1).padStart(2, '0')
+const workShapes = [3,0,1,2,3]
+const mark = i => `<i class="form form-${i}" aria-hidden="true"></i>`
+
+function hero(service, services) {
+  return `<section class="mp-hero">
+    <div class="mp-hero-pin">
+      <div class="mp-lead night" data-night>
+        <div class="mp-lead-copy">
+          <nav class="crumbs" aria-label="Навигационная цепочка">
+            <a class="rule-link" href="index.html">Главная</a> /
+            <a class="rule-link" href="services.html">Услуги</a> /
+          </nav>
+          <div class="mp-intro">
+            <nav class="mp-services" aria-label="Виды услуг">
+              ${services.map(({id,name}, i) => `<a href="${id}.html" ${id===service.id ? 'aria-current="page"' : ''}>
+                <span>${number(i)}</span><span class="roll-text">${name}</span></a>`).join('')}
+            </nav>
+            <h1>${service.name}</h1>
+          </div>
+          <dl class="mp-summary">
+            <div><dt>Что нужно</dt><dd>Необходимо оценить возможности участка, сравнить варианты застройки и выбрать направление дальнейшего проектирования</dd></div>
+            <div><dt>Что делаем</dt><dd>${service.what}</dd></div>
+          </dl>
+        </div>
+      </div>
+      <figure class="mp-plan">
+        <img src="${plan}" width="1144" height="845" fetchpriority="high" alt="Мастер-план жилого квартала с двором, проездами и пешеходными связями">
+      </figure>
+    </div>
+  </section>`
+}
+
+function conditions(s) {
+  const view = (src, i) => `<figure class="mp-photo">
+    <a href="${src}" aria-label="Увеличить. ${s.captions[i]}">
+      <img src="${src}" alt="${s.captions[i]}" loading="lazy">
+    </a>
+    <figcaption data-reveal>${s.captions[i]}</figcaption>
+  </figure>`
+  const note = (idx, n) => `<div class="mp-condition mp-condition-${n}">
+    <div><h3>${s.needs[idx][0]}</h3><p>${s.needs[idx][1]}</p></div>
+    <span aria-hidden="true">${number(n-1)}</span>
+  </div>`
+  return `<section class="mp-conditions grid">
+    <h2 class="mp-title" data-reveal>Условия для этапа</h2>
+    ${view(locations,0)}
+    ${note(0,1)}
+    ${note(2,2)}
+    ${view(massing,1)}
+    ${note(1,3)}
+  </section>`
+}
+
+// Outgoing content remains pinned underneath the incoming paper.
+function chapter(previous, name, content) {
+  return `<div class="mp-chapter mp-${name}">
+    ${previous}
+    <section class="mp-scroll">
+      <div class="mp-stage">
+        <div class="mp-paper">${content}</div>
+        <div class="mp-axis" aria-hidden="true"></div>
+      </div>
+    </section>
+  </div>`
+}
+
+function work(s) {
+  return `<div class="mp-work-inner">
+    <h2 class="mp-label"><span class="mp-emblem">${workShapes.map(mark).join('')}</span>Что входит в работу</h2>
+    <ol class="mp-rows">
+      ${s.scope.map(([name, text], i) => `<li>
+        <button type="button" class="mp-choose" aria-label="${number(i)}. ${name}" aria-controls="mp-step-${i}"></button>
+        <span class="mp-small" aria-hidden="true"><span>${number(i)}</span>${name}</span>
+        <div class="mp-expanded" id="mp-step-${i}">
+          <h3><span>${number(i)}</span>${mark(workShapes[i])}<span>${name}</span></h3>
+          <p>${text}</p>
+        </div>
+      </li>`).join('')}
+    </ol>
+    <div class="mp-guide" aria-hidden="true"><i></i><i></i></div>
+  </div>`
+}
+
+function results(s) {
+  const metrics = [
+    ['до 4','Вариантов<br> планировочной схемы'],
+    ['ТЭП','Для сравнения<br> вариантов'],
+    ['1','Схема предварительных<br> инженерных сетей']
+  ]
+  return `<section class="mp-results">
+    <div class="mp-result-pin">
+      <div class="mp-result-content grid">
+        <h2 class="mp-label" data-reveal>${mark(2)}Что получает заказчик</h2>
+        <p data-reveal>${s.takeaway.replace('варианта застройки','варианта<br> застройки')}</p>
+        <dl class="mp-stats">
+          ${metrics.map(([value, name]) => `<div data-reveal>
+            <dt>${name}</dt><dd>${value}</dd>
+            <dd class="mp-sight" aria-hidden="true"></dd>
+          </div>`).join('')}
+        </dl>
+      </div>
+    </div>
+  </section>`
+}
+
+function inputs(s) {
+  return `<section class="mp-stack night" data-night>
+    <h2 class="mp-label" data-reveal>${mark(2)}Что нужно на входе</h2>
+    ${s.inputs.map(([name,text], i) => `<article>
+      <div>${mark([0,3,1][i])}
+        <h3>${name.replace(' ','<br>')}</h3>
+        <p>${text}</p>
+      </div>
+    </article>`).join('')}
+  </section>`
+}
+
+function limits(s) {
+  return `<div class="mp-limits grid">
+    <h2 class="mp-title">Границы этапа</h2>
+    ${s.limits.map(([label, text],i) => `<div>
+      <h3>${mark(0)}${i ? label : 'Что этап не заменяет'}</h3>
+      <p>${text}</p>
+    </div>`).join('')}
+  </div>`
+}
+
+exports.masterPlan = (s, services) => `
+  ${hero(s, services)}
+  ${chapter(conditions(s), 'work', work(s))}
+  ${results(s)}
+  ${chapter(inputs(s), 'boundary', limits(s))}
+  <dialog class="zoom" aria-label="Иллюстрация">
+    <button type="button" aria-label="Закрыть"></button>
+    <img alt=""><p></p>
+  </dialog>`
+
+exports.masterDate = s => `<section class="mp-date turn-source grid">
+  <h2 class="mp-title" data-reveal>Срок</h2>
+  <p data-reveal>${s.duration[0]}</p>
+  <p data-reveal>${s.duration[1]}</p>
+</section>`

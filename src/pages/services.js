@@ -1,5 +1,6 @@
 // Rendered at build time. Each URL has its own complete, readable HTML.
 const { overview, services } = require('./catalogue.json')
+const { masterPlan, masterDate } = require('./master-plan.js')
 const footer = require('../footer.html').default
 const panorama = require('../assets/services/panorama.webp')
 const plates = require.context('../assets/services', false, /\.webp$/)
@@ -79,15 +80,29 @@ function questions() {
   </section>`
 }
 
+function breadcrumbs(service) {
+  return `<nav class="crumbs" aria-label="Навигационная цепочка">
+    <a class="rule-link" href="index.html">Главная</a> /
+    ${service ? `<a class="rule-link" href="services.html">Услуги</a> / <span aria-current="page">${service.name}</span>` : '<span aria-current="page">Услуги</span>'}
+  </nav>`
+}
+
 function catalogue() {
-  return `<div class="sv-intro grid">
-      <h1>Услуги</h1>
-      <div>
-        <p>${overview.intro[0]}</p>
-        <a class="rule-link" href="index.html#case-alfa">${overview.intro[1]}</a>
+  return `<div class="sv-hero">
+      <div class="sv-hero-frame">
+        <img class="sv-hero-plan" src="${panorama}" width="1989" height="1769" alt="Аксонометрия территории" fetchpriority="high">
+        <div class="sv-hero-band">
+          ${breadcrumbs()}
+          <div class="sv-intro grid">
+            <h1><span>Услуги</span></h1>
+            <div>
+              <p><span>${overview.intro[0]}</span></p>
+              <a class="rule-link" href="index.html#case-alfa">${overview.intro[1]}</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <figure class="panorama"><img src="${panorama}" alt="Аксонометрия территории" fetchpriority="high"></figure>
     ${comparison()}
     <section class="needs grid">
       <h2>Что подготовить для обсуждения</h2>${focusRows(overview.prepare)}
@@ -107,7 +122,7 @@ function register(title, rows) {
 
 function detail(s, index) {
   const title = s.title.split(': ')
-  const asset = s.id === 'master-plan' ? 'master' : s.id
+  const asset = s.id
   return `<section class="detail-hero">
       <div class="grid title-grid">
         <h1><span>${shape(index)}${title[0]}:</span> ${title[1]}</h1>
@@ -170,6 +185,7 @@ function durationSection(s, index) {
 module.exports = ({ htmlWebpackPlugin }) => {
   const index = services.findIndex(s => s.id === htmlWebpackPlugin.options.page)
   const service = services[index]
+  const master = service?.id === 'master-plan'
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -181,9 +197,9 @@ module.exports = ({ htmlWebpackPlugin }) => {
   <link rel="preload" href="${require('../assets/fonts/onest-medium.woff')}" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="${require('../assets/fonts/onest-semibold.woff')}" as="font" type="font/woff" crossorigin>
 </head>
-<body id="top" class="${service ? 'detail' : 'catalogue'}">
+<body id="top" class="${master ? 'detail master-plan' : service ? 'detail' : 'catalogue'}">
 <a class="skip" href="#main">К содержанию</a>
-<header class="mast">
+<header class="mast${master ? ' is-dark' : ''}">
   <a class="brand" href="index.html" aria-label="Форма следует за функцией — на главную"><span class="brand-sign" aria-hidden="true"></span></a>
   <nav class="mast-links" aria-label="Основная навигация">
     <a href="services.html" aria-current="${service ? 'location' : 'page'}">услуги</a>
@@ -194,14 +210,10 @@ module.exports = ({ htmlWebpackPlugin }) => {
   <a class="mast-cta" href="brief.html">Обсудить задачу</a>
 </header>
 <main id="main">
-  <nav class="crumbs" aria-label="Навигационная цепочка">
-    <a class="rule-link" href="index.html">Главная</a> /
-    ${service ? `<a class="rule-link" href="services.html">Услуги</a> / <span aria-current="page">${service.name}</span>` : '<span aria-current="page">Услуги</span>'}
-  </nav>
-  ${service ? detail(service, index) : catalogue()}
+  ${master ? masterPlan(service, services) : service ? breadcrumbs(service) + detail(service, index) : catalogue()}
 </main>
 <div class="turn">
-  ${service ? durationSection(service, index) : questions()}
+  ${master ? masterDate(service) : service ? durationSection(service, index) : questions()}
   <div class="turn-mask night">
     <div class="turn-line" aria-hidden="true"></div>
     ${footer}

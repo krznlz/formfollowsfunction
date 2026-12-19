@@ -24,12 +24,60 @@ button {padding:0;letter-spacing:inherit}
 .night .form {filter:brightness(0) invert(1)}
 .crumbs {display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:16px var(--gutter) 0; color:var(--graphite); font:var(--caption)}
 .crumbs [aria-current] {color:var(--ink)}
+.catalogue {--hero-inset:72px}
+.catalogue .mast {--mast-height:var(--hero-inset)}
+.mast.over-plan {background:var(--white)}
+.sv-hero {--plan-top:31.25vw; --view:calc(100svh - var(--hero-inset))}
+.sv-hero-frame {
+  position:relative; isolation:isolate; overflow:clip;
+  padding-block:var(--plan-top) 37.5vw
+}
+.sv-hero-plan {
+  position:absolute; inset:0; z-index:-1;
+  width:100%; height:100%; object-fit:cover
+}
+.sv-hero-band {
+  background:var(--white);
+  min-height:calc(var(--view) - var(--plan-top))
+}
 .sv-intro {padding-block:48px var(--row)}
 .sv-intro h1 {grid-column:span 6; font:600 clamp(80px,10vw,220px)/1 var(--sans)}
 .sv-intro > div {grid-column:8/-1; font:var(--lead)}
 .sv-intro .rule-link {display:flex; font:var(--caption); margin-top:24px}
-.panorama {position:relative; height:38.05556vw; overflow:hidden}
-.panorama img {width:100%;height:100%;object-fit:cover}
+@media (min-width:761px) {
+  .sv-intro h1 {margin-top:-.07em}
+}
+@media (min-height:560px) and (prefers-reduced-motion:no-preference) {
+  .motion .sv-hero::after {content:""; display:block; height:132svh}
+  .motion .sv-hero-frame {
+    position:sticky; top:var(--hero-inset); height:var(--view); padding:0;
+    --travel:0
+  }
+  /* The two visible portions always belong to one continuous plan. */
+  .motion .sv-hero-plan {
+    height:auto; min-height:calc(100% + 24svh);
+    --spill:calc(100% - var(--view));
+    --crop:min(18.9vw, var(--spill) * .58);
+    --pan:min(40svh, var(--spill) * .96 - var(--crop));
+    transform:translate3d(0,calc(var(--release, 0px) - var(--crop) - var(--pan) * var(--travel)),0);
+    animation:sv-plan-in 1.4s var(--ease) backwards
+  }
+  .motion .sv-hero-band {
+    padding-bottom:12px;
+    --start:max(12svh, var(--view) - 100%);
+    transform:translate3d(0,calc(var(--start) - (var(--start) + 100%) * var(--travel)),0);
+    animation:sv-band-in 1.15s var(--ease) backwards
+  }
+  .motion .sv-intro :is(h1,p) {overflow:clip; overflow-clip-margin:.06em}
+  .motion .sv-intro :is(h1,p) > span {display:block; animation:sv-rise .95s .22s var(--ease) backwards}
+  .motion .sv-intro p > span {animation-delay:.33s}
+  .motion .sv-intro .rule-link {animation:sv-rise .85s .5s var(--ease) backwards}
+  .motion .sv-hero-band:focus-within,
+  .motion .sv-hero-band:focus-within .sv-intro :is(span,.rule-link) {animation-duration:0s;animation-delay:0s}
+}
+@keyframes sv-plan-in {from {translate:0 3svh}}
+@keyframes sv-band-in {from {translate:0 100%}}
+@keyframes sv-rise {from {opacity:0; transform:translateY(100%)}}
 a.more {margin-left:32px; max-width:calc(100% - 32px);font:var(--body);line-height:1.26}
 .more::before,.zoom button::before {
   content:"";width:16px; height:16px; position:absolute; top:calc(50% - 8px); left:-32px;
@@ -98,7 +146,9 @@ a.more {margin-left:32px; max-width:calc(100% - 32px);font:var(--body);line-heig
 .motion .focus-list h3 {transition:transform .5s var(--ease)}
 .motion .focus-list li:not(.active) h3 {transform:scale(.7)}
 .schedule-screen {padding-block:var(--space)}
-.fixed-time {height:475svh}
+.catalogue {--questions-overlap:70svh}
+/* Keep the timeline's scroll distance independent of the following slide. */
+.fixed-time {height:calc(419svh + var(--questions-overlap))}
 .fixed-time .schedule-screen {
   position:sticky;top:0;height:100svh;display:flex;flex-direction:column;
   justify-content:space-between;padding-block:clamp(90px,16.3svh,240px) 17.2svh
@@ -132,13 +182,14 @@ a.more {margin-left:32px; max-width:calc(100% - 32px);font:var(--body);line-heig
 .turn-mask {position:relative}
 .turn-line {display:none;pointer-events:none}
 .turn.rotating::after {content:""; display:block; height:144svh}
+.catalogue .turn.rotating::after {margin-top:32svh}
 .rotating .turn-source {position:sticky;top:var(--stay,0px)}
 .rotating .turn-mask {
   display:grid;align-items:center;position:sticky;top:0;height:100svh;margin-top:-100svh;
   overflow:clip;clip-path:inset(100% 0 0);isolation:isolate
 }
 .rotating .turn-line {display:block;position:absolute;z-index:2;left:0;top:0;height:1px; width:300vmax;transform-origin:0 0;background:#b7b7b7}
-.overlap {margin-top:-156svh;padding-top:56svh}
+.overlap {margin-top:calc(-100svh - var(--questions-overlap));padding-top:var(--questions-overlap)}
 .overlap .questions {translate:0 var(--lift,0px)}
 @media (min-width:761px) and (max-width:1100px) {
   .sv-tabs {font-size:14px;gap:12px}
@@ -162,7 +213,8 @@ a.more {margin-left:32px; max-width:calc(100% - 32px);font:var(--body);line-heig
   .sv-intro {padding-block:40px;row-gap:32px}
   .sv-intro h1,.sv-intro > div,.schedule-heading h2,.schedule-heading p,.needs h2,.focus-list,.evolution,.compare-copy {grid-column:1/-1}
   .sv-intro > div {font-size:22px}
-  .panorama {height:70vw}
+  .sv-hero {--plan-top:48svh}
+  .sv-hero-frame {padding-block:var(--plan-top) 72vw}
   .sv-tabs {display:grid;grid-template-columns:1fr 1fr;gap:0 16px;font-size:clamp(12px,3.5vw,16px)}
   .sv-tabs a {gap:6px;padding-block:10px;align-items:center;min-height:48px}
   .sv-tabs a span+span {overflow-wrap:anywhere}
