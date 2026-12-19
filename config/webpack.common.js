@@ -1,4 +1,4 @@
-const HtmlWebpackPlugin = require('html-webpack-plugin')
+const fs = require('node:fs')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 const htmlPages = require('./webpack.pages.js')
@@ -9,6 +9,7 @@ const path = require('path')
 module.exports = {
   entry: {
     index: './src/javascripts/index.js',
+    services: './src/javascripts/services.js',
     brief: './src/javascripts/brief-react.jsx'
   },
   output: {
@@ -34,7 +35,15 @@ module.exports = {
       },
       {
         test: /\.html$/i,
-        loader: 'html-loader'
+        loader: 'html-loader',
+        options: {
+          preprocessor(html, context) {
+            if (!html.includes('<!-- site-footer -->')) return html
+            const footer = path.resolve(__dirname, '../src/footer.html')
+            context.addDependency(footer)
+            return html.replace('<!-- site-footer -->', fs.readFileSync(footer, 'utf8'))
+          }
+        }
       },
       {
         test: /\.(png|jpg|jpeg|gif|svg|webp)$/i,

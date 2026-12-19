@@ -1,0 +1,110 @@
+.title-grid {padding-top:clamp(44px,4.44444vw,100px);align-items:end}
+.title-grid h1 {grid-column:1/11; font:var(--major);text-wrap:balance}
+.title-grid h1 span {display:flex;align-items:center;gap:12px;margin-bottom:16px;font:var(--body)}
+.title-grid > span {grid-column:11/-1;justify-self:end;font:var(--major);color:var(--graphite)}
+.hero-pair {margin-block:var(--row) 32px}
+.hero-pair figure {grid-column:1/9; aspect-ratio:16/9; overflow:hidden}
+.hero-pair img,.plates img,.plates a {display:block;width:100%;height:100%;object-fit:cover}
+.hero-pair div {grid-column:9/-1;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.hero-pair p:first-child {font:var(--lead)}
+.hero-pair p+p {font:var(--rubric)}
+.detail-hero {padding-bottom:var(--space)}
+.detail-hero .sv-tabs {margin-top:12px}
+.detail-hero .sv-tabs a {flex:auto}
+.detail-hero .sv-tabs .roll-text {min-width:0}
+.register {padding-block:var(--space)}
+.register h2,.limits h2 {margin-inline:var(--gutter);margin-bottom:clamp(52px,7vw,144px)}
+.register li {position:relative;align-items:baseline;padding-block:clamp(32px,3.8vw,84px)}
+.register li::before,.register li:last-child::after,.facts > div::before {
+  content:"";position:absolute;inset:0 var(--gutter) auto;height:1px;background:var(--graphite);transform-origin:0 50%
+}
+.register li:last-child::after {top:auto;bottom:0}
+.register li > span {grid-column:1; font:var(--rubric)}
+.register h3 {grid-column:2/7;max-width:16em}
+.register p {grid-column:8/-1; font:var(--rubric);max-width:28em}
+.plates {margin-bottom:var(--space);align-items:start}
+.plates figure:first-child {grid-column:1/8}
+.plates figure+figure {grid-column:9/-1;margin-top:8.33vw}
+.plates figure a {aspect-ratio:16/9;overflow:hidden;position:relative;height:auto}
+.plates figure+figure a {aspect-ratio:1/1}
+.plates img {transition:transform .9s var(--ease);position:absolute}
+.plates a::before,.zoom button {
+  position:absolute;z-index:1;top:16px;right:16px;width:40px;height:40px;background:white;
+  display:grid;place-items:center
+}
+.plates a::before {content:"+";font:400 28px/1 var(--sans);transition:transform .55s var(--ease)}
+.plates a:is(:hover,:focus-visible)::before {transform:rotate(90deg)}
+.plates a:is(:hover,:focus-visible) img {transform:scale(1.055)}
+.plates figcaption {margin-top:12px;font:var(--caption);color:#696a64}
+.zoom {border:none;background:none;color:white;width:94vw;max-width:1600px;max-height:100svh;padding:0;overflow:visible}
+.zoom img {width:100%;height:80svh;object-fit:contain}
+.zoom p {margin-top:20px;text-align:center}
+.zoom::backdrop {background:rgb(24 25 22 / .96)}
+.zoom button {color:var(--ink);top:0;right:0}
+.zoom button::before {left:12px;transform:rotate(45deg)}
+.zoom button:hover::before {transform:rotate(135deg)}
+html:has(.zoom[open]) {overflow:hidden}
+.outputs {padding-block:var(--space)}
+.outputs h2 {grid-column:1/7;font:var(--major);text-wrap:balance}
+.outputs .grid > p {grid-column:9/-1; align-self:end; font:var(--rubric)}
+.facts {display:grid;grid-template-columns:repeat(auto-fit,minmax(25%,1fr));gap:var(--gap);margin:clamp(96px,14vw,280px) var(--gutter) 0}
+.facts > div {position:relative;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:var(--row);padding-top:32px}
+.facts > div::before {inset-inline:0;background:#838480}
+.facts dt {display:flex;gap:12px;align-items:center;font:var(--rubric)}
+.facts dd {font:var(--heading);text-wrap:balance;overflow-wrap:anywhere}
+.limits {padding-block:var(--space)}
+.limits .grid div:first-child {grid-column:1/6}
+.limits .grid div+div {grid-column:7/12}
+.limits h3 {display:flex;gap:16px;align-items:center;font:var(--body)}
+.limits p {font:var(--lead);margin-top:32px}
+.detail-date {display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding-block:var(--space);background:white}
+.detail-date h2 {grid-column:1/6;font:var(--major)}
+.detail-date p:first-of-type {grid-column:7/-1;font:var(--display);text-wrap:balance}
+.detail-date p+p {grid-column:7/11;margin-top:24px;font:var(--rubric)}
+.next-stage {display:flex;justify-content:flex-end;margin:var(--space) var(--gutter) 0;border-top:var(--hair);padding-top:24px}
+@media(min-width:761px) and (max-width:1100px){
+  .hero-pair figure {grid-column:1/8;align-self:start}
+  .hero-pair div {grid-column:8/-1}
+  .hero-pair p+p {font-size:16px}
+  .outputs .grid > p {grid-column:8/-1}
+}
+@media(max-width:760px){
+  .title-grid h1 {grid-column:1/-1;font-size:clamp(32px,9vw,66px)}
+  .title-grid > span {grid-row:1;align-self:start;font:var(--body)}
+  .title-grid {position:relative}
+  .title-grid h1 {grid-row:1}
+  .hero-pair {row-gap:24px}
+  .hero-pair figure,.hero-pair div,.register h3,.register p,
+  .plates figure:first-child,.plates figure+figure,.outputs h2,.outputs .grid > p,
+  .limits .grid div:first-child,.limits .grid div+div,
+  .detail-date h2,.detail-date p:first-of-type,.detail-date p+p {grid-column:1/-1}
+  .hero-pair div {gap:16px}
+  .hero-pair p:first-child,.facts dd,.limits p {font-size:22px}
+  .hero-pair p+p,.register p,.outputs .grid > p,.facts dt,.detail-date p+p {font-size:16px}
+  .register h3,.register p {grid-column:2/-1}
+  .register li {row-gap:14px}
+  .register li span {font-size:14px}
+  .plates figure+figure {grid-column:4/-1;margin-top:44px}
+  .outputs .grid > p {margin-top:24px}
+  .facts {grid-template-columns:1fr;gap:36px;margin-top:72px}
+  .facts > div {gap:20px;padding-top:24px}
+  .facts dd {font-size:32px}
+  .limits .grid {row-gap:60px}
+  .limits p {margin-top:20px}
+  .detail-date p:first-of-type {margin-top:48px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .detail-hero h1,.sv-intro h1,.sv-intro > div,.hero-pair div {animation:rise .75s var(--ease) both}
+  .hero-pair div,.sv-intro > div {animation-delay:.1s}
+  .hero-pair figure,.panorama {animation:unfold .92s var(--ease) both}
+  .hero-pair img,.panorama img {transform:scale(calc(1 + .055*var(--departure,0)))}
+  .facts [data-reveal]:nth-child(2) {transition-delay:.09s}
+  .facts [data-reveal]:nth-child(3) {transition-delay:.18s}
+  .plates [data-reveal]:nth-child(2) {transition-delay:.12s}
+  [data-reveal].waiting {opacity:0;transform:translateY(32px)}
+  [data-reveal] {transition:opacity .66s,transform .85s var(--ease)}
+  [data-reveal]::before {transition:transform 1.15s var(--ease)}
+  [data-reveal].waiting::before {transform:scaleX(0)}
+}
+@keyframes rise {from{opacity:0;transform:translateY(28px)}}
+@keyframes unfold {from{clip-path:inset(0 0 100% 0)} to{clip-path:inset(0)}}

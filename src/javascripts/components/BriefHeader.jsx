@@ -2,7 +2,7 @@ import React from 'react';
 
 const navigation = [
   { label: 'Главная', href: './index.html' },
-  { label: 'Услуги', href: './index.html#services' },
+  { label: 'Услуги', href: './services.html' },
   { label: 'Команда', href: './index.html#partners' },
   { label: 'Проекты', href: './index.html#case-alfa' },
   { label: 'История и опыт', href: './index.html#history' },

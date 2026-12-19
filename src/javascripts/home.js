@@ -1,17 +1,6 @@
 import {createGlobe} from './globe.js'
 
-// Only text links roll. The second line is decorative, so assistive
-// technology reads a single label and the link's hit area stays fixed.
-for (const link of document.querySelectorAll('.mast-links a, .mast-cta, .rule-link, .fx-stage-copy a, .fz-method-link, .fw-contact-link')) {
-  const roll = document.createElement('span');
-  const label = document.createElement('span');
-  label.textContent = link.textContent.trim();
-  const next = label.cloneNode(true);
-  next.setAttribute('aria-hidden', 'true');
-  roll.className = 'nav-roll';
-  roll.append(label, next);
-  link.replaceChildren(roll);
-}
+import './roll.js'
 
 /* Each chapter follows the document scroll. On short viewports all entries flow normally. */
 const setupScrollSteps = (() => {
@@ -158,7 +147,7 @@ const setupScrollSteps = (() => {
   const navLinks = [...mast.querySelectorAll('.mast-links a')];
   const navigationSections = ['services','stages','history','partners'].map(id => ({
     element: document.getElementById(id),
-    link: navLinks.find(link => link.hash === '#' + (id === 'stages' ? 'services' : id))
+    link: id === 'services' || id === 'stages' ? navLinks[0] : navLinks.find(link => link.hash === '#' + id)
   }));
   let pending = false;
   let previousY = window.scrollY;

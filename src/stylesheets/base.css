@@ -202,7 +202,7 @@ a:is(.rule-link,.fx-stage-copy a,.fz-method-link,.fw-contact-link) {
 }
 a:is(.rule-link,.fx-stage-copy a,.fz-method-link,.fw-contact-link)::after {
   content:""; position:absolute; inset:var(--underline-top,calc(100% + 3px)) 0 auto; height:1px;
-  background:linear-gradient(var(--ink),var(--ink)) left/0% 100% no-repeat var(--graphite);
+  background:linear-gradient(var(--link-fill,var(--ink)),var(--link-fill,var(--ink))) left/0% 100% no-repeat var(--graphite);
   transition:background-size .36s cubic-bezier(.33,.04,.16,1);
 }
 a.fw-contact-link {--underline-top:calc(50% + .55em + 3px)}
