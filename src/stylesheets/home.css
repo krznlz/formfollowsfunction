@@ -216,7 +216,7 @@ body:has(dialog[open]) {overflow:hidden}
 .fz-geo-stage {position:relative; overflow:clip}
 .fz-geo-atlas {
   position:relative; min-height:100svh; display:grid;
-  grid-template-rows:minmax(min-content,1fr) max(300px,50svh);
+  grid-template-rows:minmax(min-content,1fr) max(304px,62svh);
   isolation:isolate;
 }
 .map-dots {
@@ -227,16 +227,16 @@ body:has(dialog[open]) {overflow:hidden}
 .fz-geo-intro {
   position:relative; z-index:1; justify-self:center; align-self:end;
   width:min(28.875em,100% - 2*var(--gutter)); padding-top:calc(var(--mast-height) + 32px);
-  text-align:center; font:var(--lead); letter-spacing:-.02em;
+  text-align:center; font:var(--lead); font-size:clamp(18px,min(2.222222vw,3.8svh),48px); letter-spacing:-.02em;
 }
 .map-field {position:relative}
 .globe {
-  position:absolute; top:35%; left:50%; width:min(87svh,94vw,1050px);
+  position:absolute; top:27%; left:50%; width:min(75svh,92vw,1050px);
   aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none;
 }
 .globe canvas {
   width:100%; height:100%; display:block; opacity:.82;
-  mask-image:linear-gradient(transparent,rgba(0,0,0,.25) 22%,black 45%,black 83%,transparent);
+  mask-image:linear-gradient(transparent,rgba(0,0,0,.22) 23%,black 45%,black 79%,rgba(0,0,0,.14));
 }
 .globe-target {position:absolute; left:50%; top:50%; --acquired:1}
 .globe-target::before {
@@ -258,7 +258,7 @@ body:has(dialog[open]) {overflow:hidden}
 .fz-geo-atlas:has([value="vladivostok"]:checked) .map-caption span:nth-child(3),
 .fz-geo-atlas:has([value="sochi"]:checked) .map-caption span:nth-child(4) {display:block}
 .map-pins {
-  position:absolute; left:50%; bottom:clamp(20px,5svh,56px); transform:translateX(-50%);
+  position:absolute; left:50%; bottom:clamp(24px,6.25svh,74px); transform:translateX(-50%);
   display:flex; gap:clamp(10px,2.4vw,36px); margin:0; border:0; padding:0;
 }
 .map-pins label {
@@ -277,9 +277,8 @@ body:has(dialog[open]) {overflow:hidden}
 @media(max-width:900px) {
   .fz-geo-intro br {display:none}
   .fz-geo-intro {text-wrap:balance}
-  .globe {width:min(92svh,108vw)}
 }
 @media(max-height:680px) {
   .map-pins {bottom:18px}
-  .globe {top:32%}
+  .fz-geo-intro {padding-top:calc(var(--mast-height) + 16px)}
 }

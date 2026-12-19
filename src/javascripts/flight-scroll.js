@@ -4,6 +4,7 @@ const section = document.querySelector('.flight')
 const stage = section.querySelector('.flight-stage')
 const canvas = stage.querySelector('canvas')
 const footer = document.querySelector('.fz-contact')
+const bridge = document.querySelector('.closing-bridge')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let flight, frame, last = -1, dirty = true
 
@@ -22,7 +23,10 @@ function draw() {
     last = -1
     dirty = false
   }
-  const p = Math.min(1, Math.max(0, -top / Math.max(1, height - stage.clientHeight)))
+  // Hold the first street drawing while the line uncovers the white page.
+  const entry = bridge.offsetHeight
+  const travel = Math.max(1, height - stage.clientHeight - entry)
+  const p = Math.min(1, Math.max(0, (-top - entry) / travel))
   // Start at the glazing (z=0 at .585). Expand the inversion from the
   // window and let the last engineering lines recede as the footer rises.
   const u = Math.max(0, Math.min(1, (p - .55) / .245))
@@ -32,7 +36,7 @@ function draw() {
   stage.classList.toggle('night', u === 1)
   stage.classList.toggle('dark', radius > .48)
   const cover = Math.max(0, window.innerHeight - bottom)
-  canvas.style.opacity = 1 - .92 * Math.min(1, cover / Math.max(1, footer.offsetHeight))
+  canvas.style.opacity = cover > 0 ? 1 - .92 * Math.min(1, cover / Math.max(1, footer.offsetHeight)) : ''
   if (p === last) return
   flight.draw(p)
   last = p

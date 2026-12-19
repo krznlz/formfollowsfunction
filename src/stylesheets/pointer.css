@@ -1,4 +1,4 @@
-/* Native 24px SVG cursors keep the hot spot on the top-left corner, including in dialogs. */
+/* Native 16px SVG cursors keep the hot spot on the top-left corner, including in dialogs. */
 @media (hover:hover) and (pointer:fine) {
   :root {--dark-pointer:url(../assets/pointer.svg) 0 0,auto; --light-pointer:url(../assets/pointer-white.svg) 0 0,auto; --pointer:var(--dark-pointer)}
   html,body,body * {cursor:var(--pointer)!important}

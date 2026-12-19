@@ -8,6 +8,9 @@ const intro = $('.fz-partners'), finish = $('.facade'), text = $('.facade-copy')
 const under = $('.closing-under'), echo = $('.closing-echo'), note = $('.facade-copy p')
 const [lead, mid, last] = track.querySelectorAll('#facade-title span')
 const marker = $('.facade-marker')
+const bridge = $('.closing-bridge')
+const flight = document.querySelector('.flight-stage')
+const returnRule = flight.querySelector('.flight-rule')
 const motion = matchMedia('(prefers-reduced-motion:no-preference) and (min-height:500px)')
 const clamp=x=>Math.min(1,Math.max(0,x));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -16,7 +19,7 @@ const smooth=(a,b,x)=>{const t=ramp(a,b,x);return t*t*(3-2*t)};
 const out=t=>1-(1-t)**3;
 function shift(el,y,x=0){el.style.transform='translate3d('+x+'px,'+y+'px,0)'}
 function clip(el,value){el.style.clipPath=value;el.style.webkitClipPath=value}
-let w,h,end,center,lh,diag,offset,pos=0,target=0,raf=0,prev=0;
+let w,h,end,entry,center,lh,diag,offset,pos=0,target=0,raf=0,prev=0;
 // The rule and both text masks use the same point and direction.
 function halfPlane(x,y,c,s){
   const dx=c*diag, dy=s*diag;
@@ -24,12 +27,42 @@ function halfPlane(x,y,c,s){
   return 'polygon('+[point(x-dx,y-dy),point(x+dx,y+dy),
     point(x+dx-dy,y+dy+dx),point(x-dx-dy,y-dy+dx)].join(',')+')';
 }
+function rotation(progress) {
+  const turn = smooth(.008,.566,progress)
+  const angle = Math.PI*(turn-1)
+  const cx = w*(.5-.152*Math.sin(turn*Math.PI)**2*(1-smooth(.245,.39,progress)))
+  return {angle, cx}
+}
+
+// Repeat the same half-turn on the way out. The stroke and the edge of
+// the white stage always share the very same axis, including on rewind.
+function revealFlight(t) {
+  const sweep = ramp(.16, .94, t)
+  const lift = smooth(.16, .67, t)
+  plane.style.opacity = 1 - lift
+  plane.style.translate = '0 ' + (-h * .16 * lift) + 'px'
+  track.style.setProperty('--wash', (100*smooth(.51,.89,t)) + '%')
+  flight.style.setProperty('--drawing', smooth(.76, 1, t))
+  if (sweep === 0 || sweep === 1) {
+    clip(flight, sweep === 0 ? 'inset(100% 0 0)' : 'none')
+    returnRule.style.opacity = 0
+    return
+  }
+  const {angle, cx} = rotation(.566 * ramp(.04,.79,sweep))
+  const height = h + offset
+  const cy = (height*.54+1) * (smooth(0,.46,sweep) - smooth(.63,1,sweep)) - 1
+  const c = Math.cos(angle), s = Math.sin(angle)
+  clip(flight,halfPlane(cx,cy,c,s))
+  returnRule.style.transform = 'translate3d('+cx+'px,'+cy+'px,0) rotate('+angle+'rad)'
+  returnRule.style.opacity = .76 * smooth(0,.1,sweep) * (1-smooth(.9,1,sweep))
+}
+
 function render(progress){
   const p=ramp(0,.965,progress);
-  screen.style.setProperty('--seam',smooth(.92,1,p));
-  const turn=smooth(.008,.566,p);
-  const angle=Math.PI*(turn-1);
-  const cx=w*(.5-.152*Math.sin(turn*Math.PI)**2*(1-smooth(.245,.39,p)));
+  const exit=entry ? clamp((progress-1)*end/entry) : 0;
+  if(entry) revealFlight(exit);
+  screen.style.setProperty('--seam',smooth(.92,1,p)*(1-smooth(.13,.21,exit)));
+  const {angle,cx}=rotation(p);
   const axis=.594*h;
   const cy=mix(h-.5,axis,smooth(0,.354,p));
   const c=Math.cos(angle),s=Math.sin(angle);
@@ -91,11 +124,16 @@ function tick(t){
 
 function position() {
   const box = track.getBoundingClientRect()
-  return clamp((offset - box.top) / end)
+  return Math.max(0,Math.min(1 + entry/end, (offset - box.top) / end))
 }
 function onScroll() {
   if (!motion.matches) return
   target = position()
+  // Large jumps must never leave the drawing hidden while the camera moves.
+  if (target === 1 + entry/end && pos !== target) {
+    pos = target
+    render(pos)
+  }
   if (!raf && target !== pos) raf = requestAnimationFrame(tick)
 }
 function measure() {
@@ -103,7 +141,11 @@ function measure() {
   raf = prev = 0
   track.classList.toggle('is-animated', motion.matches)
   if (!motion.matches) {
-    for (const layer of [screen,plane,rule,intro,white,tint,under,echo,finish,text,mid,last,note,marker]) {
+    track.style.removeProperty('--wash')
+    flight.style.removeProperty('--drawing')
+    flight.style.removeProperty('clip-path')
+    flight.style.removeProperty('-webkit-clip-path')
+    for (const layer of [screen,plane,rule,intro,white,tint,under,echo,finish,text,mid,last,note,marker,returnRule]) {
       layer.removeAttribute('style')
     }
     return
@@ -111,8 +153,9 @@ function measure() {
   w = screen.clientWidth
   h = screen.clientHeight
   offset = document.querySelector('.mast').offsetHeight
-  end = Math.max(1,track.offsetHeight - h)
-  diag = Math.hypot(w,h) + 8
+  entry = bridge.offsetHeight
+  end = Math.max(1,track.offsetHeight - h - entry)
+  diag = Math.hypot(w,h+offset) + 8
   center = (h - text.getBoundingClientRect().height) / 2
   lh = lead.getBoundingClientRect().height
   rule.style.width = (2 * diag) + 'px'
