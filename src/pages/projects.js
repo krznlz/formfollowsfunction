@@ -91,14 +91,31 @@ function directory() {
     </div>
     <div class="shelf">${list.map(tile).join('')}</div>
   </section>
-  <section class="chapter folio paper team-grid">
-      ${heading('Все проекты<br>в одном файле')}
-      <div class="folio-copy" data-rise>
-        <p>Собрали проектные материалы, схемы и&nbsp;визуализации в&nbsp;PDF. Скачайте портфолио, чтобы подробнее изучить работы, поделиться ими с&nbsp;коллегами или распечатать для&nbsp;обсуждения.</p>
-        <a class="download" href="${paper}" download="FZ-portfolio.pdf">${folder}<span class="roll-text">Скачать PDF</span></a>
+  <div class="page-turn portfolio-end">
+    <section class="chapter folio paper" id="portfolio" aria-labelledby="folio-title">
+      <div class="folio-heading team-grid">
+        <h2 id="folio-title">Все проекты<br>в одном файле</h2>
+        <p class="folio-copy">Собрали проектные материалы, схемы и&nbsp;визуализации в&nbsp;PDF. Скачайте портфолио, чтобы подробнее изучить работы, поделиться ими с&nbsp;коллегами или распечатать для&nbsp;обсуждения.</p>
       </div>
-  </section>
-  ${footer}`
+      <div class="folio-tray">
+        <div class="folio-strip" aria-hidden="true">
+          ${list.map((p,i)=>`<div class="folio-leaf">
+            <div class="folio-art">${pic(p.cover,false,true)}</div>
+            <span class="folio-index">${shape(p.mark)}${no(i+1)}</span>
+          </div>`).join('')}
+          <span class="folio-count">[<span>00</span> / ${no(list.length)}]</span>
+          <i class="folio-needle"></i>
+        </div>
+        <div class="folio-action">
+          <span class="folio-meta">${list.length} проектов ${bracket('4,4 МБ')}</span>
+          <a class="download" href="${paper}" download="FZ-portfolio.pdf">
+            ${folder}<span class="roll-text">Скачать PDF</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    ${turn()}
+  </div>`
 }
 function turn() {
   return `<div class="turn-panel ink"><span class="edge" aria-hidden="true"></span>${footer}</div>`

@@ -263,10 +263,123 @@ for(const a of all('.jump,.fc-mark')) a.addEventListener('click',e=>{
   target.scrollIntoView({behavior:'smooth'})
 })
 
+// The catalogue, binding and footer share one scroll position. Measurements
+// come from the rendered grid so filtering and the list view use the same path.
+function portfolioMotion(turn) {
+  const catalogue=one('.collection')
+  const {root:track,source:paper}=turn
+  const strip=one('.folio-strip')
+  const button=one('.download')
+  const needle=one('.folio-needle')
+  const counter=one('.folio-count')
+  const total=one('span',counter)
+  const leaves=all('.folio-leaf').map(leaf=>({
+    leaf, art:one('.folio-art',leaf), index:one('.folio-index',leaf)
+  }))
+  const arrival=1.42, scanStart=arrival+.14, scanEnd=scanStart+1.48
+  const packed=scanEnd+.56, readyEnd=packed+.88
+  let h, width, scanWidth, buttonWidth, buttonHeight, folderX, lastPosition, previousCount
+  const space=()=>track.getBoundingClientRect().top
+
+  const measure=()=>{
+    turn.enabled=turn.enabled && turn.h>540 && paper.scrollHeight<=turn.h+1
+    track.classList.toggle('turning',turn.enabled)
+    catalogue.classList.toggle('held',turn.enabled)
+    lastPosition=previousCount=null
+    if(!turn.enabled) {
+      // Reset all inline transforms if motion is disabled or the content no longer fits.
+      for(const item of [paper,track,catalogue,button,needle,counter,turn.panel,turn.content,turn.line])
+        item.removeAttribute('style')
+      leaves.forEach(({art,index})=>{art.removeAttribute('style');index.removeAttribute('style')})
+      button.classList.remove('ready')
+      return
+    }
+    h=turn.h
+    const height=catalogue.getBoundingClientRect().height
+    css(catalogue,'hold',Math.min(0,h-height)+'px')
+    // Round the full scroll endpoint so the rotated panel finishes flush.
+    const bottom=Math.round(height+h*readyEnd+turn.distance)
+    css(track,'travel',(bottom-height-h)+'px')
+    width=strip.offsetWidth
+    buttonWidth=button.offsetWidth
+    buttonHeight=button.offsetHeight
+    const folder=one('.folder',button)
+    folderX=folder.getBoundingClientRect().left-strip.getBoundingClientRect().left+folder.clientWidth/2
+    for(const entry of leaves) {
+      entry.w=entry.art.offsetWidth
+      entry.h=entry.art.offsetHeight
+      entry.right=entry.leaf.offsetLeft+entry.w
+    }
+    scanWidth=leaves[leaves.length-1].right
+  }
+
+  function draw() {
+    if(!turn.enabled)return
+    const top=space()
+    const position=Math.min(packed,Math.max(0,1-top/h))
+    if(position===lastPosition)return
+    lastPosition=position
+    const rise=ease(position,0,arrival)
+    const scan=clamp((position-scanStart)/(scanEnd-scanStart))
+    const fold=clamp((position-scanEnd)/(packed-scanEnd))
+    const close=ease(fold,.18,.86)
+    const reveal=ease(fold,.58,1)
+    // The paper moves more slowly than the page until its top edge is pinned.
+    css(paper,'rise',((1-rise)*h-Math.min(h,Math.max(0,top)))+'px')
+    css(paper,'head-y',((1-rise)*.05+close*.105)*h+'px')
+    // Pause at the last cover while the count still reads 11 / 11.
+    const x=scanWidth*(.62*scan+.38*ease(scan))+(width-scanWidth)*ease(fold,.23,.55)
+    const spine=width-buttonWidth
+    const left=spine*ease(fold,0,.62)
+    const thickness=1+(buttonHeight-1)*ease(fold,.32,.88)
+    css(paper,'bar',`translate3d(${left-spine}px,0,0) scale(${(x-left)/buttonWidth},${thickness/buttonHeight})`)
+    css(paper,'label-opacity',reveal)
+    css(paper,'label-shift',(1-reveal)*8+'px')
+    button.classList.toggle('ready',reveal>.75)
+    needle.style.transform=`translate3d(${x}px,0,0) scaleY(${1-close})`
+    needle.style.opacity=1-close
+    counter.style.opacity=1-ease(fold,.09,.24)
+    let count=0
+    for(const {art,index,w,h:height,right} of leaves) {
+      const passed=Math.max(0,x-right)
+      if(x>=right-.5)count++
+      // A narrow exposed edge keeps each sheet visible in the moving stack.
+      const fan=passed/width
+      const shift=passed-fan*Math.min(66,width*.092)
+      const dx=shift+(folderX-right-shift)*close
+      const dy=-fan*height*.22*(1-close)+14*close
+      const scale=1-close*.95
+      art.style.transform=`translate3d(${dx}px,${dy}px,0) scale(${scale})`
+      art.style.opacity=1-ease(fold,.52,.79)
+      index.style.opacity=1-ease(x,right-w*.68,right)
+    }
+    if(previousCount!==count) {
+      previousCount=count
+      total.textContent=String(count).padStart(2,'0')
+    }
+  }
+  // Keyboard navigation can go straight to the completed download button.
+  button.addEventListener('focus',()=>{
+    if(!turn.enabled || !button.matches(':focus-visible'))return
+    const p=1-space()/h
+    if(p<packed || p>readyEnd) window.scrollBy({top:(packed+.24-p)*h,behavior:'instant'})
+  })
+  catalogue.addEventListener('focusin',event=>{
+    if(!turn.enabled || !event.target.matches(':focus-visible') || space()>=h)return
+    const restore=space()-h
+    const target=event.target.getBoundingClientRect()
+    window.scrollBy({top:restore+Math.min(0,target.top-90),behavior:'instant'})
+  })
+  return {measure,draw}
+}
+const binding=shelf ? portfolioMotion(end) : null
+
 function draw() {
   frame=0
   const y=Math.max(scrollY,0),h=root.clientHeight
-  const atEnd=end?.enabled ? end.root.getBoundingClientRect().bottom<h*1.52 : contact.getBoundingClientRect().top<h*.46
+  const atEnd=end?.enabled
+    ? (binding ? end.root.getBoundingClientRect().top<h*.35 : end.root.getBoundingClientRect().bottom<h*1.52)
+    : contact.getBoundingClientRect().top<h*.46
   mast.classList.toggle('at-footer',atEnd && !mast.contains(document.activeElement))
   if(y!==last || !y) mast.classList.toggle('is-rising',y>0 && y<last)
   mast.classList.toggle('away',y>60)
@@ -284,6 +397,7 @@ function draw() {
     const box=photo.getBoundingClientRect()
     if(box.width && box.top<h && box.bottom>0)css(photo,'float',((h-box.top)/(h+box.height)-.5)*4.7+'%')
   }
+  binding?.draw()
   if(end) drawTurn(end)
 }
 function measure() {
@@ -291,9 +405,10 @@ function measure() {
   measureFilter?.()
   for(const step of steps) step.measure()
   if(!motion.matches) {
-    for(const el of [leadImage,leadImage?.parentElement,panorama,papers,...photos]) el?.removeAttribute('style')
+    for(const el of [leadImage,leadImage?.parentElement,panorama,...photos]) el?.removeAttribute('style')
   }
   measureTurns()
+  binding?.measure()
   reveals()
   draw()
 }
