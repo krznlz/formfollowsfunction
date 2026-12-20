@@ -145,7 +145,7 @@ const setupScrollSteps = (() => {
   const mast = document.querySelector('.mast');
   const clients = document.getElementById('clients');
   const navLinks = [...mast.querySelectorAll('.mast-links a')];
-  const navigationSections = ['services','stages','history','partners'].map(id => ({
+  const navigationSections = ['services','stages','history'].map(id => ({
     element: document.getElementById(id),
     link: id === 'services' || id === 'stages' ? navLinks[0] : navLinks.find(link => link.hash === '#' + id)
   }));

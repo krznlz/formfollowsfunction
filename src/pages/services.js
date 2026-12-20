@@ -128,7 +128,7 @@ module.exports = ({ htmlWebpackPlugin }) => {
   <nav class="mast-links" aria-label="Основная навигация">
     <a href="services.html" aria-current="${service ? 'location' : 'page'}">услуги</a>
     <a href="index.html#case-alfa">проекты</a>
-    <a href="index.html#partners">команда</a>
+    <a href="team.html">команда</a>
     <a href="index.html#history">история</a>
   </nav>
   <a class="mast-cta" href="brief.html">Обсудить задачу</a>

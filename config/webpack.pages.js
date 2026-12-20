@@ -19,6 +19,7 @@ const htmlPages = [
     })
   ),
   createPages('./src/index.html', './index.html', ['index']),
+  createPages('./src/team.html', './team.html', ['team']),
   createPages('./src/pages/brief.html', './brief.html', ['brief'])
 ]
 

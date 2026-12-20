@@ -10,6 +10,7 @@ module.exports = {
   entry: {
     index: './src/javascripts/index.js',
     services: './src/javascripts/services.js',
+    team: './src/javascripts/team.js',
     brief: './src/javascripts/brief-react.jsx'
   },
   output: {
