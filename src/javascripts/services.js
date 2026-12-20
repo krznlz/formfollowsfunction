@@ -54,7 +54,6 @@ const rule = one('.turn-line')
 const footer = one('.fz-contact')
 const rows = all('.focus-list li')
 const dark = all('[data-night]')
-const zoom = one('.zoom')
 const detail = one('.detail') && mountServiceDetail(motion)
 const hero = one('.sv-hero')
 const heroFrame = one('.sv-hero-frame')
@@ -351,16 +350,4 @@ for(const item of items){
     }
     toggleAnswer(item,expand)
   })
-}
-
-if(zoom && zoom.showModal){
-  for(const link of all('.mp-photo a'))link.addEventListener('click',event=>{
-    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return
-    event.preventDefault()
-    const image=link.querySelector('img')
-    zoom.querySelector('img').src=image.src
-    zoom.querySelector('p').textContent=image.alt
-    zoom.showModal()
-  })
-  zoom.addEventListener('click',()=>zoom.close())
 }

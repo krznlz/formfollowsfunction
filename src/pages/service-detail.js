@@ -47,9 +47,9 @@ function conditions(s) {
   const [asset] = covers[s.id]
   const order = s.id === 'master-plan' ? [0,2,1] : [0,1,2]
   const view = (src, i) => `<figure class="mp-photo">
-    <a href="${src}" aria-label="Увеличить. ${s.captions[i]}">
+    <div class="mp-photo-frame">
       <img src="${src}" alt="${s.captions[i]}" loading="lazy">
-    </a>
+    </div>
     <figcaption data-reveal>${s.captions[i]}</figcaption>
   </figure>`
   const note = (idx, n) => `<div class="mp-condition mp-condition-${n}">
@@ -144,11 +144,7 @@ exports.serviceDetail = (s, services) => `
   ${hero(s, services)}
   ${chapter(conditions(s), 'work', work(s))}
   ${results(s)}
-  ${chapter(inputs(s), 'boundary', limits(s))}
-  <dialog class="zoom" aria-label="Иллюстрация">
-    <button type="button" aria-label="Закрыть"></button>
-    <img alt=""><p></p>
-  </dialog>`
+  ${chapter(inputs(s), 'boundary', limits(s))}`
 
 exports.serviceDate = s => `<section class="mp-date turn-source grid">
   <h2 class="mp-title" data-reveal>Срок</h2>

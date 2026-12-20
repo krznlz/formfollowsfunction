@@ -17,6 +17,10 @@ const opening = one('.team-opening')
 const stage = one('.team-stage')
 const windows = all('.exposure')
 const words = all('.team-stage h1 > span')
+const strip = one('.contact-sheet')
+const group = one('.team-group')
+const systems = one('.systems-photos')
+const systemPeople = all('.person',systems)
 const story = one('.engineer-story')
 const roster = one('.roster')
 const engineers = all('.person', roster)
@@ -26,15 +30,35 @@ const turns = all('.page-turn').map(root => ({
   line: one('.edge',root), content: root.lastElementChild.lastElementChild
 }))
 let lastY = 0, frame = 0, height, width, tracking, stride
-let pinned = false
+let pinned = false, assemble = false
+let groupLayout
+
+// Keep the full group in frame. Tall screens retain the two lines of type.
+function measureGroup() {
+  const stacked = windows[3].offsetTop !== windows[0].offsetTop
+  const h = Math.min(stage.clientHeight, group.clientWidth * (stacked ? 2/3 : 9/16))
+  const centre = strip.offsetTop + strip.offsetHeight/2
+  const distance = Math.max(0,(h-strip.offsetHeight)/2)
+  const keepType = words[0].offsetTop-distance > one('.crumbs').offsetTop+28 &&
+    words[1].offsetTop+words[1].offsetHeight+distance < stage.clientHeight-12
+  const top = (keepType ? centre : stage.clientHeight/2) - h/2
+  group.style.setProperty('--group-height',h+'px')
+  group.style.setProperty('--group-top',top+'px')
+  groupLayout = {
+    start:Math.max(0,strip.offsetTop-top),
+    end:Math.max(0,h+top-strip.offsetTop-strip.offsetHeight),
+    height:h, keepType, distance, stacked
+  }
+}
 
 // The two photos translate inside the same aperture, centre pair first.
 function drawOpening() {
   if (!pinned) return
   const box = opening.getBoundingClientRect()
-  const t = clamp(-box.top / (box.height - stage.offsetHeight))
-  if (t === drawOpening.previous) return
-  drawOpening.previous = t
+  const progress = clamp(-box.top / (box.height - stage.offsetHeight))
+  if (progress === drawOpening.previous) return
+  drawOpening.previous = progress
+  const t = clamp(-box.top / (stage.offsetHeight * 1.28))
   windows.forEach((slot,i) => {
     const start = .08 + .115 * (Math.abs(i-2.5)-.5)
     const p = ease(t,start,start+.56)
@@ -42,10 +66,24 @@ function drawOpening() {
     slot.children[1].style.transform = 'translateY('+((1-p)*100)+'%)'
   })
   const slide = ease(t)
-  words[0].style.translate = 6*slide+'vw 0'
-  words[1].style.translate = -6*slide+'vw 0'
+  const reveal = ease(progress,.48,.66)
+  const open = ease(progress,.62,.92)
+  const {start,end,height:h,keepType,distance,stacked} = groupLayout
+  const move = (keepType ? distance : h*.38)*open
+  words[0].style.translate = 6*slide+'vw '+(-move)+'px'
+  words[1].style.translate = -6*slide+'vw '+move+'px'
   stage.style.setProperty('--angle',slide*270+'deg')
   stage.style.setProperty('--traverse',.16+.84*slide)
+  stage.style.setProperty('--type-offset',move+'px')
+  stage.classList.toggle('group-only',!keepType && progress>=.8)
+  stage.style.setProperty('--type-opacity',keepType ? 1 : 1-ease(progress,.62,.8))
+  stage.style.setProperty('--individuals',1-ease(progress,.65,.69))
+  const upper = (start+(h-end-start)*(1-reveal))*(1-open)
+  group.style.clipPath = reveal===0 ? 'inset(100% 0 0)' : 'inset('+upper+'px 0 '+(end*(1-open))+'px)'
+  // Follow the back row while the aperture opens, then settle on the full frame.
+  group.style.setProperty('--drift',(stacked ? 0 : 19*(1-open))+'%')
+  group.style.setProperty('--seam','calc(var(--gap) * '+(1-ease(progress,.59,.75))+')')
+  group.style.setProperty('--zoom',1+.07*(1-ease(progress,.48,.95)))
 }
 one('.jump').addEventListener('click', event => {
   if (!motion.matches || event.metaKey || event.ctrlKey || event.shiftKey) return
@@ -88,11 +126,28 @@ function drawRoster() {
     const active = i === current
     person.classList.toggle('active',active)
     one('.pick',person).setAttribute('aria-pressed',String(active))
-    const button = one('.portrait',person)
-    button.tabIndex = active ? 0 : -1
-    button.setAttribute('aria-hidden',String(!active))
-    button.style.setProperty('--cover',100*clamp(i-progress)+'%')
-    one('img',button).style.setProperty('--parallax',2.4*(1-2*clamp(progress-i+1))+'%')
+    const portrait = one('.portrait',person)
+    portrait.setAttribute('aria-hidden',String(!active))
+    portrait.style.setProperty('--cover',100*clamp(i-progress)+'%')
+    one('img',portrait).style.setProperty('--parallax',2.4*(1-2*clamp(progress-i+1))+'%')
+  })
+}
+
+// The central portrait leads. All three settle at the same optical centre
+// before the existing sweep starts, including when scrolling in reverse.
+function drawSystems() {
+  if (!assemble) return
+  const t = clamp(1-systems.getBoundingClientRect().top/systems.clientHeight)
+  if (t===drawSystems.previous) return
+  drawSystems.previous=t
+  systemPeople.forEach((person,i) => {
+    const delay = [ .14, 0, .22 ][i]
+    const arrive = ease(t,.08+delay,.75+delay)
+    const caption = ease(t,.53+delay*.65,.84+delay*.65)
+    person.style.setProperty('--arrival',(1-arrive)*(i===1 ? 5 : 14)+'svh')
+    person.style.setProperty('--curtain',100*(1-arrive)+'%')
+    person.style.setProperty('--caption-opacity',caption)
+    person.style.setProperty('--caption-y',(1-caption)*24+'px')
   })
 }
 
@@ -117,15 +172,9 @@ function drawTurn(turn) {
   line.style.transform = 'translate3d('+(x-dx)+'px,'+(y-dy)+'px,0) rotate('+angle+'rad)'
   line.style.opacity = t>0 && t<1 ? 1 : 0
   content.style.transform = 'translateY('+((1-ease(t,.3,.98))*turn.h*.14)+'px)'
-  // Clipped-out chapters must not steal clicks from visible faces.
   panel.style.pointerEvents = t===0 ? 'none' : ''
 }
 for (const turn of turns) {
-  turn.source.addEventListener('focusin', e => {
-    if (turn.enabled && turn.previous>0 && e.target.matches(':focus-visible')) {
-      window.scrollBy({top:turn.root.getBoundingClientRect().bottom-turn.h-turn.distance,behavior:'instant'})
-    }
-  })
   turn.panel.addEventListener('focusin', () => {
     if (turn.enabled && turn.previous<1) {
       window.scrollBy({top:turn.root.getBoundingClientRect().bottom-turn.h,behavior:'instant'})
@@ -134,35 +183,6 @@ for (const turn of turns) {
 }
 
 const portraits = all('.portrait')
-const viewer = one('.viewer')
-const viewerImage = one('img',viewer)
-let viewed = 0
-function showPhoto(index) {
-  viewed = (index+portraits.length)%portraits.length
-  const person = portraits[viewed].closest('.person')
-  const image = one('img',person)
-  viewerImage.src = image.src
-  viewerImage.alt = image.alt
-  one('strong',viewer).textContent = one('strong',person).textContent
-  one('p',viewer).textContent = one('figcaption span',person).textContent
-  if (motion.matches) one('.viewer-main').animate(
-    [{opacity:.3,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],
-    {duration:430,easing:'cubic-bezier(.22,.62,.22,1)'})
-}
-portraits.forEach((button,index) => {
-  button.addEventListener('click', () => {
-    showPhoto(index)
-    viewer.showModal()
-  })
-})
-one('.close',viewer).addEventListener('click',() => viewer.close())
-one('.next',viewer).addEventListener('click',() => showPhoto(viewed+1))
-one('.previous',viewer).addEventListener('click',() => showPhoto(viewed-1))
-viewer.addEventListener('click', e => { if(e.target === viewer) viewer.close() })
-viewer.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') showPhoto(viewed+1)
-  if (e.key === 'ArrowLeft') showPhoto(viewed-1)
-})
 
 const fragments = all('[data-rise],.ordinal,.portrait,figcaption')
 const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
@@ -175,7 +195,7 @@ const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(entri
 function registerReveals() {
   if (!reveal) return
   fragments.forEach(node => {
-    if (!motion.matches || (tracking && roster.contains(node))) {
+    if (!motion.matches || (tracking && roster.contains(node)) || (assemble && systems.contains(node))) {
       reveal.unobserve(node)
       node.classList.remove('waiting','reveal')
     } else if (!node.classList.contains('reveal')) {
@@ -200,6 +220,7 @@ function draw() {
   if (!motion.matches) return
   drawOpening()
   drawRoster()
+  drawSystems()
   turns.forEach(drawTurn)
   for(const photo of portraits) {
     if (tracking && roster.contains(photo)) continue
@@ -216,20 +237,26 @@ function measure() {
   opening.classList.toggle('pinned',animated)
   pinned = animated && stage.offsetHeight<=height+1
   opening.classList.toggle('pinned',pinned)
-  drawOpening.previous = drawRoster.previous = -1
-  if (!pinned) {
-    for(const node of [...words, ...all('.exposure img'),stage]) node.removeAttribute('style')
+  drawOpening.previous = drawRoster.previous = drawSystems.previous = -1
+  if (pinned) {
+    measureGroup()
+  } else {
+    stage.classList.remove('group-only')
+    for(const node of [...words, ...all('.exposure img'),stage,group]) node.removeAttribute('style')
   }
+  assemble = animated && width>760
+  if (!assemble) systemPeople.forEach(person => person.removeAttribute('style'))
+  const captions = systemPeople.map(person => person.offsetHeight-one('.portrait',person).offsetHeight)
+  systems.style.setProperty('--caption-height',Math.max(...captions)+'px')
   tracking = animated && width>760 && height>=540
   story.classList.toggle('tracking',tracking)
   if (tracking) {
     stride = (story.offsetHeight-roster.offsetHeight)/(engineers.length-.75)
   } else {
     engineers.forEach(person => {
-      const button = one('.portrait',person)
-      button.removeAttribute('tabindex')
-      button.removeAttribute('aria-hidden')
-      button.style.removeProperty('--cover')
+      const portrait = one('.portrait',person)
+      portrait.removeAttribute('aria-hidden')
+      portrait.style.removeProperty('--cover')
       one('.pick',person).removeAttribute('aria-pressed')
     })
   }
