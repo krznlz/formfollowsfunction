@@ -5,6 +5,7 @@ import '../stylesheets/services.css'
 import '../stylesheets/service-detail.css'
 import { mountServiceDetail } from './service-detail.js'
 import './roll.js'
+import './brief-open.js'
 // ФЗ • Чертежи • начало
 // Было import {planView} from './quarter.js'
 // ФЗ • Чертежи v2 • начало
@@ -289,7 +290,8 @@ window.addEventListener('pageshow',measure)
 motion.addEventListener('change',measure)
 document.fonts?.ready.then(measure)
 if('ResizeObserver' in window){
-  const observer=new ResizeObserver(measure)
+  // Measuring the footer can change the observed layout. Write on the next frame.
+  const observer=new ResizeObserver(()=>requestAnimationFrame(measure))
   if(figure)observer.observe(figure)
   observer.observe(source)
   observer.observe(footer)

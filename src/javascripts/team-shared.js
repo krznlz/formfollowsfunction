@@ -3,16 +3,13 @@ import '../stylesheets/base.css'
 import '../stylesheets/footer.css'
 import '../stylesheets/team-shared.css'
 import './roll.js'
+import './brief-open.js'
+import {clamp, ease, sweep} from './sweep.js'
+export {clamp, ease, sweep}
 
 export const one = (selector, root=document) => root.querySelector(selector)
 export const all = (selector, root=document) => [...root.querySelectorAll(selector)]
 export const motion = matchMedia('(prefers-reduced-motion: no-preference)')
-export const clamp = t => Math.max(0, Math.min(1, t))
-export function ease(value, start=0, end=1) {
-  const t = clamp((value-start)/(end-start))
-  return t*t*(3-2*t)
-}
-
 export const turns = all('.page-turn').map(root => ({
   root, source: root.firstElementChild, panel: one('.turn-panel',root),
   line: one('.edge',root), content: root.lastElementChild.lastElementChild
@@ -28,20 +25,10 @@ export function drawTurn(turn) {
   const t = clamp(1-remaining/turn.distance)
   if (t === turn.previous) return
   turn.previous = t
-  const angle = Math.PI*(ease(t,.045,.79)-1)
-  const x = width*(.5-.14*Math.sin(Math.PI*t)**2)
-  const y = (turn.h*.54+1)*(ease(t,0,.48)-ease(t,.63,1))-1
-  const r = Math.hypot(width,turn.h)+4
-  const dx = r*Math.cos(angle), dy = r*Math.sin(angle)
-  const point = (a,b) => a+'px '+b+'px'
-  panel.style.clipPath = t<=0 ? 'inset(100% 0 0)' : t>=1 ? 'none' :
-    'polygon('+[point(x-dx,y-dy),point(x+dx,y+dy),
-      point(x+dx-dy,y+dy+dx),point(x-dx-dy,y-dy+dx)].join(',')+')'
-  line.style.transform = 'translate3d('+(x-dx)+'px,'+(y-dy)+'px,0) rotate('+angle+'rad)'
-  line.style.opacity = t>0 && t<1 ? 1 : 0
+  sweep(panel,line,width,turn.h,t)
   content.style.transform = 'translateY('+((1-ease(t,.3,.98))*turn.h*.14)+'px)'
-  panel.style.pointerEvents = t===0 ? 'none' : ''
 }
+
 for (const turn of turns) {
   turn.panel.addEventListener('focusin', () => {
     if (turn.enabled && turn.previous<1) {

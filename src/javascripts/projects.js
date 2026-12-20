@@ -1,16 +1,17 @@
 import {one, all, motion, clamp, ease, turns, measureTurns, drawTurn, observeReveals} from './team-shared.js'
 import '../stylesheets/projects.css'
 import {selengaSteps} from './selenga.js'
+import {olhaSteps} from './olha.js'
+import {dunesSteps} from './dunes.js'
 
 const mast=one('.mast')
 const end=turns[0]
 const contact=one('.fz-contact')
 const shelf=one('.shelf')
 const leadImage=one('.corner-image,.river-picture,.pipe-hero,.album-main')
-const panorama=one('.panorama')
 let measureFilter
 const reveals=observeReveals(all('[data-rise]'))
-const steps=selengaSteps()
+const steps=[...selengaSteps(),...olhaSteps(),...dunesSteps()]
 const photos=all('.tile-shot')
 const root=document.documentElement
 let last=0, frame=0, measuring=false
@@ -45,7 +46,6 @@ function series(node,inner,items,controls,show,distance) {
     if(!enabled()) {
       for(const it of items) {
         it.removeAttribute('aria-hidden')
-        one('.plate',it).removeAttribute('tabindex')
       }
       prev=-1
     } else if(prev<0) visit(0)
@@ -172,99 +172,11 @@ for(const track of all('[data-series]')) {
       plate.classList.toggle('active',i===index)
       plate.classList.toggle('prior',i===prev)
       plate.setAttribute('aria-hidden',String(i!==index))
-      shots[i].tabIndex=i===index?0:-1
       buttons[i].setAttribute('aria-pressed',String(i===index))
     })
   },58)
 }
 
-// Highlight chromatic differences in the supplied model without moving a single route.
-// The unfiltered plate remains available on disk and with CSS filters disabled.
-const systems=one('.systems')
-if(systems && CSS.supports('filter','url("#layer")')) {
-  const plate=one('.model .plate')
-  const model=one('.model')
-  const controls=all('button',systems)
-  const spectral=[
-    [[0,-6,6,-.26],[7,-7,0,-.18]],
-    [[-2,4.7,-2.7,-.22]],
-    [[3,-.75,-2.25,-.2]],
-    [[-5,0,5,-.35],[-5,5,0,-.06]]
-  ]
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
-  svg.classList.add('palette')
-  svg.setAttribute('aria-hidden','true')
-  // Purple and blue require two tests so the red fire line stays dim.
-  const gate=([r,g,b,bias],name)=>`<feColorMatrix in="SourceGraphic" result="${name}"
-    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  ${r} ${g} ${b} 0 ${bias}"/>`
-  svg.innerHTML=spectral.map(([a,b],i)=>
-    `<filter id="system-${i}" color-interpolation-filters="sRGB">
-     ${gate(a,'base')}${b?gate(b,'mask')+'<feComposite in="base" in2="mask" operator="in"/>':''}
-     </filter>`).join('')
-  systems.before(svg)
-  const channels=spectral.map((_,i)=>{
-    const layer=one('img',plate).cloneNode()
-    layer.alt=''
-    layer.className='channel'
-    layer.style.filter='url(#system-'+i+')'
-    plate.append(layer)
-    return layer
-  })
-  const choose=channel=>{
-    model.classList.toggle('isolated',channel!=='all')
-    channels.forEach((img,i)=>img.classList.toggle('visible',String(i)===channel))
-    controls.forEach(button=>button.setAttribute('aria-pressed',String(channel===button.dataset.channel)))
-  }
-  systems.hidden=false
-  controls.forEach(button=>button.addEventListener('click',()=>choose(button.dataset.channel)))
-}
-
-const viewer=one('.viewer')
-if(viewer.showModal) {
-  const table=one('.light-table',viewer)
-  const magnify=one('.magnify',viewer)
-  function magnification(enabled) {
-    viewer.classList.toggle('enlarged',enabled)
-    magnify.setAttribute('aria-pressed',String(enabled))
-    magnify.setAttribute('aria-label',enabled?'Уменьшить':'Увеличить вдвое')
-    if(viewer.open){
-      viewer.scrollLeft=(viewer.scrollWidth-viewer.clientWidth)/2
-      viewer.scrollTop=(viewer.scrollHeight-viewer.clientHeight)/2
-    }
-  }
-  magnify.addEventListener('click',()=>magnification(!viewer.classList.contains('enlarged')))
-  document.addEventListener('click',event=>{
-    const button=event.target.closest('[data-zoom]')
-    if(!button)return
-    const img=one('img',button)
-    const w=Number(img.getAttribute('width')),h=Number(img.getAttribute('height'))
-    table.classList.toggle('numbered',button.classList.contains('numbered'))
-    css(table,'vw',78*w/h+'svh')
-    table.replaceChildren(...[...button.children].map(element=>element.cloneNode(true)))
-    table.classList.toggle('model',!!button.closest('.model'))
-    table.classList.toggle('isolated',!!button.closest('.isolated'))
-    const principle=button.closest('.node-principle')
-    viewer.classList.toggle('principle-view',!!principle)
-    if(principle){
-      const info=document.createElement('figure')
-      info.className='principle-info'
-      info.append(one('figcaption',principle).cloneNode(true))
-      viewer.append(info)
-    }
-    one('p',viewer).textContent=img.alt
-    magnification(false)
-    viewer.showModal()
-    css(table,'expanded',2*table.getBoundingClientRect().width+'px')
-  })
-  viewer.addEventListener('click',e=>{
-    if(e.target.closest('.dismiss')||e.target===viewer) viewer.close()
-    else if(table.contains(e.target)) magnify.click()
-  })
-  viewer.addEventListener('close',()=>{
-    table.replaceChildren()
-    one('.principle-info',viewer)?.remove()
-  })
-}
 for(const a of all('.jump,.fc-mark')) a.addEventListener('click',e=>{
   if(e.ctrlKey||e.shiftKey||e.metaKey||!motion.matches) return
   const target=document.getElementById(a.hash.slice(1))
@@ -404,7 +316,6 @@ function draw() {
     css(leadImage.parentElement,'traverse',.16+.84*ease(t,0,.7))
     css(leadImage,'drift',(-3+6*t)+'%')
   }
-  if(panorama) css(panorama,'inset',18*ease(panorama.getBoundingClientRect().top/h,.14,1)+'%')
   for(const photo of photos){
     const box=photo.getBoundingClientRect()
     if(box.width && box.top<h && box.bottom>0)css(photo,'float',((h-box.top)/(h+box.height)-.5)*4.7+'%')
@@ -417,7 +328,7 @@ function measure() {
   measureFilter?.()
   for(const step of steps) step.measure()
   if(!motion.matches) {
-    for(const el of [leadImage,leadImage?.parentElement,panorama,...photos]) el?.removeAttribute('style')
+    for(const el of [leadImage,leadImage?.parentElement,...photos]) el?.removeAttribute('style')
   }
   measureTurns()
   binding?.measure()

@@ -1,0 +1,128 @@
+/* The photograph occupies the first sheet of the same stack as the Selenga cover. */
+.garden-panorama {height:100svh;overflow:clip;position:relative}
+.garden-panorama img {width:100%;height:100%;object-fit:cover}
+.garden-study {position:relative}
+.garden-stage {background:white;padding-block:var(--lift);row-gap:var(--lift)}
+.garden-stage h2 {grid-column:1/-1}
+.garden-sheet {grid-column:span 6}
+.garden-sheet h3 {font:600 clamp(21px,1.95vw,42px)/1.13 var(--sans);letter-spacing:-.032em;text-wrap:balance}
+.garden-sheet p {margin-top:16px;max-width:39ch}
+.garden-sheet .pin {font-size:clamp(10px,2.13cqw,20px)}
+.olha main .garden-sheet .footnote {font:var(--caption);color:var(--graphite)}
+.facade .garden-stage {background:var(--paper)}
+.facade-steps {display:flex;flex-direction:column;justify-self:end;align-self:center;z-index:2}
+.facade-steps button {
+  display:flex;gap:12px;align-items:center;justify-content:center;min-height:44px;
+  padding:0;font:var(--label);color:var(--graphite)
+}
+.facade-steps button:is([aria-pressed=true],:hover,:focus-visible) {color:var(--ink)}
+
+@media screen {
+  .arranged .garden-stage {position:relative;min-height:100svh;align-content:center;overflow:clip;isolation:isolate}
+  .arranged .garden-sheet {display:contents}
+  .arranged .garden-sheet>* {opacity:0;pointer-events:none}
+  .arranged .previous .plate {opacity:1}
+  .arranged [aria-hidden=false]>* {opacity:1;pointer-events:auto;z-index:1}
+  .arranged figcaption {margin:0}
+  .court.arranged .garden-stage {
+    --base:clamp(55px,9svh,96px);grid-template-rows:1fr auto auto 1fr 44px;
+    row-gap:2svh;padding-block:6svh calc(var(--base) - 44px)
+  }
+  .court.arranged h2 {grid-area:2/1/3/5}
+  .court.arranged figcaption {grid-area:3/1/4/5;align-self:end}
+  .court.arranged .plate {grid-area:2/5/4/-1;align-self:center;justify-self:end;max-width:118svh}
+  .court .rule-tabs {grid-area:5/1/6/-1;z-index:2}
+  .court .rule-tabs button {min-width:44px}
+  .facade.arranged .garden-stage {grid-template-rows:auto auto;row-gap:3svh;padding-block:6svh}
+  .facade.arranged .plate {grid-area:1/2/2/12;max-width:min(94svh,138svh - 290px);justify-self:center;align-self:center}
+  .facade.arranged figcaption {grid-area:2/3/3/11;justify-self:center;text-align:center}
+  .facade.arranged p {margin:12px auto 0;max-width:52ch;text-wrap:balance}
+  .facade.arranged .legend {justify-content:center}
+  .facade-steps {grid-area:1/12/3/-1}
+}
+/* One aperture for both the photographs and their perspective drawing. */
+.evening {position:relative}
+#evening {scroll-margin-top:calc(-1 * var(--mast-height))}
+.evening-stage {position:relative;overflow:clip;display:grid;grid-template-rows:auto 1fr}
+.evening-stage header {
+  align-items:start;padding-block:max(calc(var(--mast-height) + 22px),12svh) clamp(32px,5svh,76px)
+}
+.evening h2 {grid-column:1/7}
+.evening-copy {grid-column:7/-1;max-width:38ch;display:grid;row-gap:20px}
+.evening-frame img {display:block;width:100%;height:auto}
+.evening-frame canvas {display:none}
+.evening.ready .evening-stage {min-height:100svh}
+.ready .evening-copy p {grid-area:1/1}
+.ready .evening-copy p:last-child {opacity:0}
+.ready .evening-frame {position:relative;min-height:max(210px,32svh);overflow:clip}
+.ready .evening-frame :is(img,canvas) {
+  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none
+}
+.ready .evening-frame :not(:first-child) {opacity:0}
+.evening-stops {grid-column:7/-1;display:flex;gap:12px;margin-top:12px}
+.evening-stops button {min-width:44px;height:44px;color:var(--graphite);font:var(--label)}
+.evening-stops button:is([aria-pressed=true],:hover,:focus-visible) {color:white}
+.evening-stops [aria-pressed=true] {border-bottom:1px solid}
+@media (max-width:760px) {
+  .evening-stage header {row-gap:18px;padding-block:max(calc(var(--mast-height) + 18px),10svh) 28px}
+  .evening h2 {grid-column:1/-1}
+  .evening-copy,.evening-stops {grid-column:3/-1}
+  .evening-stops {margin-top:0}
+}
+@media (max-height:560px) and (min-width:600px) {
+  .evening-stage header {padding-block:26px 28px}
+  .ready .evening-frame {min-height:170px}
+  .evening h2 {grid-column:1/6}
+  .evening-copy,.evening-stops {grid-column:6/-1;max-width:none}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .evening.tracking .evening-stage {
+    --step:0px;--second:calc(2 * var(--step));--third:calc(3 * var(--step));
+    clip-path:polygon(0 var(--third),25% var(--third),25% var(--second),50% var(--second),
+      50% var(--step),75% var(--step),75% 0,100% 0,100% 100%,0 100%)
+  }
+  .evening.tracking .evening-stage > * {translate:0 var(--third)}
+  .evening-stage .waiting {transform:translateY(12px)}
+}
+@media print {
+  .evening .evening-stage,.evening .evening-frame {display:block;min-height:0}
+  .evening .evening-stops,.evening .evening-frame canvas {display:none}
+  .evening.ready .evening-frame img,.evening .evening-copy p {
+    position:static;height:auto;opacity:1!important;grid-area:auto;translate:none!important
+  }
+}
+:is(.olha,.dunes) .page-turn::before {
+  content:"";position:absolute;top:0;left:0;z-index:1;width:100%;height:1px;
+  background:var(--graphite);transform-origin:right;pointer-events:none
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .garden-panorama {clip-path:inset(0 var(--inset,0%))}
+  .arranged [aria-hidden=false] .plate {transition:opacity .62s ease}
+  .arranged figcaption {translate:0 12px;transition:opacity .18s,translate .33s var(--ease)}
+  .arranged [aria-hidden=false] figcaption {translate:0;transition:opacity .48s .18s,translate .65s var(--ease) .15s}
+  .facade-steps button {transition:color .42s}
+  .court.tracking .rule-tabs:not(:has(:focus-visible)) {translate:0 calc(var(--sink,0)*var(--base))}
+  .court.tracking .rule-tabs:not(:has(:focus-visible)) button,.court.tracking .rule-tabs::after {opacity:calc(1 - var(--sink,0))}
+  :is(.olha,.dunes) .page-turn::before {scale:var(--arrival,1) 1}
+}
+@media (max-width:760px) {
+  .garden-sheet {grid-column:1/-1}
+  .court.arranged .garden-stage {grid-template-rows:auto auto auto 44px;row-gap:4svh;align-content:space-between}
+  .court.arranged h2 {grid-area:1/1/2/-1}
+  .court.arranged .plate {grid-area:2/1/3/-1;max-width:55svh;justify-self:center}
+  .court.arranged figcaption {grid-area:3/1/4/-1;padding:0;align-self:start}
+  .court .rule-tabs {grid-area:4/1/5/-1;gap:0}
+  .facade.arranged .garden-stage {row-gap:5svh}
+  .facade.arranged .plate {grid-column:1/-1;max-width:clamp(225px,125svh - 424px,60svh)}
+  .facade.arranged figcaption {grid-column:1/-1}
+  .facade-steps {grid-area:3/1/4/-1;flex-direction:row;gap:32px;justify-self:center}
+}
+@media (max-width:760px) and (max-height:680px) {
+  .facade.arranged .garden-stage {padding-block:3svh;row-gap:2svh}
+  .facade.arranged .legend {margin-top:12px}
+  .court.arranged .garden-stage {row-gap:2svh;padding-top:4svh}
+}
+@media print {
+  .garden-study [role=group] {display:none}
+  .garden-sheet {break-inside:avoid}
+}

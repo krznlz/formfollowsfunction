@@ -2,6 +2,7 @@ const fs = require('node:fs')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 const htmlPages = require('./webpack.pages.js')
+const Typography = require('./typography.js')
 
 const webpack = require('webpack')
 const path = require('path')
@@ -65,7 +66,7 @@ module.exports = {
       }
     ]
   },
-  plugins: [new MiniCssExtractPlugin(), ...htmlPages],
+  plugins: [new MiniCssExtractPlugin(), ...htmlPages, new Typography()],
   optimization: {
     minimizer: ['...', new CssMinimizerPlugin()]
   },

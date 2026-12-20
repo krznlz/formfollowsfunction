@@ -1,0 +1,170 @@
+/* Align the moving rule to the x-height of «сети», on the first baseline. */
+.network-open {
+  --rule-start:64%;
+  min-height:100svh;padding-block:calc(var(--mast-height) + 16px) var(--gutter);
+  grid-template-rows:auto auto 1fr;row-gap:clamp(28px,5svh,84px)
+}
+.network-open .article-title {grid-area:2/1/3/-1}
+.network-open .article-title p {margin-top:16px}
+.network-heading {display:flex;align-items:first baseline;font:var(--title)}
+.network-heading h1 {flex:0 0 calc(var(--rule-start) + .04em);min-width:0;font:inherit;text-wrap:balance}
+.network-heading h1 span {display:block}
+.network-heading .jump {
+  display:block;flex:1;align-self:baseline;line-height:48px;animation:none;padding-right:36px;
+  translate:0 calc(1px - 1ex);white-space:nowrap
+}
+.network-heading .jump span {display:inline-block;vertical-align:baseline}
+.network-heading .jump::after {
+  display:inline-block;position:static;vertical-align:-5px;margin:0 -36px 0 24px;
+  border-width:11px 6px 0
+}
+.network-kind {grid-area:2/1/3/-1;margin-left:var(--rule-start);max-width:32ch;align-self:end;text-wrap:balance}
+.pipe-hero {grid-area:3/1/4/-1;position:relative;min-height:24vw;align-self:stretch;overflow:clip}
+.pipe-hero img {position:absolute;inset:0;scale:1.07;translate:var(--drift,0%) 0}
+
+.campus,.network {position:relative}
+.campus-stage {background:white;overflow:clip}
+.buildings {width:min(118svh,100% - var(--gutter)*2);margin:auto;padding-block:var(--lift)}
+.buildings figcaption {color:var(--graphite);font:var(--caption);letter-spacing:-.01em;margin-top:12px}
+.buildings .pin {
+  display:grid;place-items:center;width:clamp(23px,3.8cqw,42px);aspect-ratio:1;
+  font:var(--label);padding:0;letter-spacing:0
+}
+.walkway img {width:100%;height:auto}
+.system-board {position:relative;padding-inline:var(--gutter);padding-bottom:var(--lift)}
+.system-board header {align-items:start;row-gap:16px;padding:var(--lift) 0}
+.system-board h2 {grid-column:1/6}
+.system-board p {grid-column:6/-1;max-width:42ch}
+.network .palette {position:absolute;width:0;height:0;pointer-events:none}
+.network .model .plate img:first-child {transition:filter .48s}
+.model.isolated img:first-child {filter:grayscale(1) brightness(.42)}
+.model .channel {position:absolute;inset:0;opacity:0;transition:opacity .48s}
+.model .visible {opacity:1}
+.network .systems {gap:clamp(16px,3.4vw,86px);margin-top:16px}
+.network .systems button {color:var(--graphite);font:var(--caption);min-height:48px}
+.network .systems button:first-child {margin-right:auto;font:var(--label)}
+.network .systems button:is([aria-pressed=true],:hover,:focus-visible) {color:white}
+.network .systems button:nth-child(2) b {border-radius:50%}
+.network .systems button:nth-child(3) b {clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.network .systems button:nth-child(5) b {clip-path:polygon(50% 0,100% 40%,80% 100%,20% 100%,0 40%)}
+.network .systems::before,.network .systems::after {top:100%;background:white}
+.network .systems::after {margin-top:-7px}
+.levels {--origin:42%;position:relative}
+.level {padding-block:var(--lift)}
+.level figcaption {margin:0 0 var(--lift);row-gap:20px}
+.level p {grid-column:1/-1;margin-left:calc(var(--origin) - var(--gutter));max-width:41ch;grid-row:1}
+.dunes .level .legend {grid-column:1/6;grid-row:1;display:grid;justify-self:start;margin:0;max-width:100%}
+.level-frame {overflow:clip}
+.level-frame img {width:100%;height:auto}
+.plan-radius {display:none}
+@media screen {
+  .network:has(.systems:not([hidden])) .model figcaption {display:none}
+  .tracking .campus-stage {display:grid;align-items:center}
+  .tracking .buildings {padding-block:0;clip-path:inset(0 0 var(--veil,0%) 0)}
+  .tracking .walkway {position:absolute;inset:0;clip-path:inset(var(--opening,50%))}
+  .tracking .walkway img {height:100%;object-fit:cover;scale:var(--zoom,1)}
+  .tracking .network-stage {isolation:isolate;overflow:clip;height:100svh}
+  .tracking .system-board {
+    height:100%;display:grid;grid-template-rows:var(--intro,auto) minmax(0,1fr) auto;
+    padding-bottom:clamp(24px,5svh,72px);overflow:clip
+  }
+  .tracking .system-board header {padding-block:clamp(26px,6svh,102px) 4svh;align-self:end}
+  .tracking .model {
+    grid-row:2;display:grid;place-items:center;margin-inline:calc(-1 * var(--gutter));
+    container-type:size;min-height:0;grid-template-columns:100%;grid-template-rows:100%
+  }
+  .tracking .model .plate {width:min(100cqw,191.4cqh);aspect-ratio:1024/535}
+  .tracking .systems {grid-row:3;margin-top:0}
+  .tracking .systems::before,.tracking .systems::after {transition:none}
+  .tracking .systems button,.tracking .systems::after {opacity:calc(1 - var(--fold,0))}
+  .tracking .systems::before {clip-path:inset(0 0 0 calc(50% * var(--fold,0)))}
+  .tracking .plan-radius {
+    position:absolute;display:block;top:50%;left:50%;height:1px;
+    background:white;width:100vmax;transform-origin:0 50%;pointer-events:none
+  }
+  .tracking .levels {
+    position:absolute;inset:0;display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);row-gap:5svh;
+    padding-block:max(11svh,var(--mast-height) + 12px) 7svh;clip-path:inset(100%)
+  }
+  /* A single aperture moves between the two engineering views. The second
+     half opens up into two staggered frames along the line of the gallery. */
+  .tracking .level {display:contents}
+  .tracking .level figcaption {grid-area:1/1;margin:0;align-content:start}
+  .tracking .level[aria-hidden=true] figcaption {pointer-events:none;user-select:none}
+  .tracking .level-frame {position:relative;grid-area:2/1}
+  .tracking .level-frame img {
+    position:absolute;inset:0;height:100%;object-fit:cover;scale:1.08;translate:0 var(--shift,0%)
+  }
+  .tracking .level:nth-child(-n+2) .level-frame {
+    --edge:clamp(0px,100vw - 130svh,25vw);
+    width:calc(100% - var(--edge));left:calc(var(--edge)*var(--pan,0))
+  }
+  .tracking .level:nth-child(2) .level-frame {clip-path:inset(var(--up,0%) 0 0 var(--cut,100%))}
+  .tracking .level:last-child .level-frame {
+    width:calc(58.333% - var(--gap)/2);height:89%;clip-path:inset(0 0 var(--snow,100%) 0)
+  }
+  .tracking .level:last-child .level-frame:last-child {
+    width:calc(41.667% - var(--gap)/2);height:75%;place-self:end;
+    clip-path:inset(var(--garden,100%) 0 0)
+  }
+}
+@media (max-aspect-ratio:4/5) {
+  .tracking .model .plate {width:min(191.4cqw,100cqh);rotate:90deg}
+}
+@media (max-width:960px) {
+  .network .systems {gap:14px}
+  .network .systems button {gap:6px}
+}
+@media (max-width:860px) {
+  .network .systems {gap:0;justify-content:space-between}
+  .network .systems button:first-child {margin-right:0}
+  .network .systems button:not(:first-child) {width:44px;justify-content:center;position:static}
+  .network .systems button span {
+    position:absolute;right:var(--gutter);top:calc(100% + 10px);opacity:0;transition:opacity .4s;pointer-events:none
+  }
+  .network .systems button[aria-pressed=true] span {opacity:1}
+  .network .system-board {padding-bottom:48px}
+}
+@media (max-width:760px) {
+  .network-open {--rule-start:0px;row-gap:24px;grid-template-rows:auto auto auto 1fr}
+  .network-heading {font-size:clamp(24px,7vw,48px)}
+  .network-heading h1 {flex-basis:100%}
+  .network-heading h1 span {margin-left:30%}
+  .network-heading .jump {order:-1;flex:0 0 26%;margin-right:-26%}
+  .network-kind {grid-area:3/1/4/-1}
+  .pipe-hero {grid-area:4/1/5/-1;min-height:60vw}
+  .system-board h2,.system-board p {grid-column:1/-1}
+  .levels {--origin:var(--gutter)}
+  .level p {max-width:42ch}
+  .dunes .level .legend {grid-column:1/-1;grid-row:2;gap:6px}
+  .tracking .levels {padding-block:clamp(32px,8svh,76px) 6svh;row-gap:4svh}
+  .tracking .level:last-child .level-frame {width:78%;height:55%}
+  .tracking .level:last-child .level-frame:last-child {width:75%;height:calc(45% - var(--gap))}
+  .tracking .level:first-child img {object-position:44% center}
+  .tracking .level:nth-child(2) img {object-position:37% center}
+}
+@media (max-height:610px) {
+  .tracking .levels {padding-block:5svh;row-gap:4svh}
+  .tracking .system-board header {padding-block:4svh 3svh}
+}
+@media (max-height:480px) and (min-width:600px) {
+  .network-open {row-gap:22px}
+  .system-board header {padding-block:24px}
+  .system-board h2 {grid-column:1/5}
+  .system-board p {grid-column:5/-1}
+  .level figcaption {row-gap:12px}
+  .tracking .levels {row-gap:4svh}
+}
+@media (max-height:480px) and (min-width:600px) and (max-width:760px) {
+  .dunes .level .legend {grid-row:1;grid-column:8/-1}
+  .level p {grid-column:1/8}
+}
+@media print {
+  .network .systems,.model .channel,.plan-radius {display:none}
+  .model.isolated img:first-child {filter:none}
+  .level {break-inside:avoid}
+  .dunes :is(.level figcaption,.level-frame,.system-board,.system-board header,.buildings figcaption,.pin) {
+    opacity:1!important;visibility:visible!important;transform:none!important
+  }
+  .levels,.model {clip-path:none!important}
+}

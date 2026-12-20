@@ -3,3 +3,5 @@
 /node_modules
 yarn-error.log
 /dev-build
+/dev_build/
+/generated_images/

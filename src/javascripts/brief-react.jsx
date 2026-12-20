@@ -1,7 +1,6 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import BriefApp from './components/BriefApp.jsx';
-import '../stylesheets/style.css';
+import '../stylesheets/pointer.css'
+import '../stylesheets/base.css'
+import { openBrief } from './brief-open.js'
 
-const mount = document.getElementById('app');
-if (mount) createRoot(mount).render(<BriefApp />);
+// Keep brief.html usable as a direct link and in a new tab.
+openBrief()

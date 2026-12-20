@@ -23,15 +23,13 @@ h3 {font:var(--lead);letter-spacing:-.03em}
 .symbol.diamond {clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .mast .mast-cta::before {width:12px;height:12px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:none}
 .mast .mast-cta:is(:hover,:focus-visible)::before {transform:rotate(90deg)}
-.go,.jump::after,.atlas summary span {
+.go,.atlas summary span {
   display:block;width:12px;height:12px;flex:none;
   background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,
              linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat;
   transition:transform .46s var(--ease)
 }
-.jump::after {border:0;top:calc(50% - 6px);right:0}
-.jump:is(:hover,:focus-visible)::after {translate:0}
-a:is(:hover,:focus-visible) .go,.jump:is(:hover,:focus-visible)::after,
+a:is(:hover,:focus-visible) .go,
 .atlas summary:is(:hover,:focus-visible) span {transform:rotate(90deg)}
 .bracket {display:inline-flex;gap:3px;white-space:nowrap;letter-spacing:-.02em}
 .bracket span {transition:transform .54s var(--ease)}
@@ -70,7 +68,7 @@ a:is(:hover,:focus-visible) .go,.jump:is(:hover,:focus-visible)::after,
 .tile-shot img {position:absolute;inset:0;scale:1.055;translate:0 var(--float,0%);transition:scale .95s var(--ease)}
 .tile-shot img+img {clip-path:inset(100% 0 0);transition:clip-path .73s var(--ease),scale .95s var(--ease)}
 .tile-info {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:15px 20px;align-items:center;margin-top:22px}
-.tile-info h2 {
+.tile-info h2,.tile-info strong {
   grid-area:1/1/2/4;padding-right:32px;text-wrap:pretty;
   font:600 clamp(23px,2.1vw,46px)/1.12 var(--sans);letter-spacing:-.038em
 }
@@ -257,13 +255,6 @@ a:is(:hover,:focus-visible) .go,.jump:is(:hover,:focus-visible)::after,
   background:none;text-align:left;overflow:hidden
 }
 .plate img {width:100%;height:auto}
-.plate::after {
-  content:"";position:absolute;right:16px;bottom:16px;width:36px;height:36px;
-  background:linear-gradient(var(--ink) 0 0) center/12px 1.5px no-repeat,
-             linear-gradient(var(--ink) 0 0) center/1.5px 12px no-repeat,white;
-  opacity:0;translate:0 12px;transition:opacity .32s,translate .42s var(--ease)
-}
-.plate:is(:hover,:focus-visible)::after {opacity:1;translate:0}
 .pin {position:absolute;translate:-50% -50%;padding:.17em .32em;font:500 2.13cqw/1.1 var(--sans);white-space:nowrap;
   pointer-events:none;letter-spacing:-.02em;color:var(--ink);background:#fffffff2}
 .numbered .pin {padding:.37em .6em;border-radius:50%;background:var(--ink);color:white;border:1px solid}
@@ -276,21 +267,6 @@ figcaption:empty {display:none}
 .legend b,.systems b {display:block;width:12px;height:12px;background:var(--swatch);box-shadow:inset 0 0 0 1px #18191612;flex:none}
 .footnote {font:var(--label);color:var(--mute);line-height:1.38;margin-top:16px;max-width:60ch}
 .ink .footnote {color:#b7b7b7}
-.viewer {
-  position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;
-  border:0;background:var(--ink);color:white;padding:64px var(--gutter) 32px;--pointer:var(--light-pointer)
-}
-.viewer[open] {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
-html:has(.viewer[open]) {overflow:hidden}
-.light-table {position:relative;max-width:100%;width:min(var(--vw),100%);background:white;container-type:inline-size}
-.light-table img {width:100%;height:auto}
-.light-table.numbered .pin {background:var(--ink);color:white}
-.viewer p {font:var(--rubric);text-align:center}
-.dismiss {position:fixed;right:var(--gutter);top:12px;width:44px;height:44px;background:var(--ink);z-index:2}
-.dismiss::before,.dismiss::after {content:"";position:absolute;height:2px;inset:21px 6px auto;background:white;rotate:45deg;transition:rotate .4s var(--ease)}
-.dismiss::after {rotate:-45deg}
-.dismiss:hover::before {rotate:135deg}
-.dismiss:hover::after {rotate:45deg}
 .article-title p {display:flex;gap:12px;align-items:center;font:500 16px/1.22 var(--sans);margin-top:28px}
 .article-title i {rotate:var(--spin,0deg)}
 .facts {align-items:start}
@@ -306,10 +282,16 @@ html:has(.viewer[open]) {overflow:hidden}
 .story-heading p {grid-column:8/-1;align-self:end}
 .following {min-height:100svh;align-content:center;position:relative;background:white}
 .following>div {grid-column:1/5;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
-.following .rule-link {font:var(--rubric)}
-.following p {font:var(--label);color:var(--mute);max-width:30ch}
-.next-work {grid-column:6/-1;display:grid;gap:24px;font:var(--rubric)}
-.next-work strong {font:600 clamp(26px,3vw,60px)/1.1 var(--sans);letter-spacing:-.04em;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.following .rule-link,.next-label {font:var(--label)}
+.next-work {grid-column:6/-1;display:grid;min-width:0}
+.next-label {display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.next-work strong {padding-right:0}
+.next-work .tile-info {font:var(--label)}
+@media(max-width:1100px) {
+  .next-work .tile-info .discipline {grid-area:2/1/3/-1}
+  .next-work .tile-info .place {grid-area:3/1/4/3;justify-self:start}
+  .next-work .tile-info time {grid-area:3/3}
+}
 .next-image {aspect-ratio:16/9}
 .next-image img {transition:scale .9s var(--ease)}
 /* Sticky figures share a common registration point. Only their overlays crossfade. */
@@ -343,8 +325,6 @@ html:has(.viewer[open]) {overflow:hidden}
 .pinned.reverse .step-copy,.pinned.reverse figcaption {grid-column:9/-1}
 .pinned.reverse .step-visual {grid-column:1/8}
 .sequence .plate {mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
-.sequence .plate::after {display:none}
-.pinned .step-visual:focus-within {outline:1px solid}
 .maps .plate .pin {font-size:clamp(10px,1.98cqw,20px)}
 /* When a layer changes, the lower drawing stays opaque. */
 .pinned .step-visual {transition:opacity .01s linear .64s}
@@ -358,19 +338,15 @@ html:has(.viewer[open]) {overflow:hidden}
 .river-picture {position:absolute;inset:0;z-index:-1}
 .river-picture img {scale:1.098;translate:0 var(--drift,0%)}
 .river-picture::after {content:"";position:absolute;inset:0;background:linear-gradient(#10120f8a,transparent 26%,transparent 52%,#10120fc7)}
-.river-open .article-title {margin-top:auto;margin-bottom:32px}
-.river-open h1 {font-size:clamp(36px,5.7vw,128px);max-width:23ch}
-.river-open .jump {align-self:flex-end;width:36%;margin-top:-76px}
+.river-open .article-title {margin-top:auto}
+.river-open h1 {font-size:clamp(36px,5.7vw,128px)}
 .river-detail {align-items:end;margin-bottom:calc(var(--air)*.65)}
 .river-detail figure {grid-column:5/-1;grid-row:1}
 .river-detail > div {grid-column:1/4;grid-row:1;padding-bottom:50px}
 .river-detail .legend {display:grid}
 .shore .plate,.atlas-group .plate {mix-blend-mode:multiply}
-.shore .spread figure {grid-column:span 6}
-.bank {margin:var(--lift) var(--gutter) 0}
-.bank+.bank {margin-top:24px}
 /* The garden: portrait, panorama, axonometry, paired views and entrance. */
-.garden-open,.folio-open,.network-open {
+.garden-open,.folio-open {
   min-height:100svh;padding-top:calc(var(--mast-height) + 16px);padding-bottom:var(--gutter);
   grid-template-rows:auto 1fr auto;row-gap:clamp(28px,5svh,84px)
 }
@@ -379,52 +355,6 @@ html:has(.viewer[open]) {overflow:hidden}
 .corner-image,.album-main {grid-area:2/8/4/-1;position:relative;align-self:stretch;overflow:clip;min-height:41vw}
 .corner-image img,.album-main img {position:absolute;inset:0;scale:1.07;translate:0 var(--drift,0%)}
 .garden-open .jump,.folio-open .jump {grid-area:3/1/4/6}
-.panorama {padding-inline:var(--gutter);clip-path:inset(0 var(--inset,0%))}
-.panorama figcaption {text-align:right}
-.panorama .footnote {margin-left:auto}
-.olha .sequence {margin-bottom:calc(var(--air)*.66)}
-.evening {margin-bottom:calc(var(--air)*.66)}
-.evening-pair figure:first-child {grid-column:1/6;margin-top:14vw}
-.evening-pair figure+figure {grid-column:7/-1}
-.lobby,.crossing {align-items:center}
-.lobby > div,.crossing>div {grid-column:1/6}
-.lobby p,.crossing p {margin-top:var(--lift)}
-.lobby figure,.crossing figure {grid-column:7/-1}
-.lobby .lead,.crossing .lead {max-width:29ch}
-.olha .sequence .plate {mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent)}
-/* Networks: dark technical spread, paired above/below-ground views. */
-.network-open {grid-template-rows:auto auto 1fr}
-.network-open .article-title {grid-area:2/1/3/8}
-.network-open .article-title p {margin-top:12px}
-.network-kind {grid-area:2/9/3/-1;align-self:end;font:var(--lead);letter-spacing:-.035em;text-wrap:balance}
-.pipe-hero {grid-area:3/1/4/-1;position:relative;min-height:24vw;align-self:stretch;overflow:clip}
-.pipe-hero img {position:absolute;inset:0;scale:1.12;translate:var(--drift,0%) 0}
-.network-open .jump {grid-area:3/1/4/5;margin:0 0 16px 20px;z-index:1;filter:drop-shadow(0 1px 4px #181916)}
-.campus {align-items:center;padding-bottom:var(--air)}
-.buildings {grid-column:1/8}
-.walkway {grid-column:9/-1}
-.system-board {padding-inline:var(--gutter)}
-.systems {display:flex;gap:8px 36px;flex-wrap:wrap;margin-bottom:32px}
-.systems button {padding:12px 0;font:var(--rubric);color:var(--graphite);transition:color .4s;border-bottom:1px solid transparent}
-.systems button:is(:hover,[aria-pressed=true]) {color:white;border-color:white}
-.systems b {transition:rotate .42s var(--ease)}
-.systems button[aria-pressed=true] b {rotate:45deg}
-.model .plate {position:relative}
-.model .plate img {transition:filter .4s}
-.model.isolated img:first-child {filter:grayscale(1) brightness(.46)}
-.model .channel {position:absolute;inset:0;opacity:0;transition:opacity .45s}
-.model .visible {opacity:1}
-.systems:not([hidden])+.model .legend {display:none}
-.network svg.palette {display:block;position:absolute;width:0;height:0;pointer-events:none}
-.lane {margin-inline:var(--gutter)}
-.crossing {margin-top:var(--air)}
-.crossing h2 {font:var(--subhead)}
-.crossing figure {grid-column:6/-1}
-.crossing>div {grid-column:1/5}
-.snow-pair figure:first-child {grid-column:1/8}
-.snow-pair figure+figure {grid-column:8/-1;margin-top:14vw}
-
-
 /* Shorter albums alternate vertical portraits with architectural spreads. */
 .folio-open h1 {font-size:clamp(28px,3.8vw,82px);line-height:1;text-wrap:balance}
 .tower .folio-open,.grove .folio-open,.field .folio-open,.terrace .folio-open {grid-template-rows:auto auto 1fr}
@@ -508,40 +438,26 @@ html:has(.viewer[open]) {overflow:hidden}
   .rows .tile-info {margin:0}
   .rows .tile:first-child {padding-top:0}
   .following>div,.next-work,.project-data,.argument,
-  .story-heading h2,.story-heading p,.lobby>div,.lobby figure,.crossing>div,.crossing figure {grid-column:1/-1}
+  .story-heading h2,.story-heading p {grid-column:1/-1}
   .following {min-height:82svh;row-gap:48px}
   .following>div {grid-row:2;gap:32px}
-  .next-work strong {font-size:clamp(23px,6.2vw,38px)}
+  .next-work strong {font-size:clamp(21px,5.55vw,28px)}
   .project-data {grid-row:2}
   .facts {row-gap:52px}
   .argument h3 {font-size:10vw}
   .project-data h2 {margin-bottom:20px;font-size:18px}
   .article-title p {margin-top:16px;font-size:16px}
-  .garden-open,.folio-open,.network-open {min-height:0;row-gap:32px}
-  .garden-open .article-title,.folio-open .article-title,.network-open .article-title,
+  .garden-open,.folio-open {min-height:0;row-gap:32px}
+  .garden-open .article-title,.folio-open .article-title,
   .district .folio-open .article-title,:is(.tower,.grove,.field,.terrace) .folio-open .article-title {grid-area:2/1/3/-1;padding-top:12px}
-  .garden-open h1,.network-open h1 {font-size:clamp(28px,7.8vw,48px)}
+  .garden-open h1 {font-size:clamp(28px,7.8vw,48px)}
   .folio-open h1 {font-size:clamp(28px,7.8vw,48px)}
   .corner-image,.folio-open .album-main,.district .album-main,.retail .album-main,
   :is(.tower,.grove,.field,.terrace) .album-main {grid-area:3/3/4/-1;min-height:0;aspect-ratio:.77}
   .field .album-main,.grove .album-main,.terrace .album-main,.tower .album-main {aspect-ratio:.96}
-  .garden-open .jump,.folio-open .jump,:is(.tower,.grove,.field,.terrace) .jump,
-  .network-open .jump {grid-area:3/1/4/3;align-self:end;margin:0 0 -12px;padding-right:24px}
-  .network-kind {grid-area:3/3/4/-1;line-height:1.2}
-  .pipe-hero {grid-area:4/1/5/-1;aspect-ratio:1.1}
-  .campus {row-gap:48px}
-  .buildings {grid-column:1/-1}
-  .walkway {grid-column:4/-1}
-  .network .story-heading h2 {font-size:10vw}
-  .systems {display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
-  .systems button {font-size:14px;text-align:left;justify-self:start}
-  .systems button:first-child {grid-column:1/-1}
-  .lane .legend,.crossing .legend {display:grid}
-  .crossing,.lobby {row-gap:44px}
-  .crossing h2 {font-size:min(9vw,52px)}
+  .garden-open .jump,.folio-open .jump,:is(.tower,.grove,.field,.terrace) .jump {grid-area:3/1/4/3;align-self:end;margin:0 0 -12px;padding-right:24px}
   .river-open {min-height:92svh;padding-bottom:48px}
   .river-open h1 {font-size:clamp(28px,7.8vw,48px)}
-  .river-open .jump {margin-top:-68px;width:26%}
   .river-detail figure,.river-detail>div {grid-column:1/-1;grid-row:auto}
   .river-detail>div {padding:0}
   .river-detail .legend {display:flex}
@@ -559,11 +475,9 @@ html:has(.viewer[open]) {overflow:hidden}
   .step p:not(.footnote) {font-size:16px;margin-top:10px}
   .legend {gap:10px 16px}
   .step .legend {font-size:16px;margin-top:12px}
-  .shore .spread figure {grid-column:1/-1}
   .spread {row-gap:44px}
   .spread figure:nth-child(n) {grid-column:1/-1;margin:0}
   .spread:not(.pair) figure:nth-child(even) {grid-column:3/-1}
-  .evening-pair figure:first-child {grid-column:1/11}
   .atlas-spread {grid-template-columns:1fr}
   .icon-key .atlas-spread {grid-template-columns:repeat(2,1fr)}
   .atlas summary {font-size:21px}
@@ -578,7 +492,7 @@ html:has(.viewer[open]) {overflow:hidden}
   .tools .view {width:42px;justify-content:flex-end}
 }
 @media print {
- .mast,.tools,.jump,.page-turn,.step-controls,.viewer {display:none!important}
+ .mast,.tools,.jump,.page-turn,.step-controls {display:none!important}
  .shelf .tile,.step,.image,.step-visual,figcaption {break-inside:avoid}
  .waiting {opacity:1;transform:none}
  .pinned.sequence,.pinned .sequence-inner {display:block;height:auto;position:static}
@@ -586,13 +500,6 @@ html:has(.viewer[open]) {overflow:hidden}
  .pinned .step .step-visual,.pinned .step figcaption {opacity:1}
 }
 
-.light-table.model .channel {width:100%;height:auto}
-.magnify {position:fixed;z-index:2;right:calc(var(--gutter) + 52px);top:12px;width:44px;height:44px;
-  background:linear-gradient(white 0 0) center/12px 1.5px no-repeat,linear-gradient(white 0 0) center/1.5px 12px no-repeat,var(--ink)}
-.enlarged .magnify {background:linear-gradient(white 0 0) center/12px 1.5px no-repeat,var(--ink)}
-.viewer.enlarged {align-items:start;justify-content:start}
-.viewer.enlarged .light-table {flex:none;max-width:none;width:var(--expanded);margin:auto}
-.viewer.enlarged p {display:none}
 @media(max-width:760px) {
   .atlas summary {overflow-wrap:anywhere}
   .tower .step-copy h2 {font-size:8.6vw}

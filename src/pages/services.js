@@ -129,7 +129,6 @@ module.exports = ({ htmlWebpackPlugin }) => {
     <a href="services.html" aria-current="${service ? 'location' : 'page'}">услуги</a>
     <a href="projects.html">проекты</a>
     <a href="team.html">команда</a>
-    <a href="index.html#history">история</a>
   </nav>
   <a class="mast-cta" href="brief.html">Обсудить задачу</a>
 </header>

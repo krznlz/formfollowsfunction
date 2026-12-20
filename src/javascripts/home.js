@@ -145,14 +145,11 @@ const setupScrollSteps = (() => {
   const mast = document.querySelector('.mast');
   const clients = document.getElementById('clients');
   const navLinks = [...mast.querySelectorAll('.mast-links a')];
-  const navigationSections = ['services','stages','history'].map(id => ({
-    element: document.getElementById(id),
-    link: id === 'services' || id === 'stages' ? navLinks[0] : navLinks.find(link => link.hash === '#' + id)
-  }));
+  const serviceSections = ['services','stages'].map(id => document.getElementById(id));
   let pending = false;
   let previousY = window.scrollY;
   const flight = document.querySelector('.flight-stage');
-  const darkSections = [clients, document.getElementById('history'), flight];
+  const darkSections = [clients, document.getElementById('geography'), flight];
   function renderScroll() {
     pending = false;
     const top = mast.offsetHeight;
@@ -166,11 +163,11 @@ const setupScrollSteps = (() => {
       return area.top <= top / 2 && area.bottom > top / 2;
     }));
     const line = top + Math.min(height * .2, 130);
-    const active = navigationSections.find(({element}) => {
+    const inServices = serviceSections.some(element => {
       const area = element.getBoundingClientRect();
       return area.top <= line && area.bottom > line;
     });
-    const current = document.querySelector('.fw-dialog[open]') ? navLinks[1] : active?.link;
+    const current = document.querySelector('.fw-dialog[open]') ? navLinks[1] : inServices ? navLinks[0] : null;
     for (const link of navLinks) {
       if (link === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -351,7 +348,7 @@ const setupScrollSteps = (() => {
 })();
 
 (() => {
-  const section = document.getElementById('history');
+  const section = document.getElementById('geography');
   const stage = section.querySelector('[data-story-stage]');
   const atlas = stage.querySelector('.fz-geo-atlas');
   const cities = Array.from(atlas.querySelectorAll('input[name="fz-geo-location"]'));

@@ -1,254 +1,220 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import BriefHeader from './BriefHeader.jsx';
-import BriefModal from './BriefModal.jsx';
+import React, { useLayoutEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import BriefHeader, { Progress } from './BriefHeader.jsx'
+import BriefModal from './BriefModal.jsx'
+import '../../stylesheets/brief.css'
 
-const TASKS = [
+const otherTask = 'Другая задача'
+const tasks = [
   'Спроектировать новое здание',
   'Разработать концепцию застройки территории',
   'Оценить возможности участка',
   'Реконструировать или расширить здание',
   'Доработать существующий проект',
-  'Другая задача',
-];
+  otherTask,
+]
 
-const INITIAL_DATA = {
-  task: '',
-  object: '',
-  requirements: '',
-  deadline: '',
-  materialsLinks: '',
-  name: '',
-  company: '',
-  phone: '',
-  email: '',
-  messenger: '',
-  consent: false,
-};
+const questions = [
+  { title: 'Что вы планируете?' },
+  {
+    title: 'Что известно об объекте или участке?',
+    name: 'object',
+    hint: 'Назначение, расположение и примерная площадь.\nЕсли каких-то данных пока нет, оставьте их без ответа',
+  },
+  {
+    title: 'Какие требования нужно учесть?',
+    name: 'requirements',
+    hint: 'Расскажите, что уже определено: площадь, этажность, состав помещений, бюджет, ограничения участка или требования инвестора',
+  },
+  {
+    title: 'К какому сроку нужен результат?',
+    name: 'deadline',
+    hint: 'Укажите дату или событие, к которому нужно подготовить проект: презентация инвестору, согласование концепции, начало строительства',
+  },
+  { title: 'Материалы для первого обсуждения' },
+  { title: 'Оставьте контакты для связи' },
+]
 
-function TextStep({ title, name, value, placeholder, onChange, tall = true }) {
+function Materials({ field, files, setFiles }) {
+  const picker = useRef(null)
+  const links = useRef(null)
+  const [expanded, setExpanded] = useState(Boolean(field.value))
+
+  function selectFiles(event) {
+    // The prototype only needs the names. No file contents or URLs are read.
+    const names = Array.from(event.target.files, file => file.name)
+    setFiles(previous => [...previous, ...names])
+    event.target.value = ''
+  }
+
   return (
-    <section className="step">
-      <h2>{title}</h2>
-      <textarea
-        aria-label={title}
-        className={`textarea ${tall ? 'tall' : 'short'}`}
-        name={name}
-        value={value}
-        placeholder={placeholder}
-        onChange={onChange}
-      />
-    </section>
-  );
+    <div className="br-materials">
+      <input ref={picker} type="file" multiple hidden onChange={selectFiles} />
+      <button type="button" className="br-button br-files" onClick={() => picker.current.click()}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="M7 17.5H3.5V3.5H16.5V6.5" />
+          <g><path d="M7 6.5H17L20.5 10V20.5H7V6.5Z M17 6.5V10H20.5 M10 14H16" /></g>
+        </svg>
+        Прикрепить файлы
+      </button>
+      {files.length > 0 && (
+        <ul className="br-names">
+          {files.map((name, i) => (
+            <li key={i}>
+              <span>{name}</span>
+              <button type="button" aria-label={'Удалить файл ' + name}
+                onClick={() => setFiles(files.filter((_, n) => n !== i))} />
+            </li>
+          ))}
+        </ul>
+      )}
+      <button type="button" className="br-button br-links" aria-expanded={expanded}
+        aria-controls="br-links-field" onClick={() => {
+          setExpanded(!expanded)
+          if (!expanded) requestAnimationFrame(() => links.current?.focus())
+        }}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" aria-hidden="true">
+          <path d="M11 8L16 3L21 8L16 13" />
+          <path d="M8 11L3 16L8 21L13 16" />
+          <path d="M9 15L15 9" />
+        </svg>
+        Или прикрепите ссылки на материалы
+      </button>
+      <textarea id="br-links-field" className="br-input" hidden={!expanded} ref={links} {...field}
+        rows="3" aria-label="Ссылки на материалы" placeholder="По одной ссылке на строку" />
+      <p>Техническое задание, план участка, эскизы, чертежи или существующая проектная документация</p>
+      <p>Если материалов нет, пропустите этот шаг</p>
+    </div>
+  )
 }
 
-function ContactInput({ label, name, value, placeholder, onChange, type = 'text' }) {
+function Contacts({ field }) {
   return (
-    <label className="field">
-      <span>{label}</span>
-      <input
-        name={name}
-        type={type}
-        autoComplete={name === 'name' ? 'name' : name === 'email' ? 'email' : name === 'phone' ? 'tel' : 'off'}
-        value={value}
-        placeholder={placeholder}
-        onChange={onChange}
-      />
-    </label>
-  );
+    <div className="br-fields">
+      <div className="br-pair">
+        <label>Имя
+          <input className="br-input" placeholder="Как к вам обращаться" {...field('name')} />
+        </label>
+        <label>Компания и роль в проекте
+          <input className="br-input" placeholder="Название компании, должность" {...field('company')} />
+        </label>
+      </div>
+      <div role="group" aria-labelledby="br-reply">
+        <p id="br-reply">Телефон или почта для связи</p>
+        <div className="br-pair">
+          <input className="br-input" type="tel" aria-label="Телефон" placeholder="+7" {...field('phone')} />
+          <input className="br-input" type="email" aria-label="Почта" placeholder="name@company.ru" {...field('email')} />
+        </div>
+      </div>
+      <label>Или оставьте ссылку на соцсеть/мессенджер
+        <input className="br-input" placeholder="tg: @krznlii" {...field('messenger')} />
+      </label>
+      <label className="br-consent">
+        <input type="checkbox" {...field('consent', true)} />
+        Даю согласие на обработку персональных данных
+      </label>
+    </div>
+  )
 }
 
-export default function BriefApp() {
-  const [step, setStep] = useState(1);
-  const [data, setData] = useState(INITIAL_DATA);
-  const [files, setFiles] = useState([]);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [modal, setModal] = useState(null);
-  const [error, setError] = useState('');
+export default function BriefApp({ onClose }) {
+  const [step, setStep] = useState(1)
+  const [answers, setAnswers] = useState({})
+  const [files, setFiles] = useState([])
+  const [done, setDone] = useState(false)
+  const [contacts, setContacts] = useState(false)
+  const page = useRef(null)
+  const first = step === 1
+  const question = questions[step - 1]
 
-  function handleChange(event) {
-    const { name, value, type, checked } = event.target;
-    setData((previous) => ({ ...previous, [name]: type === 'checkbox' ? checked : value }));
-    setError('');
-  }
+  useLayoutEffect(() => {
+    if (done || contacts) return
+    page.current.scrollTop = 0
+    page.current.querySelector('h2').focus({ preventScroll: true })
+  }, [step, done, contacts])
 
-  function nextStep() {
-    if (step === 1 && !data.task) { setError('Выберите, что планируете.'); return; }
-    setError('');
-    setStep((previous) => Math.min(previous + 1, 6));
-  }
-
-  function previousStep() {
-    setError('');
-    setStep((previous) => Math.max(1, previous - 1));
-  }
-
-  function addFiles(event) {
-    const selected = Array.from(event.target.files || []);
-    setFiles((previous) => [...previous, ...selected]);
-    event.target.value = '';
-  }
-
-  function removeFile(index) {
-    setFiles((previous) => previous.filter((_, i) => i !== index));
-  }
-
-  function submitBrief(event) {
-    event.preventDefault();
-    if (!data.name.trim()) { setError('Укажите имя.'); return; }
-    if (![data.phone, data.email, data.messenger].some((s) => s.trim())) {
-      setError('Укажите телефон, электронную почту или мессенджер.');
-      return;
+  function field(name, checkbox = false) {
+    const key = checkbox ? 'checked' : 'value'
+    return {
+      name, autoComplete: 'off',
+      [key]: answers[name] ?? (checkbox ? false : ''),
+      onChange: event => {
+        const value = event.target[key]
+        setAnswers(current => ({ ...current, [name]: value }))
+      },
     }
-    if (data.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
-      setError('Проверьте адрес электронной почты.'); return;
-    }
-    if (!data.consent) { setError('Подтвердите согласие на обработку данных.'); return; }
-
-    // В проекте пока нет API. Эти данные остаются только в браузере.
-    // Для реальной отправки подключите обработчик через fetch/FormData.
-    // files — массив объектов File; data — объект с ответами.
-    setError('');
-    setMenuOpen(false);
-    setModal('done');
   }
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [step]);
+  function next() {
+    if (step < questions.length) setStep(step + 1)
+    else setDone(true)
+  }
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onEscape = (event) => {
-      if (event.key === 'Escape') setMenuOpen(false);
-    };
-    document.addEventListener('keydown', onEscape);
-    return () => document.removeEventListener('keydown', onEscape);
-  }, [menuOpen]);
-
-  const closeModal = useCallback(() => setModal(null), []);
-  function openContacts() { setMenuOpen(false); setModal('contacts'); }
-
+  const close = <button className="br-close" type="button" onClick={onClose} aria-label="Закрыть бриф" />
   return (
-    <div className="brief">
-      <BriefHeader
-        menuOpen={menuOpen}
-        onToggleMenu={() => setMenuOpen((previous) => !previous)}
-        onCloseMenu={() => setMenuOpen(false)}
-        onGoToBrief={() => { setMenuOpen(false); document.querySelector('.form')?.scrollIntoView({ behavior: 'smooth' }); }}
-      />
-      <main className={`main ${step === 1 ? 'first' : ''}`}>
-        <span className="arrow" aria-hidden="true">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-            <path
-            d="M6 6L34 34M34 6L6 34"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            />
-          </svg>
-        </span>
-        <button type="button" className="outline contact-button" onClick={openContacts}>
-          Связаться без брифа
-        </button>
-
-        <form className="form" onSubmit={submitBrief} noValidate>
-          {step === 1 && (
-            <>
-              <div className="intro">
-                <h1>Расскажите нам о вашей задаче</h1>
-                <p>Укажите то, что уже известно. Остальные детали обсудим при первом разговоре</p>
-              </div>
-              <section className="step first-task">
-                <h2>Что вы планируете?</h2>
-                <div className="tasks">
-                  {TASKS.map((task) => (
-                    <label className="option" key={task}>
-                      <input type="radio" name="task" value={task} checked={data.task === task} onChange={handleChange} />
-                      <span>{task}</span>
-                    </label>
-                  ))}
-                </div>
-              </section>
-            </>
-          )}
-
-          {step === 2 && (
-            <TextStep title="Что известно об объекте или участке?" name="object" value={data.object} onChange={handleChange}
-              placeholder="Назначение, расположение и примерная площадь. Если каких-то данных пока нет, оставьте их без ответа" />
-          )}
-
-          {step === 3 && (
-            <TextStep title="Какие требования нужно учесть?" name="requirements" value={data.requirements} onChange={handleChange}
-              placeholder="Расскажите, что уже определено: площадь, этажность, состав помещений, бюджет, ограничения участка или требования инвестора" />
-          )}
-
-          {step === 4 && (
-            <TextStep title="К какому сроку нужен результат?" name="deadline" value={data.deadline} onChange={handleChange} tall={false}
-              placeholder="Укажите дату или событие, к которому нужно подготовить проект: презентация инвестору, согласование концепции, начало строительства" />
-          )}
-
-          {step === 5 && (
-            <section className="step">
-              <h2>Материалы для первого обсуждения</h2>
-              <label className="upload">
-                <span className="upload-icon" aria-hidden="true">↥</span> Прикрепить файлы
-                <input type="file" multiple hidden onChange={addFiles} aria-label="Прикрепить файлы" />
-              </label>
-              {files.length > 0 && (
-                <div className="files" aria-label="Прикреплённые файлы">
-                  {files.map((file, index) => (
-                    <div className="file" key={`${file.name}-${index}`}>
-                      <span>{file.name}</span>
-                      <button type="button" onClick={() => removeFile(index)} aria-label={`Удалить файл ${file.name}`}>×</button>
-                    </div>
-                  ))}
+    <>
+      <div className={'br-page' + (first ? ' br-first br-dark' : '')} ref={page} inert={done || contacts}>
+        <BriefHeader onClose={onClose} onSwitch={() => setContacts(true)} />
+        {first && <div className="br-intro br-grid">
+          {close}
+          <div className="br-content">
+            <h1>Расскажите нам о вашей задаче</h1>
+            <p>Укажите то, что уже известно. Остальные детали обсудим при первом разговоре</p>
+          </div>
+        </div>}
+        <Progress step={step} />
+        <div className="br-grid br-body">
+          {!first && close}
+          <div className="br-content">
+            <section key={step} className="br-question" aria-labelledby="br-title">
+              <h2 id="br-title" tabIndex="-1">{question.title}</h2>
+              {first && (
+                <div role="radiogroup" aria-labelledby="br-title" className="br-options">
+                  {tasks.map(task => {
+                    const selected = answers.task === task
+                    const custom = selected && task === otherTask
+                    return (
+                      <div className="br-option" key={task}>
+                        <label>
+                          <input type="radio" name="task" checked={selected} aria-label={task}
+                            value={task} onChange={field('task').onChange} />
+                          {!custom && task}
+                        </label>
+                        {custom && (
+                          <input type="text" autoFocus className="br-input br-custom-task"
+                            aria-label="Своя задача" placeholder="Опишите задачу" {...field('customTask')} />
+                        )}
+                      </div>
+                    )
+                  })}
                 </div>
               )}
-              <textarea className="textarea links" name="materialsLinks" value={data.materialsLinks}
-                onChange={handleChange} aria-label="Ссылки на материалы" placeholder="Или прикрепите ссылки на материалы" />
-              <p className="help">
-                Техническое задание, план участка, эскизы, чертежи или существующая проектная документация.
-                Если материалов нет, пропустите этот шаг.
-              </p>
+              {question.name && (
+                <textarea className="br-input br-answer" {...field(question.name)}
+                  aria-labelledby="br-title" placeholder={question.hint} />
+              )}
+              {step === 5 && <Materials field={field('links')} files={files} setFiles={setFiles} />}
+              {step === 6 && <Contacts field={field} />}
             </section>
-          )}
-
-          {step === 6 && (
-            <section className="step contact-step">
-              <h2>Оставьте контакты для связи</h2>
-              <div className="fields">
-                <ContactInput label="Имя" name="name" value={data.name} placeholder="Как к вам обращаться" onChange={handleChange} />
-                <ContactInput label="Компания и роль в проекте" name="company" value={data.company}
-                  placeholder="Название компании, должность" onChange={handleChange} />
-              </div>
-              <h3>Телефон или почта для связи</h3>
-              <div className="fields">
-                <ContactInput label="Телефон" type="tel" name="phone" value={data.phone} placeholder="+7" onChange={handleChange} />
-                <ContactInput label="Электронная почта" type="email" name="email" value={data.email}
-                  placeholder="name@company.ru" onChange={handleChange} />
-              </div>
-              <input className="input messenger" type="text" name="messenger" value={data.messenger}
-                onChange={handleChange} placeholder="Или оставьте ссылку на соцсеть/мессенджер" aria-label="Ссылка на соцсеть или мессенджер" />
-              <label className="consent">
-                <input type="checkbox" name="consent" checked={data.consent} onChange={handleChange} />
-                <span>Даю согласие на обработку персональных данных</span>
-              </label>
-            </section>
-          )}
-
-          {error && <p className="error" role="alert">{error}</p>}
-
-          <div className="actions">
-            <button type="button" className="back" disabled={step === 1} onClick={previousStep}>
-              <span aria-hidden="true">←</span>Назад
-            </button>
-            <span className="count">шаг {step} из 6</span>
-            <button type={step === 6 ? 'submit' : 'button'} className="next" onClick={step === 6 ? undefined : nextStep}>
-              {step === 6 ? 'Отправить заявку' : 'Далее'}
-            </button>
+            <div className="br-actions">
+              {!first && <button type="button" className="br-back" onClick={() => setStep(step - 1)}>Назад</button>}
+              <span role="status">шаг {step} из {questions.length}</span>
+              <button type="button" className="br-button br-next" onClick={next}>Далее</button>
+            </div>
           </div>
-        </form>
-      </main>
-      {modal && <BriefModal kind={modal} onClose={closeModal} onReturnToBrief={closeModal} />}
-    </div>
-  );
+        </div>
+      </div>
+      {done && <BriefModal kind="done" covered={contacts} onClose={onClose} onSwitch={() => setContacts(true)} />}
+      {contacts && <BriefModal kind="contacts" onClose={onClose} onSwitch={() => {
+        setContacts(false)
+        setDone(false)
+      }} />}
+    </>
+  )
+}
+
+export function mountBrief(dialog) {
+  const root = createRoot(dialog)
+  root.render(<BriefApp onClose={() => dialog.close()} />)
+  return () => root.unmount()
 }

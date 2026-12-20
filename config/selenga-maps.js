@@ -88,6 +88,19 @@ function districts() {
   ])
 }
 
+// Inline the vector originals so the cars can move independently of the
+// dimension lines. Keep their local symbol IDs separate from the other SVGs.
+function embankment(id) {
+  const file=path.join(__dirname,'../src/assets/projects/FZ-p09a-0'+id+'.svg')
+  const source=fs.readFileSync(file,'utf8').trim()
+    .replace(/(id="|xlink:href="#)(c0|c1|t)"/g,'$1bank$2"')
+  if(id===4) return source.replace(/<g transform="translate\(([^)]+)\) rotate\((0|180)\)">/g,
+    (_,location,angle)=>'<g class="car-'+angle+'" transform="translate('+location+') rotate('+angle+')">')
+  return source.replace(/<g transform="translate\(([\d.]+) 188\) scale\(([-\d.]+) ([-\d.]+)\)">/g,
+    (tag,x,scale)=>tag.replace('<g ','<g class="walk-'+(scale<0?'back':'out')+'" '))
+}
+
 module.exports = () => ({
+  drawing:require('./selenga-drawing')(), bank:[embankment(3),embankment(4)],
   bypass:bypass(), transit:transit(), context:context(), circles:circles(), districts:districts()
 })

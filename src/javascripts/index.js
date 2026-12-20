@@ -6,6 +6,7 @@ import '../stylesheets/chapters.css'
 import '../stylesheets/closing.css'
 import '../assets/fonts/OFL.txt'
 
+import './brief-open.js'
 import './preloader.js'
 import './hero.js'
 import './capabilities.js'
