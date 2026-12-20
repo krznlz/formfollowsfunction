@@ -4,7 +4,7 @@ const navigation = [
   { label: 'Главная', href: './index.html' },
   { label: 'Услуги', href: './services.html' },
   { label: 'Команда', href: './team.html' },
-  { label: 'Проекты', href: './index.html#case-alfa' },
+  { label: 'Проекты', href: './projects.html' },
   { label: 'История и опыт', href: './index.html#history' },
 ];
 

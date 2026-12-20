@@ -95,7 +95,7 @@ function catalogue() {
             <h1><span>Услуги</span></h1>
             <div>
               <p><span>${overview.intro[0]}</span></p>
-              <a class="rule-link" href="index.html#case-alfa">${overview.intro[1]}</a>
+              <a class="rule-link" href="projects.html">${overview.intro[1]}</a>
             </div>
           </div>
         </div>
@@ -127,7 +127,7 @@ module.exports = ({ htmlWebpackPlugin }) => {
   <a class="brand" href="index.html" aria-label="Форма следует за функцией — на главную"><span class="brand-sign" aria-hidden="true"></span></a>
   <nav class="mast-links" aria-label="Основная навигация">
     <a href="services.html" aria-current="${service ? 'location' : 'page'}">услуги</a>
-    <a href="index.html#case-alfa">проекты</a>
+    <a href="projects.html">проекты</a>
     <a href="team.html">команда</a>
     <a href="index.html#history">история</a>
   </nav>

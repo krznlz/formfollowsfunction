@@ -8,6 +8,7 @@ const path = require('path')
 
 module.exports = {
   entry: {
+    projects: './src/javascripts/projects.js',
     index: './src/javascripts/index.js',
     services: './src/javascripts/services.js',
     team: './src/javascripts/team.js',
@@ -20,6 +21,7 @@ module.exports = {
   },
   module: {
     rules: [
+      { test: /\.pdf$/i, type: 'asset/resource', generator: { filename: '[name][ext]' } },
       {
         test: /\.(js|jsx)$/i,
         exclude: /node_modules/,

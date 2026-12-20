@@ -9,7 +9,17 @@ function createPages(template, filename, chunks) {
 }
 
 const { services } = require('../src/pages/catalogue.json')
+const portfolio = require('../src/pages/project-list.json')
 const htmlPages = [
+  ...['projects', ...portfolio.map(project => project.id)].map(page =>
+    new HtmlWebpackPlugin({
+      template: './src/pages/projects.js',
+      filename: page + '.html',
+      chunks: ['projects'],
+      page,
+      sitePages: require('fs').existsSync(require('path').join(__dirname, '../src/team.html'))
+    })
+  ),
   ...['services', ...services.map(item => item.id)].map(page =>
     new HtmlWebpackPlugin({
       template: './src/pages/services.js',
