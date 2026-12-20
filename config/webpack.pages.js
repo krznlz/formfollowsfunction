@@ -17,6 +17,7 @@ const htmlPages = [
       filename: page + '.html',
       chunks: ['projects'],
       page,
+      maps: page === 'petlya-selengi' ? require('./selenga-maps')() : null,
       sitePages: require('fs').existsSync(require('path').join(__dirname, '../src/team.html'))
     })
   ),

@@ -169,11 +169,72 @@ function split(keys,style='') {
   return `<div class="spread team-grid ${style}">${keys.map(k=>figure(k,'',false)).join('')}</div>`
 }
 
-function selenga(p) {
-  const ring = ['p09b-04','p09b-01','p09b-02','p09b-03']
-  const extra = ['p09b-05','p09b-06','p09b-07','p09b-08','p09b-09']
-  const selected=new Set(['r09-01','r09-02',...ring,...extra,...seq('p09a',1,4),...seq('p09a',19,34)])
-  const studies=p.groups.map(g=>({...g,keys:g.keys.filter(k=>!selected.has(k))})).filter(g=>g.keys.length)
+function mapStory(id,title,keys,svg,notes=[],reverse=false) {
+  const pins=(images[keys[0]].labels||[]).map(([text,x,y],i)=>
+    `<span class="pin" data-layer="0 99 ${.15+.16*i}" style="left:${100*x}%;top:${100*y}%">${text}</span>`).join('')
+  return `<section class="map-story ${reverse?'paper flipped':''}" data-map="${id}" aria-label="${title}">
+    <div class="map-stage team-grid">
+      <button type="button" class="map-window plate" aria-label="Увеличить схему" hidden>${svg}${pins}</button>
+      <div class="map-copy">
+        <h2>${title}</h2>
+        <div class="map-controls step-controls" hidden>
+          ${keys.map((key,i)=>`<button type="button" aria-label="${images[key].title}">${no(i+1)}</button>`).join('')}
+        </div>
+        <div class="map-notes">
+          ${keys.map((key,i)=>`<figure class="map-step">
+            ${plate(key)}
+            <figcaption><h3>${images[key].title}</h3>
+              ${notes[i]?`<p>${notes[i]}</p>`:''}${legend(key)}
+            </figcaption>
+          </figure>`).join('')}
+          ${id==='transit'?`<div class="node-principle">
+            <button type="button" hidden>${plus}Принцип работы пересадочных узлов</button>
+            ${figure('p09b-09')}
+          </div>`:''}
+        </div>
+      </div>
+    </div>
+  </section>`
+}
+
+function neighbourhood(groups) {
+  const diagrams=['p09a-35','p09a-57','p09a-58','p09a-88']
+  const tabs=['Методика исследования','Плотность застройки','Планировка квартала','Охрана наследия']
+  const symbols=groups.find(g=>g.keys[0]==='p09a-49')
+  const plates=groups.filter(g=>g!==symbols).flatMap(g=>g.keys)
+  return `<section class="chapter decisions">
+    <div class="team-grid">
+      <h2 data-rise>Решения для кварталов</h2>
+      <div class="logic-tabs" hidden>${tabs.map((text,i)=>
+        `<button type="button"><span>${no(i+1)}</span>${text}</button>`).join('')}</div>
+      <div class="logic-sheets">
+        ${diagrams.map((key,i)=>`<figure class="logic-sheet">
+          <figcaption>${images[key].title}</figcaption>
+          <div class="logic-graph graph-${i}">
+            <svg aria-hidden="true"></svg>
+            ${images[key].labels.map(([text],j)=>`<span>${j===(i?0:4)?shape('diamond'):''}${text}</span>`).join('')}
+          </div>${legend(key)}
+        </figure>`).join('')}
+      </div>
+    </div>
+    <details class="atlas study-deck"><summary>Чертежи и исследования кварталов<span aria-hidden="true"></span></summary>
+      <div class="team-grid">
+        <div class="study-nav" hidden>
+          <label>Выбрать чертёж<select>${groups.filter(g=>g!==symbols).map(g=>
+            `<optgroup label="${g.title}">${g.keys.map(k=>`<option value="${k}">${images[k].title}</option>`).join('')}</optgroup>`).join('')}</select></label>
+          <div><button type="button">Назад</button><output></output><button type="button">Далее</button></div>
+        </div>
+        <div class="study-sheets">${plates.map(k=>figure(k)).join('')}${group(symbols)}</div>
+      </div>
+    </details>
+  </section>`
+}
+
+function selenga(p,maps) {
+  const ring=['p09b-04','p09b-01','p09b-02','p09b-03']
+  const featured=new Set([...seq('p09a',1,4),...seq('p09a',19,35),'p09a-57','p09a-58','p09a-88'])
+  const studies=p.groups.map(g=>({...g,keys:g.keys.filter(k=>k.startsWith('p09a') && !featured.has(k))}))
+    .filter(g=>g.keys.length)
   return `<header class="river-open ink">
     <div class="river-picture">${pic('r09-01',true)}</div>
     ${crumbs(p)}${article(p)}
@@ -181,31 +242,41 @@ function selenga(p) {
   </header>
   ${facts(p,'Как связать два берега Селенги')}
   <div class="river-detail team-grid">
-    ${figure('r09-02')}
-    <div>${legend('r09-01')}</div>
+    <figure data-rise>${plate('r09-02')}</figure>
+    <div data-rise><h3>${images['r09-02'].title}</h3>${legend('r09-01')}</div>
   </div>
-  ${sequence('В обход центра',ring,[
-    'С запада и востока к реке сходятся дороги. В центре транзитный поток смешивается с короткими поездками между кварталами.',
+  ${mapStory('bypass','В обход центра',ring,maps.bypass,[
+    'У реки сходятся дороги из пригородов. Здесь транзит смешивается с короткими поездками между кварталами.',
     'Внутри городского контура выделяем историческое ядро. За его пределы можно вынести часть пересадок.',
-    'Восточная дуга связывает выезды из города. По ней можно попасть из одного пригорода в другой, минуя центр.',
-    'Существующие участки дорог и новая дуга складываются во внешний обход.'
-  ],'maps')}
-  <section class="chapter paper transit">
-    ${sectionText('Ближе к реке','Семь пересадочных узлов принимают пассажиров на подходах к центру. Дальше маршрут продолжается по городским улицам или пешком, вдоль воды.')}
-    <div class="team-grid river-pair">${figure(extra[0])}${figure(extra[3])}</div>
-    ${archive('Транспортные схемы',[{title:'Движение внутри кольца',keys:[extra[1],extra[2],extra[4]]}])}
-  </section>
-  ${sequence('Слои города',seq('p09a',19,24),[],'maps reverse')}
-  <section class="chapter radial">
-    ${sectionText('От круга<br>к кварталам','Сначала соединяем районные центры по кратчайшим направлениям. У реки смещаем узлы к мостам, а внутри кварталов совмещаем их с существующими перекрёстками.')}
-    <div class="strip">${seq('p09a',25,34).map(k=>figure(k)).join('')}</div>
-  </section>
-  <section class="chapter shore paper">
+    'Новая дуга соединит выезды из города. По ней можно будет попасть из одного пригорода в другой, минуя центр.',
+    'Существующие дороги и новая дуга складываются во внешний обход.'
+  ])}
+  ${mapStory('transit','Маршруты и улицы',seq('p09b',5,8),maps.transit,[
+    '', 'Ближнее кольцо огибает старые кварталы. Дальнее связывает районные центры.',
+    'От магистралей к набережной идут короткие поперечные улицы.',
+    'На кольце можно пересесть с пригородного автобуса на городской маршрут.'
+  ],true)}
+  <section class="chapter shore">
     ${sectionText('У самой воды','От проезда между домами путь идёт через площадь к набережной. Деревья отделяют прогулочную полосу от проезжей части, а разрывы между кронами открывают вид на реку.')}
     ${split(seq('p09a',1,2))}
     ${figure('p09a-03','bank',false)}${figure('p09a-04','bank',false)}
   </section>
-  <div class="study-end">${archive('Исследования кварталов',studies)}</div>`
+  ${mapStory('context','Слои города',seq('p09a',19,24),maps.context,[],true)}
+  ${mapStory('circles','Радиально-кольцевая сеть',seq('p09a',25,27),maps.circles,[
+    'Проводим лучи от центра к окраинам. На пересечениях с кольцом намечаем места пересадок.',
+    'Соединяем соседние узлы напрямую. Так между районами можно проехать, минуя центр.',
+    'Внешний круг объединяет парки и зелёные участки вдоль дорог.'
+  ])}
+  ${mapStory('districts','От круга к кварталам',seq('p09a',28,34),maps.districts,[
+    'У склонов прямые лучи меняют направление. Кольцо повторяет очертания долины.',
+    'Ближайшие перекрёстки становятся точками пересадки.',
+    'У воды направляем улицы к двум мостам через Селенгу.',
+    'Вокруг исторического ядра намечаем зону, в которой важно сохранить силуэт улиц.',
+    'Совмещаем новые связи с проездами между существующими домами.',
+    'Продлеваем пешеходные пути от остановок до ближайших скверов.',
+    'На одном плане видны пути от жилых кварталов к пересадкам, паркам и реке.'
+  ],true)}
+  ${neighbourhood(studies)}`
 }
 function olha(p) {
   return `<header class="garden-open team-grid">
@@ -299,10 +370,10 @@ function gallery(p) {
     ${jump('about','О проекте')}
   </header>${facts(p,p.id==='vershina'?'Деловой центр с пешеходным бульваром':p.sub)}<div class="album">${sections[p.layout]()}</div>`
 }
-function project(p) {
+function project(p,maps) {
   const next=destinations[(destinations.indexOf(p)+1)%destinations.length]
   const render = {olha, 'petlya-selengi':selenga, dunes}[p.id] || gallery
-  return `${render(p)}
+  return `${render(p,maps)}
     <div class="page-turn">
       <nav class="chapter following team-grid" aria-label="Другие проекты">
         <div><a class="rule-link" href="projects.html#all">Все проекты</a>
@@ -315,7 +386,7 @@ function project(p) {
     </div>`
 }
 module.exports = ({htmlWebpackPlugin}) => {
-  const {page,sitePages}=htmlWebpackPlugin.options
+  const {page,sitePages,maps}=htmlWebpackPlugin.options
   const p=list.find(item=>item.id===page)
   const dark=p && [1,12].includes(p.n)
   return `<!doctype html>
@@ -341,7 +412,7 @@ module.exports = ({htmlWebpackPlugin}) => {
   </nav>
   <a class="mast-cta" href="brief.html">Обсудить задачу</a>
 </header>
-<main id="main">${p?project(p):directory()}</main>
+<main id="main">${p?project(p,maps):directory()}</main>
 <dialog class="viewer" aria-label="Просмотр иллюстрации">
   <button class="dismiss" aria-label="Закрыть просмотр" autofocus></button>
   <button type="button" class="magnify" aria-label="Увеличить вдвое" aria-pressed="false"></button>

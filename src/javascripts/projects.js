@@ -1,5 +1,6 @@
 import {one, all, motion, clamp, ease, turns, measureTurns, drawTurn, observeReveals} from './team-shared.js'
 import '../stylesheets/projects.css'
+import {selengaSteps} from './selenga.js'
 
 const mast=one('.mast')
 const end=turns[0]
@@ -9,7 +10,7 @@ const leadImage=one('.corner-image,.river-picture,.pipe-hero,.album-main')
 const panorama=one('.panorama')
 let measureFilter
 const reveals=observeReveals(all('[data-rise]'))
-const steps=[]
+const steps=selengaSteps()
 const photos=all('.tile-shot')
 const root=document.documentElement
 let last=0, frame=0, measuring=false
@@ -242,6 +243,14 @@ if(viewer.showModal) {
     table.replaceChildren(...[...button.children].map(element=>element.cloneNode(true)))
     table.classList.toggle('model',!!button.closest('.model'))
     table.classList.toggle('isolated',!!button.closest('.isolated'))
+    const principle=button.closest('.node-principle')
+    viewer.classList.toggle('principle-view',!!principle)
+    if(principle){
+      const info=document.createElement('figure')
+      info.className='principle-info'
+      info.append(one('figcaption',principle).cloneNode(true))
+      viewer.append(info)
+    }
     one('p',viewer).textContent=img.alt
     magnification(false)
     viewer.showModal()
@@ -251,7 +260,10 @@ if(viewer.showModal) {
     if(e.target.closest('.dismiss')||e.target===viewer) viewer.close()
     else if(table.contains(e.target)) magnify.click()
   })
-  viewer.addEventListener('close',()=>table.replaceChildren())
+  viewer.addEventListener('close',()=>{
+    table.replaceChildren()
+    one('.principle-info',viewer)?.remove()
+  })
 }
 for(const a of all('.jump,.fc-mark')) a.addEventListener('click',e=>{
   if(e.ctrlKey||e.shiftKey||e.metaKey||!motion.matches) return

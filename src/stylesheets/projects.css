@@ -357,26 +357,18 @@ html:has(.viewer[open]) {overflow:hidden}
   padding:calc(var(--mast-height) + 16px) var(--gutter) var(--gutter);overflow:clip}
 .river-picture {position:absolute;inset:0;z-index:-1}
 .river-picture img {scale:1.098;translate:0 var(--drift,0%)}
-.river-picture::after {content:"";position:absolute;inset:0;background:linear-gradient(#10120fb0,transparent 36%,#10120f24 55%,#10120fc7)}
+.river-picture::after {content:"";position:absolute;inset:0;background:linear-gradient(#10120f8a,transparent 26%,transparent 52%,#10120fc7)}
 .river-open .article-title {margin-top:auto;margin-bottom:32px}
 .river-open h1 {font-size:clamp(36px,5.7vw,128px);max-width:23ch}
 .river-open .jump {align-self:flex-end;width:36%;margin-top:-76px}
-.river-detail {align-items:end}
+.river-detail {align-items:end;margin-bottom:calc(var(--air)*.65)}
 .river-detail figure {grid-column:5/-1;grid-row:1}
 .river-detail > div {grid-column:1/4;grid-row:1;padding-bottom:50px}
 .river-detail .legend {display:grid}
-.petlya-selengi .sequence {margin-block:calc(var(--air)*.65)}
-.river-pair {align-items:center;row-gap:60px}
-.river-pair figure {grid-column:span 6}
-.river-pair .plate,.shore .plate,.atlas-group .plate {mix-blend-mode:multiply}
-.radial {padding-top:0}
-.strip {display:grid;grid-template-columns:repeat(5,1fr);gap:64px var(--gap);padding-inline:var(--gutter)}
-.strip figcaption strong {font:var(--body)}
-.strip .legend {display:grid}
+.shore .plate,.atlas-group .plate {mix-blend-mode:multiply}
 .shore .spread figure {grid-column:span 6}
 .bank {margin:var(--lift) var(--gutter) 0}
 .bank+.bank {margin-top:24px}
-.study-end {padding:var(--lift) 0}
 /* The garden: portrait, panorama, axonometry, paired views and entrance. */
 .garden-open,.folio-open,.network-open {
   min-height:100svh;padding-top:calc(var(--mast-height) + 16px);padding-bottom:var(--gutter);
@@ -486,7 +478,6 @@ html:has(.viewer[open]) {overflow:hidden}
   .step p:not(.footnote) {font-size:16px}
   .step-controls {gap:3px}
   .step-controls button {font-size:16px}
-  .strip {grid-template-columns:repeat(3,1fr)}
   .atlas-spread {grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:760px) {
@@ -568,13 +559,11 @@ html:has(.viewer[open]) {overflow:hidden}
   .step p:not(.footnote) {font-size:16px;margin-top:10px}
   .legend {gap:10px 16px}
   .step .legend {font-size:16px;margin-top:12px}
-  .river-pair figure,.shore .spread figure {grid-column:1/-1}
-  .spread,.river-pair {row-gap:44px}
+  .shore .spread figure {grid-column:1/-1}
+  .spread {row-gap:44px}
   .spread figure:nth-child(n) {grid-column:1/-1;margin:0}
   .spread:not(.pair) figure:nth-child(even) {grid-column:3/-1}
   .evening-pair figure:first-child {grid-column:1/11}
-  .strip {grid-template-columns:repeat(2,minmax(0,1fr));gap:44px var(--gap)}
-  .strip .legend,.strip figcaption strong {font-size:16px}
   .atlas-spread {grid-template-columns:1fr}
   .icon-key .atlas-spread {grid-template-columns:repeat(2,1fr)}
   .atlas summary {font-size:21px}
