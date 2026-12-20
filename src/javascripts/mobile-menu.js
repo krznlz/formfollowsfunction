@@ -28,14 +28,20 @@ export function mountMobileMenu(mast) {
   menu.append(top)
   document.body.append(menu)
   mast.append(toggle)
+  mast.classList.add('has-mobile-menu')
 
   // Keep the original links, including their active section and brief handler.
   toggle.addEventListener('click', () => {
     menu.append(links, brief)
+    // Some browsers do not focus buttons on a tap. Give the dialog a return target.
+    toggle.focus({ preventScroll: true })
     toggle.setAttribute('aria-expanded', 'true')
     menu.showModal()
+    document.documentElement.classList.add('mobile-menu-open')
   })
   menu.addEventListener('close', () => {
+    if (menu.open) return
+    document.documentElement.classList.remove('mobile-menu-open')
     toggle.setAttribute('aria-expanded', 'false')
     toggle.before(links, brief)
   })
@@ -46,4 +52,3 @@ export function mountMobileMenu(mast) {
     if (!mobile.matches && menu.open) menu.close()
   })
 }
-

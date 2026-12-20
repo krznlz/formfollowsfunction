@@ -1,10 +1,10 @@
 .menu-toggle {display:none}
-html:has(.mobile-menu[open]) {overflow:hidden}
+html.mobile-menu-open {overflow:hidden}
 
 @media (max-width:760px) {
   /* Without a modal-capable browser the original two-row navigation stays available. */
-  .mast:has(.menu-toggle) {grid-template-rows:1fr}
-  .mast:has(.menu-toggle) > :is(.mast-links,.mast-cta) {display:none}
+  .mast.has-mobile-menu {grid-template-rows:1fr}
+  .mast.has-mobile-menu > :is(.mast-links,.mast-cta) {display:none}
   .menu-toggle,.menu-close {
     position:relative;display:grid;place-items:center;
     width:44px;height:44px;margin-right:-10px;padding:0;justify-self:end
