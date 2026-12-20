@@ -143,7 +143,7 @@
 .br-names li {display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px; border-bottom:var(--hair)}
 .br-names span {overflow-wrap:anywhere}
 .br-actions {display:grid; align-items:center; grid-template-columns:1fr auto 1fr}
-.br-actions span {grid-column:2; font:var(--caption); color:var(--graphite)}
+.br-actions > span {grid-column:2; font:var(--caption); color:var(--graphite)}
 .br-next {width:min(206px,100%); justify-self:end}
 .br-next:is(:hover,:focus-visible),.br-return:is(:hover,:focus-visible) {background:#545550; color:white}
 .br-page .br-back {

@@ -1,9 +1,14 @@
 import '../stylesheets/brief-shell.css'
+import { mountMobileMenu } from './mobile-menu.js'
+
+mountMobileMenu(document.querySelector('.mast'))
 
 // Load React and the form only when the visitor opens the brief.
 export function openBrief(trigger) {
   if (document.querySelector('.brief-shell[open]')) return
   const box = trigger?.getBoundingClientRect()
+  // Measure the visible CTA before dismissing the menu so the reveal starts there.
+  trigger?.closest('.mobile-menu')?.close()
   const dialog = document.createElement('dialog')
   dialog.className = 'brief-shell'
   dialog.setAttribute('aria-label', 'Обсудить задачу')
@@ -12,8 +17,9 @@ export function openBrief(trigger) {
   dialog.addEventListener('close', () => {
     unmount?.()
     dialog.remove()
-    if (trigger) trigger.focus({ preventScroll: true })
-    else location.replace('index.html')
+    if (!trigger) return location.replace('index.html')
+    const target = trigger.getClientRects().length ? trigger : document.querySelector('.menu-toggle')
+    target?.focus({ preventScroll: true })
   }, { once: true })
   dialog.showModal()
 

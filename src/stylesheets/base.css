@@ -126,8 +126,8 @@ html {scroll-padding-top:var(--mast-height)}
 .mast-links .nav-roll {line-height:1.26}
 .nav-roll span {grid-area:1/1; transition:transform .36s cubic-bezier(.33,.04,.16,1)}
 .nav-roll span:last-child {transform:translateY(100%)}
-a:is(:hover,:focus-visible) .nav-roll span:first-child {transform:translateY(-100%)}
-a:is(:hover,:focus-visible) .nav-roll span:last-child {transform:translateY(0)}
+:is(a,button):is(:hover,:focus-visible) .nav-roll span:first-child {transform:translateY(-100%)}
+:is(a,button):is(:hover,:focus-visible) .nav-roll span:last-child {transform:translateY(0)}
 .mast-cta {
   justify-self:end;justify-content:center;gap:11.3137px;min-height:40px;padding:8px 12px;
   font-size:1rem;line-height:1.159375;letter-spacing:-.02em;

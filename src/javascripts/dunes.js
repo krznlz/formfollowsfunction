@@ -168,7 +168,9 @@ function networks(section){
     introHeight=heading.offsetHeight
     aspect=stage.clientWidth/stage.clientHeight
     axis=stage.clientHeight/2-controls.offsetTop-controls.offsetHeight
-    levels.style.setProperty('--origin',one('.mast-links a').getBoundingClientRect().left+'px')
+    const link=one('.mast-links a')
+    if(link.offsetWidth)levels.style.setProperty('--origin',link.getBoundingClientRect().left+'px')
+    else levels.style.removeProperty('--origin')
   }}
 }
 

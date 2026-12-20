@@ -2,6 +2,17 @@ import React, { useLayoutEffect, useRef } from 'react'
 
 const shapes = ['diamond', 'circle', 'pentagon', 'square', 'diamond', 'circle']
 
+export function BriefButton({ className, onClick, children }) {
+  return (
+    <button type="button" className={'br-button ' + className} onClick={onClick}>
+      <span className="nav-roll">
+        <span>{children}</span>
+        <span aria-hidden="true">{children}</span>
+      </span>
+    </button>
+  )
+}
+
 export function Progress({ step }) {
   const track = useRef(null)
   const previousTop = useRef(null)
@@ -39,9 +50,9 @@ export default function BriefHeader({ contacts, onSwitch, onClose }) {
       <button type="button" className="br-logo" onClick={onClose} aria-label="Форма следует за функцией — назад на сайт">
         <span className="brand-sign" aria-hidden="true" />
       </button>
-      <button type="button" className="br-button br-switch" onClick={onSwitch}>
+      <BriefButton className="br-switch" onClick={onSwitch}>
         {contacts ? 'Вернуться к брифу' : 'Связаться без брифа'}
-      </button>
+      </BriefButton>
     </div>
   )
 }

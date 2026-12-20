@@ -23,14 +23,6 @@ h3 {font:var(--lead);letter-spacing:-.03em}
 .symbol.diamond {clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .mast .mast-cta::before {width:12px;height:12px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:none}
 .mast .mast-cta:is(:hover,:focus-visible)::before {transform:rotate(90deg)}
-.go,.atlas summary span {
-  display:block;width:12px;height:12px;flex:none;
-  background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,
-             linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat;
-  transition:transform .46s var(--ease)
-}
-a:is(:hover,:focus-visible) .go,
-.atlas summary:is(:hover,:focus-visible) span {transform:rotate(90deg)}
 .bracket {display:inline-flex;gap:3px;white-space:nowrap;letter-spacing:-.02em}
 .bracket span {transition:transform .54s var(--ease)}
 .tile:is(:hover,:focus-visible) .bracket span:first-child {transform:translateX(-4px)}

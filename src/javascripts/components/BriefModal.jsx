@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { ease, sweep } from '../sweep.js'
-import BriefHeader, { Progress } from './BriefHeader.jsx'
+import BriefHeader, { BriefButton, Progress } from './BriefHeader.jsx'
 import telegram from '../../assets/social-telegram.svg'
 import vk from '../../assets/social-vk.svg'
 import max from '../../assets/social-max.svg'
@@ -55,7 +55,7 @@ export default function BriefModal({ kind, covered, onClose, onSwitch }) {
         <BriefHeader contacts={contacts} onSwitch={onSwitch} onClose={onClose} />
         <Progress />
         <div className="br-grid br-body">
-          <button type="button" className="br-button br-return" onClick={onClose}>Назад на сайт</button>
+          <BriefButton className="br-return" onClick={onClose}>Назад на сайт</BriefButton>
           {contacts ? (
             <section className="br-final-copy">
               <h2 tabIndex="-1">Контакты</h2>

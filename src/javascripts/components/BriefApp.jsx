@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import BriefHeader, { Progress } from './BriefHeader.jsx'
+import BriefHeader, { BriefButton, Progress } from './BriefHeader.jsx'
 import BriefModal from './BriefModal.jsx'
 import '../../stylesheets/brief.css'
 
@@ -199,7 +199,7 @@ export default function BriefApp({ onClose }) {
             <div className="br-actions">
               {!first && <button type="button" className="br-back" onClick={() => setStep(step - 1)}>Назад</button>}
               <span role="status">шаг {step} из {questions.length}</span>
-              <button type="button" className="br-button br-next" onClick={next}>Далее</button>
+              <BriefButton className="br-next" onClick={next}>Далее</BriefButton>
             </div>
           </div>
         </div>
