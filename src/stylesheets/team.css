@@ -1,30 +1,3 @@
-:root {
-  --mast-height:72px;
-  --air:clamp(100px,10.55vw,240px);
-  --lift:clamp(36px,4.44vw,100px);
-}
-body {background:white}
-main {isolation:isolate}
-.paper {background:var(--paper)}
-.ink {color:white;background:var(--ink);--pointer:var(--light-pointer)}
-.mast.away:not(.is-rising):not(:focus-within) {transform:translateY(-105%)}
-.mast.away:focus-within {background:white}
-@media(min-width:961px) {
-  .mast .brand-sign {width:80px;height:40px}
-  .mast .mast-cta {padding-inline:28px}
-}
-.symbol {
-  display:block;width:20px;height:20px;flex:none;
-  background:center/contain no-repeat;
-}
-.pentagon {background-image:url(../assets/form-pentagon.svg)}
-.disk {background-image:url(../assets/form-circle.svg)}
-.block {background-image:url(../assets/form-square.svg)}
-.diamond {background-image:url(../assets/form-diamond.svg)}
-.ink .symbol {filter:brightness(0) invert(1)}
-.crumbs {display:flex;align-items:center;gap:8px;color:var(--graphite);font:var(--caption)}
-.crumbs [aria-current] {color:var(--ink)}
-
 /* Two lines of type frame six windows onto the twelve portraits. */
 .team-stage {
   display:grid;grid-template-columns:var(--columns);column-gap:var(--gap);
@@ -49,19 +22,6 @@ main {isolation:isolate}
 .exposure {position:relative;overflow:hidden}
 .exposure img {display:block;width:100%;height:auto}
 .exposure img+img {margin-top:var(--gap)}
-.jump {
-  display:flex;align-items:center;position:relative;grid-row:7;grid-column:1/6;
-  align-self:center;height:48px;color:var(--ink);padding-right:44px;
-}
-.jump span {position:relative;display:block;width:100%;height:1px;background:var(--line)}
-.jump span::before,.jump span::after {content:"";position:absolute;background:currentColor}
-.jump span::before {inset:0;transform-origin:left;scale:var(--traverse,1) 1}
-.jump span::after {left:calc(100% * var(--traverse,1));height:16px;width:1px;top:-7.5px}
-.jump::after {
-  content:"";position:absolute;right:4px;top:18px;border:8px solid transparent;
-  border-top:14px solid;transition:translate .45s var(--ease)
-}
-.jump:is(:hover,:focus-visible)::after {translate:0 6px}
 .team-opening.pinned {height:370svh}
 .pinned .team-stage {position:sticky;top:0}
 .pinned .exposure img+img {margin:0;position:absolute;inset:0;transform:translateY(100%)}
@@ -105,21 +65,12 @@ main {isolation:isolate}
   .exposure {animation:uncover 1.05s var(--ease) .3s backwards}
   .exposure:nth-child(2),.exposure:nth-child(5) {animation-delay:.21s}
   .exposure:nth-child(3),.exposure:nth-child(4) {animation-delay:.12s}
-  @keyframes rise {from{opacity:0;transform:translateY(44px)}}
-  @keyframes uncover {from{clip-path:inset(100% 0 0)} to{clip-path:inset(0)}}
 }
 
 /* Each discipline uses a different spread of the same twelve-column grid. */
-.team-grid {
-  display:grid;grid-template-columns:var(--columns);gap:0 var(--gap);
-  padding-inline:var(--gutter);align-items:start;
-}
-.team-grid > * {min-width:0}
-.chapter {padding-block:var(--air)}
 .ordinal {grid-column:1/3;grid-row:1;display:inline-flex;align-items:center;gap:12px;font:var(--rubric)}
-.chapter h2 {font:var(--display);line-height:1.04;letter-spacing:-.02em}
 .copy {max-width:28em;line-height:1.28;text-wrap:pretty}
-.person {min-width:0}
+.person {display:block;position:relative;min-width:0}
 .portrait {
   position:relative;display:block;width:100%;padding:0;aspect-ratio:1;
   overflow:hidden;background:#ededed;--pointer:var(--dark-pointer)
@@ -127,10 +78,25 @@ main {isolation:isolate}
 .portrait img {
   width:100%;height:100%;object-fit:cover;translate:0 var(--parallax,0%);scale:1.055;
 }
-.person figcaption {margin-top:20px}
-.person strong {display:block;font:var(--lead);line-height:1.1}
-.person figcaption span {display:block;margin-top:8px;line-height:1.28;text-wrap:pretty}
-.pick {display:none}
+.person-info {margin-top:20px}
+.person strong {
+  display:block;position:relative;width:fit-content;max-width:calc(100% - 1.1em);
+  font:var(--lead);line-height:1.1
+}
+.person strong::before {
+  content:"";position:absolute;left:calc(100% + .35em);bottom:.275em;
+  width:.55em;height:.55em;background:currentColor;
+  clip-path:polygon(0 0,100% 0,100% 100%,86% 100%,86% 24%,10% 100%,0 90%,76% 14%,0 14%);
+  transition:translate .4s var(--ease)
+}
+.person strong::after {
+  content:"";position:absolute;inset:auto 0 -2px;height:1px;
+  background:linear-gradient(currentColor,currentColor) left/0% 100% no-repeat var(--line);
+  transition:background-size .4s var(--ease)
+}
+.person:is(:hover,:focus-visible) strong::before {translate:.12em -.12em}
+.person:is(:hover,:focus-visible) strong::after {background-size:100% 100%}
+.person-info > span {display:block;margin-top:10px;line-height:1.28;text-wrap:pretty}
 
 .management h2 {grid-column:6/-1;grid-row:1}
 .management .copy {grid-column:7/12;grid-row:2;align-self:start;margin-block:1.35vw 6.66vw}
@@ -152,9 +118,9 @@ main {isolation:isolate}
   text-indent:8vw;letter-spacing:-.02em;text-wrap:pretty;
 }
 .architect-photos {padding-bottom:var(--air)}
-.architect-photos .person:first-child {grid-column:2/6;margin-top:17vw}
-.architect-photos .person+figure {grid-column:7/12}
-.architect-photos figcaption span {color:var(--graphite)}
+.architect-photos .person:first-child {grid-column:2/7}
+.architect-photos .person+.person {grid-column:8/12;margin-top:17vw}
+.architect-photos .person-info > span {color:var(--graphite)}
 .engineering > .team-grid {align-items:end;margin-bottom:clamp(32px,5vw,120px)}
 .engineering .ordinal {margin-bottom:var(--lift)}
 .engineering h2 {grid-area:2/1/3/7}
@@ -169,21 +135,23 @@ main {isolation:isolate}
   position:sticky;top:0;height:100svh;align-content:center;row-gap:0;
   --frame:min(45vw,50vw - var(--gutter) - var(--gap)/2,72svh);grid-template-rows:repeat(4,calc(var(--frame)/4));
 }
-.tracking .person {display:contents}
+.tracking .roster .person {grid-column:1/7;align-self:stretch}
+/* Keep each portrait inside its own link, aligned to the top of the four rows. */
 .tracking .portrait {
-  grid-area:1/7/5/-1;width:var(--frame);justify-self:start;
+  position:absolute;left:calc(100% + var(--gap));top:0;width:var(--frame);
   opacity:1;clip-path:inset(var(--cover,0%) 0 0);
 }
-.tracking figcaption {
-  grid-column:1/7;position:relative;margin:0;
-  align-self:stretch;display:flex;flex-direction:column;justify-content:center;
+.tracking .person:nth-child(2) .portrait {top:-100%}
+.tracking .person:nth-child(3) .portrait {top:-200%}
+.tracking .person:nth-child(4) .portrait {top:-300%}
+.tracking .person-info {
+  height:100%;margin:0;display:flex;flex-direction:column;justify-content:center;
   color:#94958f;transition:color .42s var(--ease),padding .6s var(--ease)
 }
-.tracking .pick {display:block;position:absolute;inset:0;width:100%;padding:0;z-index:1}
-.tracking .person.active figcaption,.tracking figcaption:is(:hover,:focus-within) {color:var(--ink)}
-.tracking .person.active figcaption {padding-left:clamp(20px,2.78vw,56px)}
-.tracking figcaption strong {font-size:clamp(24px,min(2.78vw,5svh),64px)}
-.tracking figcaption span {margin-top:6px}
+.tracking .person:is(.active,:hover,:focus-visible) .person-info {color:var(--ink)}
+.tracking .person.active .person-info {padding-left:clamp(20px,2.78vw,56px)}
+.tracking .person-info strong {font-size:clamp(24px,min(2.78vw,5svh),64px)}
+.tracking .person-info > span {margin-top:8px}
 .tracking .roster-mark {
   display:block;position:relative;grid-area:1/7/2/8;width:12px;height:12px;
   align-self:center;margin-left:-12px;background:var(--ink);
@@ -199,32 +167,26 @@ main {isolation:isolate}
 .systems .person:first-of-type {grid-column:1/5}
 .systems .person:nth-of-type(2) {grid-column:5/9}
 .systems .person:last-child {grid-column:9/-1}
-.systems figcaption span {max-width:22em}
+.systems .person-info > span {max-width:22em}
 @media(min-width:761px) {
   .systems-photos {margin-top:var(--lift);padding-block:var(--caption-height,0px) 0}
   .systems-photos .person {translate:0 var(--arrival,0)}
   .systems-photos .portrait {clip-path:inset(var(--curtain,0%) 0 0)}
-  .systems-photos figcaption {opacity:var(--caption-opacity,1);translate:0 var(--caption-y,0)}
+  .systems-photos .person-info {opacity:var(--caption-opacity,1);translate:0 var(--caption-y,0)}
 }
 
-/* The surface and the hairline are clipped to the same rotating axis. */
-.page-turn {position:relative;isolation:isolate}
-.turn-panel {position:relative}
-.turning::after {content:"";display:block;height:152svh}
 .systems-turn.turning::after {height:195svh}
-.turning > .chapter {position:sticky;top:var(--stay)}
-.turning .turn-panel {display:grid;align-items:center;position:sticky;top:0;height:100svh;margin-top:-100svh;overflow:clip;clip-path:inset(100% 0 0)}
-.turning .edge {display:block;position:absolute;top:0;left:0;z-index:2;height:1px;width:300vmax;background:var(--graphite);transform-origin:0 0;pointer-events:none}
 .turning .architects {min-height:0;padding-block:0}
 
 @media(prefers-reduced-motion:no-preference) {
-  .reveal {transition:opacity .7s ease,transform .95s var(--ease),clip-path 1.15s var(--ease)}
-  .waiting {opacity:0;transform:translateY(36px)}
-  .portrait.reveal {clip-path:inset(0)}
-  .portrait.waiting {opacity:1;transform:none;clip-path:inset(100% 0 0)}
+  /* Observe the unclipped link, even when history restores halfway through a portrait. */
+  .person.waiting {opacity:1;transform:none}
+  .person.reveal .portrait {clip-path:inset(0);transition:clip-path 1.15s var(--ease)}
+  .person.waiting .portrait {clip-path:inset(100% 0 0)}
+  .person.reveal .person-info {transition:opacity .7s ease .09s,transform .95s var(--ease) .09s}
+  .person.waiting .person-info {opacity:0;transform:translateY(36px)}
   .ordinal.waiting i {rotate:-180deg}
   .ordinal i {transition:rotate .9s var(--ease)}
-  .person figcaption.reveal {transition-delay:.09s}
 }
 
 @media(min-width:761px) and (max-width:1100px) {
@@ -235,7 +197,7 @@ main {isolation:isolate}
   .management .person:first-of-type {grid-column:1/7}
   .engineering .copy {grid-column:7/-1}
   .systems .copy {grid-column:6/-1}
-  .systems figcaption span {font-size:15px}
+  .systems .person-info > span {font-size:15px}
   .systems strong {font-size:2.22vw}
 }
 @media(min-width:761px) and (max-height:650px), (min-width:761px) and (min-aspect-ratio:2/1) {
@@ -243,7 +205,6 @@ main {isolation:isolate}
   .team-stage h1 {font-size:min(10vw,16svh)}
 }
 @media(max-width:760px) {
-  :root {--air:clamp(84px,16vw,120px);--lift:36px}
   .team-stage {
     --space:clamp(24px,4.5svh,48px);
     grid-template-rows:auto minmax(24px,1fr) auto var(--space) auto var(--space) auto minmax(32px,1fr)
@@ -251,14 +212,11 @@ main {isolation:isolate}
   .team-stage h1 {font-size:15vw}
   .glyphs {grid-area:1/6/2/-1;gap:8px}
   .contact-sheet {grid-template-columns:repeat(3,1fr)}
-  .jump {grid-column:1/5;padding-right:30px}
-  .jump::after {right:0;border-width:6px;border-top-width:10px;top:20px}
-  .chapter h2 {font-size:clamp(36px,10.2vw,72px);line-height:1.04}
   .ordinal {margin:0 0 32px;width:max-content}
   .chapter .copy {max-width:31em}
-  .person figcaption {margin-top:16px}
+  .person-info {margin-top:16px}
   .person strong {font-size:clamp(22px,6.1vw,32px)}
-  .person figcaption span {font-size:15px}
+  .person-info > span {font-size:15px}
   .team-grid {display:block}
   .management h2 {margin-bottom:var(--lift)}
   .management .copy,.systems .copy {margin:0 0 52px}
@@ -269,7 +227,7 @@ main {isolation:isolate}
   .architects {min-height:0}
   .architects h2 {font-size:12vw}
   .architects p {margin-top:44px;font-size:clamp(20px,5.25vw,30px);text-indent:0}
-  .architect-photos .person:first-child {margin:0 0 64px auto;width:84%}
+  .architect-photos .person+.person {margin:64px 0 0 auto;width:84%}
   .engineering h2,.systems h2 {margin-bottom:var(--lift)}
   .engineering > .team-grid {margin-bottom:56px}
   .roster .person+.person {margin-top:64px}
@@ -285,7 +243,7 @@ main {isolation:isolate}
   .team-stage {--space:18px}
 }
 @media(max-width:370px) {
-  .person figcaption span {font-size:14px}
+  .person-info > span {font-size:14px}
 }
 @media(prefers-reduced-motion:reduce) {
   .portrait img {scale:1}

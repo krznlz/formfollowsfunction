@@ -11,6 +11,7 @@ module.exports = {
     index: './src/javascripts/index.js',
     services: './src/javascripts/services.js',
     team: './src/javascripts/team.js',
+    architect: './src/javascripts/architect.js',
     brief: './src/javascripts/brief-react.jsx'
   },
   output: {

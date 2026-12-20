@@ -1,17 +1,6 @@
-import '../stylesheets/pointer.css'
-import '../stylesheets/base.css'
-import '../stylesheets/footer.css'
+import {one, all, motion, clamp, ease, turns, measureTurns, drawTurn, observeReveals} from './team-shared.js'
 import '../stylesheets/team.css'
-import './roll.js'
 
-const one = (selector, root=document) => root.querySelector(selector)
-const all = (selector, root=document) => [...root.querySelectorAll(selector)]
-const motion = matchMedia('(prefers-reduced-motion: no-preference)')
-const clamp = t => Math.max(0, Math.min(1, t))
-function ease(value, start=0, end=1) {
-  const t = clamp((value-start)/(end-start))
-  return t*t*(3-2*t)
-}
 const mast = one('.mast')
 const opening = one('.team-opening')
 const stage = one('.team-stage')
@@ -25,10 +14,6 @@ const story = one('.engineer-story')
 const roster = one('.roster')
 const engineers = all('.person', roster)
 const marker = one('.roster-mark')
-const turns = all('.page-turn').map(root => ({
-  root, source: root.firstElementChild, panel: one('.turn-panel',root),
-  line: one('.edge',root), content: root.lastElementChild.lastElementChild
-}))
 let lastY = 0, frame = 0, height, width, tracking, stride
 let pinned = false, assemble = false
 let groupLayout
@@ -95,22 +80,19 @@ one('.jump').addEventListener('click', event => {
 
 // Equal spans of natural scrolling per engineer. Keep most of each span
 // still for reading, then slide the next photo over the current portrait.
-function showEngineer(index,instant=false) {
-  const top = story.getBoundingClientRect().top + scrollY + index*stride
-  window.scrollTo({top,behavior:instant ? 'instant' : 'smooth'})
-}
 engineers.forEach((person,i) => {
-  const pick = one('.pick',person)
-  pick.addEventListener('click', () => showEngineer(i))
-  pick.addEventListener('focus', () => {
-    if (pick.matches(':focus-visible')) showEngineer(i,true)
+  person.addEventListener('focus', () => {
+    if (!tracking || !person.matches(':focus-visible')) return
+    const top = story.getBoundingClientRect().top + scrollY + i*stride
+    window.scrollTo({top,behavior:'instant'})
   })
-  pick.addEventListener('keydown', e => {
+  person.addEventListener('keydown', e => {
+    if (!tracking) return
     const to = {ArrowUp:i-1, ArrowDown:i+1, Home:0, End:engineers.length-1}[e.key]
     if (to === undefined) return
     e.preventDefault()
     const index = Math.max(0,Math.min(engineers.length-1,to))
-    one('.pick',engineers[index]).focus({preventScroll:true})
+    engineers[index].focus({preventScroll:true})
   })
 })
 function drawRoster() {
@@ -125,9 +107,7 @@ function drawRoster() {
   engineers.forEach((person,i) => {
     const active = i === current
     person.classList.toggle('active',active)
-    one('.pick',person).setAttribute('aria-pressed',String(active))
     const portrait = one('.portrait',person)
-    portrait.setAttribute('aria-hidden',String(!active))
     portrait.style.setProperty('--cover',100*clamp(i-progress)+'%')
     one('img',portrait).style.setProperty('--parallax',2.4*(1-2*clamp(progress-i+1))+'%')
   })
@@ -151,62 +131,26 @@ function drawSystems() {
   })
 }
 
-// Rotate one hairline and the incoming surface about a shared, moving axis.
-// The previous composition stays visible until the sweep reaches it.
-function drawTurn(turn) {
-  if (!turn.enabled) return
-  const {root, panel, line, content} = turn
-  const remaining = root.getBoundingClientRect().bottom - turn.h
-  const t = clamp(1-remaining/turn.distance)
-  if (t === turn.previous) return
-  turn.previous = t
-  const angle = Math.PI*(ease(t,.045,.79)-1)
-  const x = width*(.5-.14*Math.sin(Math.PI*t)**2)
-  const y = (turn.h*.54+1)*(ease(t,0,.48)-ease(t,.63,1))-1
-  const r = Math.hypot(width,turn.h)+4
-  const dx = r*Math.cos(angle), dy = r*Math.sin(angle)
-  const point = (a,b) => a+'px '+b+'px'
-  panel.style.clipPath = t<=0 ? 'inset(100% 0 0)' : t>=1 ? 'none' :
-    'polygon('+[point(x-dx,y-dy),point(x+dx,y+dy),
-      point(x+dx-dy,y+dy+dx),point(x-dx-dy,y-dy+dx)].join(',')+')'
-  line.style.transform = 'translate3d('+(x-dx)+'px,'+(y-dy)+'px,0) rotate('+angle+'rad)'
-  line.style.opacity = t>0 && t<1 ? 1 : 0
-  content.style.transform = 'translateY('+((1-ease(t,.3,.98))*turn.h*.14)+'px)'
-  panel.style.pointerEvents = t===0 ? 'none' : ''
-}
 for (const turn of turns) {
-  turn.panel.addEventListener('focusin', () => {
-    if (turn.enabled && turn.previous<1) {
-      window.scrollBy({top:turn.root.getBoundingClientRect().bottom-turn.h,behavior:'instant'})
+  // Shift+Tab can land on a sticky portrait beneath the incoming panel.
+  turn.source.addEventListener('focusin',event => {
+    if (!event.target.matches('.person:focus-visible')) return
+    const offset = turn.root.getBoundingClientRect().top-turn.source.getBoundingClientRect().top
+    if (assemble && systems.contains(event.target)) {
+      window.scrollBy({top:offset+systems.getBoundingClientRect().top,behavior:'instant'})
+    } else if (turn.enabled && turn.root.getBoundingClientRect().bottom-turn.h<turn.distance) {
+      const box = event.target.getBoundingClientRect()
+      window.scrollBy({top:offset+box.top-Math.max((turn.h-box.height)/2,80),behavior:'instant'})
     }
   })
 }
 
 const portraits = all('.portrait')
 
-const fragments = all('[data-rise],.ordinal,.portrait,figcaption')
-const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-  entries.forEach(({target,isIntersecting}) => {
-    if (!isIntersecting) return
-    target.classList.remove('waiting')
-    reveal.unobserve(target)
-  })
-}, {rootMargin:'0px 0px -5% 0px'}) : null
-function registerReveals() {
-  if (!reveal) return
-  fragments.forEach(node => {
-    if (!motion.matches || (tracking && roster.contains(node)) || (assemble && systems.contains(node))) {
-      reveal.unobserve(node)
-      node.classList.remove('waiting','reveal')
-    } else if (!node.classList.contains('reveal')) {
-      node.classList.add('reveal','waiting')
-      reveal.observe(node)
-    }
-  })
-}
-document.addEventListener('focusin',e => {
-  e.target.closest('.waiting')?.classList.remove('waiting')
-})
+const fragments = all('[data-rise],.ordinal,.person')
+const registerReveals = observeReveals(fragments, node =>
+  (tracking && roster.contains(node)) || (assemble && systems.contains(node))
+)
 
 function draw() {
   frame = 0
@@ -253,27 +197,9 @@ function measure() {
   if (tracking) {
     stride = (story.offsetHeight-roster.offsetHeight)/(engineers.length-.75)
   } else {
-    engineers.forEach(person => {
-      const portrait = one('.portrait',person)
-      portrait.removeAttribute('aria-hidden')
-      portrait.style.removeProperty('--cover')
-      one('.pick',person).removeAttribute('aria-pressed')
-    })
+    engineers.forEach(person => one('.portrait',person).style.removeProperty('--cover'))
   }
-  for(const turn of turns) {
-    const {root,panel,content,source} = turn
-    root.classList.toggle('turning',animated)
-    turn.h = panel.offsetHeight
-    turn.enabled = animated && content.offsetHeight+32<=turn.h
-    turn.previous = -1
-    root.classList.toggle('turning',turn.enabled)
-    if (turn.enabled) {
-      root.style.setProperty('--stay',Math.min(0,turn.h-source.offsetHeight)+'px')
-      turn.distance = turn.h*1.36
-    } else {
-      content.style.transform = panel.style.clipPath = panel.style.pointerEvents = ''
-    }
-  }
+  measureTurns()
   registerReveals()
   draw()
 }

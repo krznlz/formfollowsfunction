@@ -20,6 +20,7 @@ const htmlPages = [
   ),
   createPages('./src/index.html', './index.html', ['index']),
   createPages('./src/team.html', './team.html', ['team']),
+  createPages('./src/architect.html', './architect.html', ['architect']),
   createPages('./src/pages/brief.html', './brief.html', ['brief'])
 ]
 
