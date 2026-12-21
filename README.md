@@ -1,6 +1,6 @@
 # ФЗ — Форма следует за функцией
 
-[Открыть сайт](https://krznlz.github.io/formfollowsfunction/) · [Пройти бриф на React](https://krznlz.github.io/formfollowsfunction/brief.html) · [Макеты и компоненты в Figma]([https://www.figma.com/design/jRwPH55l27gwuTJOdLr38I/](https://www.figma.com/design/jRwPH55l27gwuTJOdLr38I/%D0%A43?node-id=733-9174&t=t8yQe31I3rrzhJhk-1))
+[Открыть сайт](https://krznlz.github.io/formfollowsfunction/) · [Пройти бриф на React](https://krznlz.github.io/formfollowsfunction/brief.html) · [Макеты и компоненты в Figma](https://www.figma.com/design/jRwPH55l27gwuTJOdLr38I/%D0%A43?node-id=733-9174&t=t8yQe31I3rrzhJhk-1)
 
 | Раздел | Содержание |
 | --- | --- |
