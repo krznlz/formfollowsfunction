@@ -5,9 +5,8 @@
 .river-heading .jump {display:block;align-self:last baseline;width:32%;flex:none;margin-left:-32%;font:0/48px var(--sans);animation:none}
 .river-heading .jump span {display:inline-block;vertical-align:baseline}
 /* Three sheets share the same top edge until the transport study arrives. */
-:is(.petlya-selengi,.olha,.dunes) main p {font:500 16px/1.35 var(--sans);letter-spacing:-.02em}
-:is(.petlya-selengi,.olha,.dunes) main h2:not(.river-facts h2) {font:var(--heading);letter-spacing:-.046em}
-.petlya-selengi .map-stage h3,.river-detail h4 {font:600 clamp(21px,1.95vw,42px)/1.13 var(--sans);margin:0;letter-spacing:-.032em}
+:is(.petlya-selengi,.olha,.dunes) main h2:not(.river-facts h2) {font:var(--heading)}
+.petlya-selengi .map-stage h3 {font:var(--project-detail)}
 .river-intro {position:relative;background:white}
 .river-intro .river-open {min-height:100svh}
 .river-facts {
@@ -15,8 +14,8 @@
   padding-block:14svh 21svh;row-gap:clamp(48px,8svh,112px);scroll-margin-top:calc(-1 * var(--mast-height))
 }
 .river-facts p {grid-column:6/-1;max-width:49ch}
-.river-facts h2 {grid-column:1/6;display:flex;align-items:center;gap:12px;font:var(--label);letter-spacing:-.02em}
-.river-facts dl {position:relative;grid-column:6/-1;display:grid;grid-template-columns:3fr 2fr 2fr;gap:var(--gap);font:var(--label)}
+.river-facts h2 {grid-column:1/6;display:flex;align-items:center;gap:12px;font:var(--body)}
+.river-facts dl {position:relative;grid-column:6/-1;display:grid;grid-template-columns:3fr 2fr 2fr;gap:var(--gap);font:var(--body)}
 .river-facts h2,.river-facts dl {grid-row:2;padding-top:18px}
 .river-facts dl::before {
   content:"";position:absolute;top:0;right:calc(-1 * var(--gutter));width:var(--span,calc(100% + var(--gutter)));
@@ -34,11 +33,11 @@
   margin:0;padding-block:6svh;background:white
 }
 .petlya-selengi .river-detail>div {display:flex;flex-direction:column;grid-column:1/5;padding:0;max-width:36ch}
-.petlya-selengi .river-detail h4 {font:600 clamp(28px,3vw,64px)/1.07 var(--sans);letter-spacing:-.04em;text-wrap:balance}
+.river-detail h4 {font:var(--h40);margin:0;letter-spacing:-.02em;text-wrap:balance}
 .river-detail figure {align-self:center}
 .river-detail .plate {max-height:86svh}
 .river-detail .plate img {max-height:86svh;object-fit:cover}
-.petlya-selengi main .river-detail .footnote {font:var(--caption);margin-top:auto;padding-top:28px;max-width:39ch;color:var(--graphite)}
+.petlya-selengi main .river-detail .footnote {margin-top:auto;padding-top:28px;max-width:39ch;color:var(--graphite)}
 .river-detail .legend {margin-top:16px}
 @media screen and (prefers-reduced-motion:no-preference) {
   .river-intro.stacked {margin-bottom:-100svh}
@@ -52,7 +51,7 @@
   .stacked .river-detail {margin-top:74svh}
   .stacked .river-detail img {scale:1.12;translate:0 var(--depth,0%)}
 }
-:is(.petlya-selengi,.olha,.dunes) .legend {font:var(--caption);color:var(--graphite);gap:10px 20px;letter-spacing:-.01em;transition:color .35s}
+:is(.petlya-selengi,.olha,.dunes) .legend {color:var(--graphite);gap:10px 20px;transition:color .35s}
 :is(.petlya-selengi,.olha,.dunes) .legend:hover {color:var(--mute)}
 :is(.petlya-selengi,.olha,.dunes) .legend li {gap:8px}
 :is(.petlya-selengi,.olha,.dunes) .legend b {width:12px;height:12px}
@@ -64,7 +63,7 @@
 .petlya-selengi .symbol.trapezoid {clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
 
 .rule-tabs {display:flex;justify-content:space-between;align-items:stretch;position:relative;gap:12px}
-.rule-tabs button {position:relative;min-height:44px;font:var(--label);padding:0;text-align:center;letter-spacing:-.02em;color:var(--mute);transition:color .45s}
+.rule-tabs button {position:relative;min-height:44px;font:var(--body);padding:0;text-align:center;letter-spacing:-.02em;color:var(--mute);transition:color .45s}
 .rule-tabs button:is([aria-selected=true],[aria-pressed=true],:hover,:focus-visible) {color:var(--ink)}
 .rule-tabs::before,.rule-tabs::after {
   content:"";position:absolute;pointer-events:none;top:0;left:0;width:var(--position,0%);height:1px;
@@ -84,13 +83,21 @@
 .map-notes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lift) var(--gap)}
 .map-window {position:relative;container-type:inline-size;justify-self:center;width:100%;overflow:hidden}
 .map-window svg {display:block;width:100%;height:auto;overflow:hidden}
-.map-window .pin {font-size:clamp(11px,2.1cqw,20px)}
+@media(min-width:1680px) {
+  .river-detail h4 {font:var(--h56)}
+  [data-map=bypass] .pin {font:var(--body)}
+}
+/* Keep the two close labels legible when the bypass plan is small. */
+@container (max-width:350px) {
+  [data-map=bypass] .pin:first-of-type {margin-top:-4px}
+  [data-map=bypass] .pin:nth-of-type(3) {margin-top:4px}
+}
 .map-window .route {stroke-dasharray:1 1;stroke-dashoffset:var(--pending,1)}
 .vehicle {stroke-dasharray:.02 .98;opacity:0}
 .in-view .vehicle {animation:ride 6s linear infinite;opacity:1}
 .in-view .vehicle:nth-child(even) {animation-duration:4.7s;animation-direction:reverse}
 @keyframes ride {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
-.map-controls {display:flex;align-items:center;font:var(--label)}
+.map-controls {display:flex;align-items:center;font:var(--body)}
 .map-controls button {position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0;letter-spacing:-.02em;color:#76776f;transition:color .35s}
 .map-controls button:is([aria-pressed=true],:hover,:focus-visible) {color:var(--ink)}
 .map-step .legend {gap:10px 20px}
@@ -144,7 +151,7 @@
     grid-template-columns:min(100svh,100% - var(--channel) - 268px) 1fr;grid-template-rows:1fr auto auto auto 1fr;
     column-gap:var(--channel);row-gap:2svh;padding:0 var(--gutter) 0 0
   }
-  [data-map=transit].registered .map-controls button {font:var(--caption)}
+  [data-map=transit].registered .map-controls button {font:var(--caption);letter-spacing:var(--caption-tracking)}
   [data-map=transit].registered .map-controls {gap:8px}
   [data-map=transit].registered .map-window {grid-area:1/1/6/2;background:white;z-index:1}
   [data-map=transit].registered h2 {grid-area:1/2;align-self:start;margin:var(--edge) 0 4svh;max-width:12ch}
@@ -205,13 +212,13 @@
 .shore-stage {align-items:center;align-content:center;overflow:clip;row-gap:var(--lift);padding-block:var(--air)}
 .shore-stage p {grid-column:1/-1;justify-self:center;max-width:48ch;text-align:center;text-wrap:balance;color:var(--ink)}
 .shore-stage figure {grid-column:span 6}
-.shore-stage figcaption {text-align:center;font:var(--label);color:var(--ink)}
-.petlya-selengi main .shore-stage .footnote {margin:8px auto 0;font:var(--caption);color:var(--graphite)}
+.shore-stage figcaption {text-align:center;font:var(--body);color:var(--ink)}
+.petlya-selengi main .shore-stage .footnote {margin:8px auto 0;color:var(--graphite)}
 .bank-zone {position:relative;background:white}
 .bank-pan {width:100%;overflow:clip;background:white}
 .bank {position:relative;overflow:clip}
 .bank svg {display:block;width:100%;height:auto}
-.bank .pin {font:var(--caption);letter-spacing:-.01em;color:var(--graphite)}
+.bank .pin {color:var(--graphite)}
 .bank+.bank {margin-top:24px}
 @media screen {
   .tracking .shore-stage {padding-block:5svh;row-gap:3svh}
@@ -243,7 +250,7 @@
 .logic-tabs::after {top:auto;bottom:-7px;transition-duration:1.1s}
 .logic-sheets {display:grid;align-items:center;width:min(100%,1080px);row-gap:var(--lift)}
 .logic-sheet {min-width:0}
-.logic-sheet figcaption {font:var(--label);margin:0 0 clamp(28px,5svh,64px);color:var(--mute)}
+.logic-sheet figcaption {font:var(--caption);letter-spacing:var(--caption-tracking);margin:0 0 clamp(28px,5svh,64px);color:var(--mute)}
 .logic-sheet .footnote {text-align:center;margin:32px auto 0}
 @media screen {
   .interactive .logic-sheets {grid-template-columns:100%;row-gap:0}
@@ -258,13 +265,13 @@
 
 .logic-graph {
   position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;
-  gap:clamp(40px,6svh,76px) 16px;text-align:center;font:var(--label);letter-spacing:-.02em
+  gap:clamp(40px,6svh,76px) 16px;text-align:center;font:var(--body);letter-spacing:-.02em
 }
 .logic-graph svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .logic-graph path {fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:1}
 @keyframes trace {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
 .logic-graph span {max-width:100%;text-wrap:balance}
-.logic-graph span:has(.symbol) {grid-column:1/-1;display:flex;align-items:center;gap:10px;font-weight:600}
+.logic-graph span:has(.symbol) {grid-column:1/-1;display:flex;align-items:center;gap:10px}
 .graph-0 {grid-template-columns:repeat(4,minmax(0,1fr))}
 .graph-0 span:nth-of-type(n+5),.graph-3 span:nth-of-type(8) {grid-column:1/-1}
 .graph-3 {grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5svh,70px) 8px}
@@ -281,7 +288,7 @@
 .study-outline button {
   position:absolute;display:flex;align-items:center;gap:14px;min-height:44px;width:max-content;
   max-width:min(29vw,302px);padding:0;text-align:left;translate:var(--shift-x) var(--shift-y);
-  opacity:var(--show,1);font:var(--label);letter-spacing:-.02em;color:var(--ink)
+  opacity:var(--show,1);font:var(--body);letter-spacing:-.02em;color:var(--ink)
 }
 .study-outline button:is(:nth-of-type(5),:nth-of-type(6)) {--shift-x:calc(6px - 100%);flex-direction:row-reverse}
 .study-outline button:is(:first-of-type,:nth-of-type(4)) {--shift-x:-50%;--shift-y:calc(6px - 100%);flex-direction:column-reverse;gap:10px;text-align:center;max-width:45vw}
@@ -299,8 +306,8 @@
 .survey-base {opacity:.135;mask-image:radial-gradient(ellipse 52% 62%,#0002 8%,#0005 60%,#000)}
 .survey-base path {stroke-dasharray:1 1;stroke-dashoffset:var(--site-dash,0)}
 .survey-detail,.survey-lens {opacity:0;transition:opacity .22s}
-.survey-detail {clip-path:circle(var(--radius) at var(--lens-x,0px) var(--lens-y,0px));background:var(--paper)}
-.survey-detail text {font:500 var(--note-size,12px) var(--sans);fill:var(--ink);stroke:var(--paper);stroke-width:4;paint-order:stroke}
+.survey-detail {clip-path:circle(var(--radius) at var(--lens-x,0px) var(--lens-y,0px));background:var(--paper);font:var(--caption)}
+.survey-detail text {font-size:calc(1em / var(--drawing-scale,1));letter-spacing:var(--caption-tracking);fill:var(--ink);stroke:var(--paper);stroke-width:4;paint-order:stroke}
 .survey-lens {
   position:absolute;left:var(--lens-x,0px);top:var(--lens-y,0px);translate:-50% -50%;
   width:calc(2 * var(--radius));aspect-ratio:1;border:1px solid var(--ink);border-radius:50%
@@ -323,7 +330,7 @@ html:has(.study-panel[open]) {overflow:hidden}
 .study-panel {
   width:min(1220px,92vw);height:89svh;max-height:92dvh;max-width:100%;padding:0;
   border:0;background:white;color:var(--ink);overflow:auto;overscroll-behavior:contain;
-  scrollbar-gutter:stable;font:var(--label);--inner:clamp(24px,4vw,72px)
+  scrollbar-gutter:stable;font:var(--body);--inner:clamp(24px,4vw,72px)
 }
 .study-panel[open] {animation:rise .54s var(--ease) both}
 .study-panel::backdrop {background:#1819169e}
@@ -331,7 +338,7 @@ html:has(.study-panel[open]) {overflow:hidden}
   position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
   gap:24px;background:white;padding:16px var(--inner);border-bottom:var(--hair)
 }
-.petlya-selengi main .study-panel>header h2 {font:600 clamp(21px,2.1vw,38px)/1.1 var(--sans);letter-spacing:-.035em}
+.petlya-selengi main .study-panel>header h2 {font:var(--lead)}
 .study-panel form {margin:0}
 .study-panel button {display:flex;align-items:center;gap:12px;padding:0;min-height:44px}
 .study-panel button i {position:relative;width:12px;height:12px;rotate:45deg;transition:rotate .5s var(--ease)}
@@ -339,14 +346,15 @@ html:has(.study-panel[open]) {overflow:hidden}
 .study-panel button i::after {rotate:90deg}
 .study-panel button:hover i {rotate:135deg}
 .study-content {padding:var(--inner)}
-.study-content h3 {margin-bottom:32px;font:var(--rubric)}
+.study-content h3 {margin-bottom:32px;font:var(--body)}
 .drawing-set+h3 {margin-top:var(--air)}
 .drawing-set {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lift) var(--inner);align-items:end}
 .drawing-set figure {align-self:stretch;display:grid;grid-template-rows:1fr auto;align-items:center;min-width:0}
 .drawing-set figcaption {padding-top:16px;border-top:var(--hair)}
-.drawing-set .pin {font-size:clamp(10px,2.5cqw,14px)}
+.drawing-set .plate {overflow:visible}
+.drawing-set .pin {padding:0 1px;max-width:32%;white-space:normal;text-align:center}
 @media(min-width:761px) and (max-width:1100px){
-  :is(.petlya-selengi,.olha,.dunes) main h2:not(.river-facts h2) {font-size:4vw}
+  .river-detail h4 {font:var(--h28)}
   .plan-stage .map-controls {gap:3px}
   .plan-stage .registered .map-stage {--rail:60px}
   .logic-tabs {gap:20px}
@@ -355,8 +363,8 @@ html:has(.study-panel[open]) {overflow:hidden}
   .study-outline button {gap:9px}
 }
 @media(min-width:761px) and (max-height:730px) {
-  :is(.petlya-selengi,.olha,.dunes) main h2:not(.river-facts h2) {font-size:clamp(28px,min(3.8vw,7.1svh),54px)}
-  :is(.petlya-selengi,.olha,.dunes) .next-work strong {font-size:clamp(21px,4svh,28px)}
+  :is(.petlya-selengi,.olha,.dunes) main h2:not(.river-facts h2) {font:var(--h40)}
+  :is(.petlya-selengi,.olha,.dunes) .next-work strong {font:var(--h24)}
   :is(.petlya-selengi,.olha,.dunes) .next-label {margin-bottom:16px}
   :is(.petlya-selengi,.olha,.dunes) .next-work .tile-info {margin-top:16px;row-gap:10px}
   .registered .map-stage {row-gap:2svh}
@@ -382,8 +390,7 @@ html:has(.study-panel[open]) {overflow:hidden}
   .petlya-selengi .river-detail>div {grid-column:1/-1}
   .petlya-selengi main .river-detail .footnote {padding-top:26px}
   .map-notes {grid-template-columns:1fr}
-  :is(.petlya-selengi,.olha,.dunes) main h2:not(.river-facts h2) {font-size:clamp(26px,7vw,44px)}
-  .petlya-selengi .map-stage h3 {font-size:20px}
+  :is(.petlya-selengi,.olha,.dunes) main h2:not(.river-facts h2),.river-detail h4 {font:var(--h28)}
   :is(.petlya-selengi,.olha,.dunes) .legend {gap:7px 14px}
   .map-step .legend {margin-top:10px}
   .map-step h3+p {margin-top:10px}
@@ -398,8 +405,8 @@ html:has(.study-panel[open]) {overflow:hidden}
   .bank .pin {top:calc(100% - 33px)!important;padding:0}
   .bank .pin:nth-child(odd) {top:calc(100% - 15px)!important}
   .logic-tabs {display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
-  .logic-tabs button {padding:8px 0;line-height:1.15;min-height:52px}
-  .logic-tabs button[aria-selected=true] {font-weight:600}
+  .logic-tabs button {padding:8px 0;min-height:52px}
+  .logic-tabs button,[data-map=circles] .map-controls button {font:var(--small);letter-spacing:-.025em}
   .tracking .decision-stage,.tracking .index-stage {row-gap:3.5svh;padding-block:4svh}
   .logic-sheet figcaption {margin-bottom:26px}
   .logic-sheet .footnote {margin-top:25px}
@@ -467,7 +474,7 @@ html:has(.study-panel[open]) {overflow:hidden}
   .plan-stage .registered .map-stage>.map-window {max-width:40svh;order:-2}
   .plan-stage .registered .map-controls {align-self:center;flex-direction:row;width:100%;max-width:54svh;order:-1}
   .plan-stage .registered .map-stage>h2,.plan-stage [data-map=context].registered .map-stage::before {order:-3}
-  .plan-stage [data-map=context].registered .map-stage::before {content:"";height:calc(1.07 * clamp(26px,7vw,44px));flex:none}
+  .plan-stage [data-map=context].registered .map-stage::before {content:"";font:var(--h28);height:1lh;flex:none}
   .plan-stage .registered .map-notes {flex:1}
   .plan-stage .registered .map-step {align-self:stretch}
   .plan-stage .registered figcaption {display:flex;flex-direction:column;height:100%}

@@ -42,19 +42,58 @@
   --sans:"Onest",sans-serif;
   --mast-height: 64px;
   --ease: cubic-bezier(.22,.62,.22,1);
-  --display: 600 clamp(2.5rem, 5.972222vw, 9rem)/1.1 var(--sans);
-  --heading: 600 clamp(2rem, 4.444444vw, 6rem)/1.07 var(--sans);
-  --body: 500 clamp(1rem, 1.111111vw, 1.375rem)/1.1 var(--sans);
-  --rubric: 500 clamp(1rem, 1.25vw, 1.5rem)/1.222222 var(--sans);
-  --caption: 500 .75rem/1.330833 var(--sans);
-  --lead: 600 clamp(1.125rem,2.222222vw,3rem)/1.28125 var(--sans);
-  --label: 500 .875rem/1.16 var(--sans);
+  /* Figma · Text. Body is independent of viewport width. */
+  --caption:500 12px/15.97px var(--sans);
+  --caption-tracking:-.02em;
+  --small:500 14px/16px var(--sans);
+  --body:500 16px/1.2 var(--sans);
+  --text-lead:500 18px/22px var(--sans);
+
+  /* Heading and Display share the same scale on every page. */
+  --h20:600 20px/24px var(--sans);
+  --h24:600 24px/28px var(--sans);
+  --h28:600 28px/32px var(--sans);
+  --h32:600 32px/41px var(--sans);
+  --h40:600 40px/44px var(--sans);
+  --h48:600 48px/52px var(--sans);
+  --h56:600 56px/60px var(--sans);
+  --h64:600 64px/1.01 var(--sans);
+  --h80:600 80px/84px var(--sans);
+  --h86:600 86px/1.1 var(--sans);
+  --h99:600 99px/1.04 var(--sans);
+  --h112:600 112px/116px var(--sans);
+  --h144:600 144px/1 var(--sans);
+  --h176:600 176px/180px var(--sans);
+  --h224:600 224px/228px var(--sans);
+
+  --display:var(--h80);
+  --heading:var(--h64);
+  --lead:var(--h32);
   --gutter:40px;
   --gap:24px;
   --columns:repeat(12,minmax(0,1fr));
   --hair:1px solid var(--line);
   font-family:var(--sans); color:var(--ink); background:var(--paper);
   font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+}
+/* Use the next size in the scale as the columns get narrower. */
+@media (min-width:1680px) {
+  :root {--display:var(--h112); --heading:var(--h80); --lead:var(--h40)}
+}
+@media (max-width:1359px) {
+  :root {--heading:var(--h56); --lead:var(--h28)}
+}
+@media (max-width:1279px) {
+  :root {--display:var(--h64); --heading:var(--h48); --lead:var(--h24)}
+}
+@media (max-width:1119px) {
+  :root {--display:var(--h56); --heading:var(--h40)}
+}
+@media (max-width:959px) {
+  :root {--display:var(--h48); --heading:var(--h32); --lead:var(--h20)}
+}
+@media (max-width:760px) {
+  :root {--display:var(--h40); --caption:var(--small); --caption-tracking:-.025em}
 }
 /* Keep the 12-column boundaries on the 4px rhythm, even at odd screen widths.
    The final track absorbs the few remaining pixels so both page margins stay exact. */
@@ -92,7 +131,7 @@ body,h1,h2,h3,p,figure,dl,dd {margin:0}
 body {min-width:0; font: var(--body); letter-spacing: -.02em}
 img {display:block;max-width:100%}
 em {font-style:normal}
-button,input,textarea,select {font:inherit;color:inherit}
+button,input,textarea,select {font:inherit;color:inherit;letter-spacing:inherit}
 button {border:0;cursor:pointer;background:transparent}
 a {color:inherit;text-decoration:none}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible {outline:2px solid currentColor;outline-offset:4px}
@@ -100,7 +139,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible {
 [hidden] {display:none!important}
 .skip {position:fixed;left:1rem;top:1rem;padding:16px;background:var(--white);color:var(--ink);transform:translateY(-180%);z-index:101}
 .skip:focus {transform:none}
-.eyebrow {font:500 .75rem/1.35 var(--sans);letter-spacing:.065em}
+.eyebrow {font:var(--caption);letter-spacing:var(--caption-tracking)}
 html {scroll-padding-top:var(--mast-height)}
 .mast {
   position:fixed; inset:0 0 auto; z-index:25;
@@ -113,7 +152,7 @@ html {scroll-padding-top:var(--mast-height)}
 .mast-links {justify-self:start;gap:16px;gap:round(nearest, clamp(16px,2.78vw,40px), 4px)}
 .mast-links a {
   position:relative;display:inline-flex;align-items:center;min-height:44px;
-  font:500 1rem/1.1 var(--sans);letter-spacing:-.02em;
+  font:var(--body);letter-spacing:-.02em;
 }
 .mast-links a::before {
   content:""; position:absolute; left:50%; bottom:calc(50% + 13px);
@@ -123,14 +162,13 @@ html {scroll-padding-top:var(--mast-height)}
 .mast-links a:is(:hover,:focus-visible,[aria-current])::before {transform:scaleY(1)}
 /* Both copies occupy the same grid cell, including when a link wraps. */
 .nav-roll {display:grid; overflow:hidden; pointer-events:none}
-.mast-links .nav-roll {line-height:1.26}
 .nav-roll span {grid-area:1/1; transition:transform .36s cubic-bezier(.33,.04,.16,1)}
 .nav-roll span:last-child {transform:translateY(100%)}
 :is(a,button):is(:hover,:focus-visible) .nav-roll span:first-child {transform:translateY(-100%)}
 :is(a,button):is(:hover,:focus-visible) .nav-roll span:last-child {transform:translateY(0)}
 .mast-cta {
   justify-self:end;justify-content:center;gap:11.3137px;min-height:40px;padding:8px 12px;
-  font-size:1rem;line-height:1.159375;letter-spacing:-.02em;
+  font:var(--body);letter-spacing:-.02em;
   color:var(--white);background:var(--ink);transition:background .3s;
 }
 .mast-cta::before {content:"";width:8px;height:8px;flex-shrink:0;background:currentColor;transform:rotate(45deg);transition:transform .36s}
@@ -177,7 +215,6 @@ main section[id] {scroll-margin-top:0}
   .mast-links {gap:24px}
 }
 @media (max-width: 960px) {
-  .mast-links a,.mast-cta {font-size:.875rem}
   .brand-sign {width:64px; height:32px}
 }
 @media (max-width: 760px) {
@@ -192,13 +229,12 @@ main section[id] {scroll-margin-top:0}
 }
 @media (max-width: 360px) {
   :root {--gutter:16px}
-  .mast-links a {font-size:13px}
 }
 
 /* Text links use the same one-pixel track as the links component. */
 a:is(.rule-link,.fx-stage-copy a,.fz-method-link,.fw-contact-link) {
   position:relative; display:inline-flex; width:fit-content; max-width:100%;
-  line-height:1.1; color:inherit; letter-spacing:-.02em; text-decoration:none;
+  color:inherit; letter-spacing:-.02em; text-decoration:none;
 }
 a:is(.rule-link,.fx-stage-copy a,.fz-method-link,.fw-contact-link)::after {
   content:""; position:absolute; inset:var(--underline-top,calc(100% + 3px)) 0 auto; height:1px;

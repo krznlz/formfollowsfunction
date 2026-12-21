@@ -292,7 +292,7 @@ function studyIndex(section){
   function fit(){
     const {width,height}=sheet.viewBox.baseVal
     const scale=Math.max(sheet.clientWidth/width,sheet.clientHeight/height)
-    sheet.style.setProperty('--note-size',12/(scale||1)+'px')
+    sheet.style.setProperty('--drawing-scale',scale || 1)
     const w=svg.clientWidth,h=svg.clientHeight
     const points=coords.map(([x,y])=>[x*w/100,y*h/100])
     path.setAttribute('d','M'+points.map(pair=>pair.join(' ')).join('L')+'Z')

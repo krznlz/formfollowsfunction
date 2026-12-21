@@ -3,7 +3,7 @@ dialog.brief-shell {
   position:fixed; inset:0; width:100%; height:100%; height:100dvh;
   max-width:none; max-height:none; margin:0; border:0; padding:0;
   overflow:hidden; background:var(--ink); color:var(--white);
-  font:500 16px/1.2 var(--sans); letter-spacing:-.02em;
+  font:var(--body); letter-spacing:-.02em;
   --pointer:var(--light-pointer);
 }
 .brief-shell::backdrop {background:transparent}

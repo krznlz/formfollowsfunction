@@ -55,20 +55,28 @@
 }
 .hero-wordmark {
   display:grid; width:100%; padding:0; text-align:left; color:var(--ink);
-  text-transform:uppercase; font:700 13.47032cqw/1 var(--sans); letter-spacing:-.01em;
+  text-transform:uppercase; font:var(--h20); letter-spacing:-.02em;
 }
+/* The window follows both viewport dimensions. Keep the longest line inside it. */
+@container (min-width:176px) {.hero-wordmark {font:var(--h24)}}
+@container (min-width:206px) {.hero-wordmark {font:var(--h28)}}
+@container (min-width:234px) {.hero-wordmark {font:var(--h32)}}
+@container (min-width:292px) {.hero-wordmark {font:var(--h40)}}
+@container (min-width:350px) {.hero-wordmark {font:var(--h48)}}
+@container (min-width:408px) {.hero-wordmark {font:var(--h56)}}
+@container (min-width:470px) {.hero-wordmark {font:var(--h64)}}
+@container (min-width:580px) {.hero-wordmark {font:var(--h80)}}
 .slogan {
   grid-area:1/1; white-space:nowrap; align-self:start;
   transition:opacity .24s ease, transform .46s var(--ease), clip-path .46s var(--ease);
   clip-path:inset(0);
 }
-.slogan[lang=en] {font-size:15.981735cqw; letter-spacing:-.01em}
 .hero:not(.show-ff) .slogan[lang=en] {transform:translateY(12%); opacity:0; clip-path:inset(100% 0 0)}
 .show-ff .slogan:first-child {transform:translateY(-12%); opacity:0; clip-path:inset(0 0 100%)}
 .hero-language {
   position:absolute; top:6.16cqw; right:0; transform:translateY(-50%);
   display:flex; align-items:center; gap:.28em;
-  font:500 max(12px,3.653cqw)/1.1 var(--sans); letter-spacing:-.02em;
+  font:var(--body); letter-spacing:-.02em;
 }
 .hero-language button {padding: 0; min-height: 40px; letter-spacing: inherit}
 .hero-language button::before {content: "["; display:none}
@@ -76,10 +84,13 @@
 .hero-language button[aria-pressed=true]::before,
 .hero-language button[aria-pressed=true]::after {display:inline}
 .hero-language button:hover {text-decoration: underline; text-underline-offset: 3px}
+@media(max-width:760px) {
+  .hero-language {font:var(--small); letter-spacing:-.025em}
+}
 
 .hero-statement {
   position:absolute; top:59.4%; left:67.867647%; width:23.676471%;
-  font:600 calc(var(--size) * .02352941)/1.28125 var(--sans); letter-spacing:-.02em;
+  font:var(--lead); letter-spacing:-.02em;
   opacity:var(--copy,0);
 }
 .show-ff .hero-statement {left:27.353%; top:81.912%}
@@ -95,13 +106,18 @@
     width:var(--title-w);
     left:50%; top:auto; bottom:calc(100% + 48px); transform:translateX(-50%);
   }
-  .hero-language {font-size:14px; top:100%; right:0; transform:none}
+  .hero-language {top:100%; right:0; transform:none}
   .hero-language button {min-width:34px}
-  .hero .hero-statement {top:calc(100% + 28px); left:50%; transform:translateX(-50%); width:min(90vw,18em); text-align:center; font-size:clamp(16px,4.5vw,24px)}
+  .hero .hero-statement {top:calc(100% + 28px); left:50%; transform:translateX(-50%); width:min(90vw,18em); text-align:center; font:var(--h20)}
   .hero-scene img {object-position:67% center}
   .hero-scene::after {content:""; position:absolute; inset:0; background:linear-gradient(white,rgba(255,255,255,.82) 24%,transparent 42%,transparent 62%,rgba(255,255,255,.96) 84%,white)}
 }
-@media(max-height:520px) and (orientation:landscape) {
-  .hero-language {font-size:min(10px,4cqw)}
+@media(max-height:620px) and (orientation:landscape) {
+  .hero-statement {font:var(--h20)}
+  .hero-language {font:var(--small); letter-spacing:-.025em}
+}
+@media(max-height:500px) and (min-aspect-ratio:6/5) {
+  .hero-statement {left:52%; width:48%; font:var(--body)}
+  .show-ff .hero-statement {top:75%}
 }
 @media(prefers-reduced-motion:reduce) {.loader {display:none}}

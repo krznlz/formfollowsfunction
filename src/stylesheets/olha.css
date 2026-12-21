@@ -5,15 +5,22 @@
 .garden-stage {background:white;padding-block:var(--lift);row-gap:var(--lift)}
 .garden-stage h2 {grid-column:1/-1}
 .garden-sheet {grid-column:span 6}
-.garden-sheet h3 {font:600 clamp(21px,1.95vw,42px)/1.13 var(--sans);letter-spacing:-.032em;text-wrap:balance}
+.garden-sheet h3 {font:var(--project-detail);text-wrap:balance}
 .garden-sheet p {margin-top:16px;max-width:39ch}
-.garden-sheet .pin {font-size:clamp(10px,2.13cqw,20px)}
-.olha main .garden-sheet .footnote {font:var(--caption);color:var(--graphite)}
+@media(min-width:761px) {
+  .garden-sheet .pin {font:var(--body)}
+}
+/* The labels for phases three and four are nearly level on the small plan. */
+@container (max-width:400px) {
+  .court .pin {padding:0 1px}
+  .court .garden-sheet:first-of-type .pin:nth-of-type(4) {margin-left:-16px}
+}
+.olha main .garden-sheet .footnote {color:var(--graphite)}
 .facade .garden-stage {background:var(--paper)}
 .facade-steps {display:flex;flex-direction:column;justify-self:end;align-self:center;z-index:2}
 .facade-steps button {
   display:flex;gap:12px;align-items:center;justify-content:center;min-height:44px;
-  padding:0;font:var(--label);color:var(--graphite)
+  padding:0;font:var(--body);color:var(--graphite)
 }
 .facade-steps button:is([aria-pressed=true],:hover,:focus-visible) {color:var(--ink)}
 
@@ -60,7 +67,7 @@
 }
 .ready .evening-frame :not(:first-child) {opacity:0}
 .evening-stops {grid-column:7/-1;display:flex;gap:12px;margin-top:12px}
-.evening-stops button {min-width:44px;height:44px;color:var(--graphite);font:var(--label)}
+.evening-stops button {min-width:44px;height:44px;color:var(--graphite);font:var(--body)}
 .evening-stops button:is([aria-pressed=true],:hover,:focus-visible) {color:white}
 .evening-stops [aria-pressed=true] {border-bottom:1px solid}
 @media (max-width:760px) {
@@ -109,7 +116,7 @@
   .garden-sheet {grid-column:1/-1}
   .court.arranged .garden-stage {grid-template-rows:auto auto auto 44px;row-gap:4svh;align-content:space-between}
   .court.arranged h2 {grid-area:1/1/2/-1}
-  .court.arranged .plate {grid-area:2/1/3/-1;max-width:55svh;justify-self:center}
+  .court.arranged .plate {grid-area:2/1/3/-1;max-width:max(280px,55svh);justify-self:center}
   .court.arranged figcaption {grid-area:3/1/4/-1;padding:0;align-self:start}
   .court .rule-tabs {grid-area:4/1/5/-1;gap:0}
   .facade.arranged .garden-stage {row-gap:5svh}

@@ -30,7 +30,7 @@ a:is(:hover,:focus-visible) .go,
 .block {background-image:url(../assets/form-square.svg)}
 .diamond {background-image:url(../assets/form-diamond.svg)}
 .ink .symbol {filter:brightness(0) invert(1)}
-.crumbs {display:flex;align-items:center;gap:8px;color:var(--graphite);font:var(--caption)}
+.crumbs {display:flex;align-items:center;gap:8px;color:var(--graphite);font:var(--caption);letter-spacing:-.02em}
 .crumbs [aria-current] {color:var(--ink)}
 
 .jump {
@@ -56,7 +56,7 @@ a:is(:hover,:focus-visible) .go,
 .team-grid > * {min-width:0}
 .chapter {padding-block:var(--air)}
 
-.chapter h2 {font:var(--display);line-height:1.04;letter-spacing:-.02em}
+.chapter h2 {font:var(--display);letter-spacing:-.02em}
 
 /* The surface and the hairline are clipped to the same rotating axis. */
 .page-turn {position:relative;isolation:isolate}
@@ -76,5 +76,5 @@ a:is(:hover,:focus-visible) .go,
   :root {--air:clamp(84px,16vw,120px);--lift:36px}
   .jump {grid-column:1/5;padding-right:30px}
   .jump::after {right:0;border-width:6px;border-top-width:10px;top:20px}
-  .chapter h2 {font-size:clamp(36px,10.2vw,72px);line-height:1.04}
+  .crumbs,.crumbs .rule-link {letter-spacing:-.025em}
 }

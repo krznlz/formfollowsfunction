@@ -5,7 +5,6 @@
   --text:var(--ink);
   --track:var(--graphite);
   --pointer:var(--dark-pointer);
-  --type-size:clamp(36px,4.44444vw,82px);
   --extra:clamp(0px,calc((100dvh - 810px) * .22),120px);
   --top-space:calc(88px + var(--extra));
   --rise-delay:100ms;
@@ -19,8 +18,8 @@
 }
 .br-first {--top-space:48px; --rise-delay:460ms}
 .br-page :is(h1,h2,h3,p) {margin:0; letter-spacing:-.02em; text-wrap:wrap}
-.br-page :is(h1,h3) {font:600 clamp(24px,2.22222vw,44px)/1.28 var(--sans)}
-.br-page h2 {font:600 var(--type-size)/1.01 var(--sans); outline:0}
+.br-page :is(h1,h3) {font:var(--lead)}
+.br-page h2 {font:var(--heading); outline:0}
 .br-page :is(input,textarea,button) {letter-spacing:inherit; border-radius:0; padding:0; margin:0}
 .br-page :is(a,button):focus-visible {outline-color:var(--text)}
 .br-dark ::selection {background:white;color:var(--ink)}
@@ -129,7 +128,9 @@
 .br-fields > label:nth-child(3) {margin-top:-8px}
 .br-fields .br-input {margin-top:8px}
 .br-pair {display:grid; grid-template-columns:35.86% 48.66%; justify-content:space-between}
-.br-consent,.br-materials p {font:var(--caption); color:var(--graphite)}
+.br-consent,.br-page .br-materials p,.br-actions > span {
+  font:var(--caption); letter-spacing:var(--caption-tracking); color:var(--graphite)
+}
 .br-consent input {color:var(--ink)}
 .br-materials {display:grid; grid-template-columns:minmax(0,1fr); gap:24px; max-width:437px}
 .br-materials .br-button {min-height:48px; gap:16px}
@@ -143,7 +144,7 @@
 .br-names li {display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px; border-bottom:var(--hair)}
 .br-names span {overflow-wrap:anywhere}
 .br-actions {display:grid; align-items:center; grid-template-columns:1fr auto 1fr}
-.br-actions > span {grid-column:2; font:var(--caption); color:var(--graphite)}
+.br-actions > span {grid-column:2}
 .br-next {width:min(206px,100%); justify-self:end}
 .br-next:is(:hover,:focus-visible),.br-return:is(:hover,:focus-visible) {background:#545550; color:white}
 .br-page .br-back {
@@ -172,10 +173,10 @@
 .br-final .br-fill::before {right:calc(-1 * var(--gutter))}
 .br-final .br-return {grid-column:1/4; justify-self:start}
 .br-final-copy {grid-column:4/-1; min-width:0}
-.br-done h2 {font-size:clamp(72px,10vw,192px); line-height:1}
+.br-done h2 {font:var(--h144)}
 .br-done h3 {margin:80px 0 40px}
-.br-contacts h2 {font-size:clamp(56px,6.875vw,132px); line-height:1.04; margin-bottom:16px}
-.br-contacts .br-address {display:block; width:fit-content; font:600 var(--type-size)/1.01 var(--sans); margin:40px 0}
+.br-contacts h2 {font:var(--h99); margin-bottom:16px}
+.br-contacts .br-address {display:block; width:fit-content; font:var(--heading); letter-spacing:-.02em; margin:40px 0}
 .br-contacts a.br-address {margin-top:80px}
 .br-socials {display:flex; gap:16px; margin-top:16px}
 .br-socials img {width:40px; height:40px}
@@ -214,7 +215,13 @@
 .br-final-copy > :nth-child(4) {--lag:245ms}
 .br-final-copy > :nth-child(n+5) {--lag:315ms}
 
+@media (min-width:1680px) {
+  .br-done h2 {font:var(--h176)}
+  .br-contacts h2 {font:var(--h112)}
+}
 @media (min-width:761px) and (max-width:1220px) {
+  .br-done h2 {font:var(--h99)}
+  .br-contacts h2 {font:var(--h64)}
   .br-content {grid-column:2/12}
   .br-options {column-gap:20px}
   .br-first .br-body .br-content {min-height:360px}
@@ -230,9 +237,11 @@
   .br-contacts .br-address {margin-bottom:24px}
 }
 @media (max-width:760px) {
-  .br-page {--type-size:clamp(30px,7.8vw,48px); --top-space:32px}
+  .br-page {--top-space:32px}
+  .br-page :is(h1,h3) {font:var(--h24)}
+  .br-question h2 {font:var(--h28)}
   .br-header {height:64px}
-  .br-page .br-switch {font-size:14px; padding-inline:10px; min-height:36px}
+  .br-page .br-switch {padding-inline:10px; min-height:40px}
   .br-logo .brand-sign {width:56px; height:28px}
   .br-intro {padding-block:28px 32px}
   .br-grid {grid-template-columns:1fr; gap:20px; position:relative}
@@ -255,11 +264,15 @@
   .br-materials .br-button {gap:12px}
   .br-next {width:calc(100% - 12px)}
   .br-final .br-body {gap:48px}
-  .br-done h2 {font-size:clamp(64px,18vw,108px)}
+  .br-done h2 {font:var(--h64)}
   .br-done h3 {margin:48px 0 24px}
-  .br-contacts h2 {font-size:clamp(48px,12vw,80px)}
-  .br-contacts .br-address {font-size:clamp(28px,8.5vw,48px); margin-block:28px}
+  .br-contacts h2 {font:var(--h48)}
+  .br-contacts .br-address {margin-block:28px}
   .br-contacts a.br-address {margin-top:48px}
+}
+@media (max-width:350px) {
+  .br-contacts .br-address {font:var(--h28)}
+  .br-question h2 {font:var(--h24)}
 }
 @media (prefers-reduced-motion:reduce) {
   .brief-shell *,.brief-shell *::before,.brief-shell *::after {animation:none!important;transition:none!important}

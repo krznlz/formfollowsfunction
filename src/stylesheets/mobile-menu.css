@@ -37,8 +37,8 @@ html.mobile-menu-open {overflow:hidden}
   }
   .mobile-menu .mast-links a {
     justify-content:space-between;padding-block:clamp(8px,2.4svh,24px);
-    font:600 clamp(36px,min(12vw,8svh),64px)/1.1 var(--sans);
-    letter-spacing:-.04em;text-transform:capitalize;
+    font:var(--h48);
+    letter-spacing:-.02em;text-transform:capitalize;
     animation:menu-rise .54s var(--ease) .1s backwards
   }
   .mobile-menu .mast-links a::before {content:none}
@@ -64,6 +64,6 @@ html.mobile-menu-open {overflow:hidden}
 @media (max-width:760px) and (max-height:420px) {
   .mobile-menu[open] {gap:8px}
   .menu-top {min-height:56px}
-  .mobile-menu .mast-links a {min-height:44px;padding-block:4px;font-size:30px}
+  .mobile-menu .mast-links a {min-height:44px;padding-block:4px;font:var(--h28)}
   .mobile-menu .mast-cta {min-height:44px}
 }

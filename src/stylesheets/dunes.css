@@ -25,10 +25,10 @@
 .campus,.network {position:relative}
 .campus-stage {background:white;overflow:clip}
 .buildings {width:min(118svh,100% - var(--gutter)*2);margin:auto;padding-block:var(--lift)}
-.buildings figcaption {color:var(--graphite);font:var(--caption);letter-spacing:-.01em;margin-top:12px}
+.buildings figcaption {color:var(--graphite);font:var(--caption);letter-spacing:var(--caption-tracking);margin-top:12px}
 .buildings .pin {
   display:grid;place-items:center;width:clamp(23px,3.8cqw,42px);aspect-ratio:1;
-  font:var(--label);padding:0;letter-spacing:0
+  font:var(--body);padding:0;letter-spacing:-.02em
 }
 .walkway img {width:100%;height:auto}
 .system-board {position:relative;padding-inline:var(--gutter);padding-bottom:var(--lift)}
@@ -41,8 +41,8 @@
 .model .channel {position:absolute;inset:0;opacity:0;transition:opacity .48s}
 .model .visible {opacity:1}
 .network .systems {gap:clamp(16px,3.4vw,86px);margin-top:16px}
-.network .systems button {color:var(--graphite);font:var(--caption);min-height:48px}
-.network .systems button:first-child {margin-right:auto;font:var(--label)}
+.network .systems button {color:var(--graphite);font:var(--caption);letter-spacing:var(--caption-tracking);min-height:48px}
+.network .systems button:first-child {margin-right:auto;font:var(--body);letter-spacing:-.02em}
 .network .systems button:is([aria-pressed=true],:hover,:focus-visible) {color:white}
 .network .systems button:nth-child(2) b {border-radius:50%}
 .network .systems button:nth-child(3) b {clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
@@ -127,7 +127,6 @@
 }
 @media (max-width:760px) {
   .network-open {--rule-start:0px;row-gap:24px;grid-template-rows:auto auto auto 1fr}
-  .network-heading {font-size:clamp(24px,7vw,48px)}
   .network-heading h1 {flex-basis:100%}
   .network-heading h1 span {margin-left:30%}
   .network-heading .jump {order:-1;flex:0 0 26%;margin-right:-26%}

@@ -2,8 +2,6 @@
 .closing {
   position:relative; z-index:1; background:var(--paper);
   --screen:calc(100svh - var(--mast-height));
-  --title:min(6.875vw, var(--screen) * .122);
-  --statement:min(4.444444vw, var(--screen) * .08);
 }
 .closing-screen {position:relative; overflow:hidden}
 .closing-white,.closing-tint,.closing-rule,.closing-under {display:none; pointer-events:none}
@@ -14,11 +12,14 @@
 }
 .fz-partners h2 {grid-column:1/5; font:var(--body); letter-spacing:-.02em}
 .fz-partners h2::before {background:url(../assets/form-pentagon.svg) center/contain no-repeat}
-.fz-partners p {grid-column:6/-1; font:600 var(--statement)/1.01 var(--sans); letter-spacing:-.02em; max-width:12.25em}
+.fz-partners p {grid-column:6/-1; font:var(--heading); letter-spacing:-.02em; max-width:12.25em}
+@media(min-width:1360px) and (max-width:1679px) {
+  .fz-partners p {font:var(--h56)}
+}
 .facade {text-align:center; box-shadow:inset 0 1px var(--graphite)}
-.facade-marker {position:absolute; left:50%; translate:-50% 0; top:calc(50% - var(--title)*2.1 - 48px)}
+.facade-marker {position:absolute; left:50%; translate:-50% 0; top:calc(50% - 2.1em - 48px)}
 .facade-copy {position:relative}
-.facade-copy h2,.closing-echo {font:600 var(--title)/1.04 var(--sans); letter-spacing:-.02em; text-align:center}
+.facade-copy h2,.closing-echo,.facade-marker {font:var(--display); letter-spacing:-.02em; text-align:center}
 .facade-copy h2 span {display:block}
 .facade-copy p {margin:min(2.5vw,4.1svh) auto 0; max-width:min(26.5em,90vw); font:var(--body); letter-spacing:-.02em}
 /* The last part of the pinned facade and the first part of the flight
@@ -38,15 +39,24 @@ main {--flight-entry:clamp(840px,156svh,2040px)}
 .closing-echo {position:absolute; top:0; left:0; right:0}
 .closing-rule {position:absolute; left:0; top:0; height:1px; transform-origin:0 50%; background:var(--ink)}
 @media (max-aspect-ratio:11/10), (max-width:760px) {
-  .closing {--statement:min(7.5vw,var(--screen) * .072); --title:min(10.6vw,var(--screen) * .12)}
   .fz-partners {padding:0 5vw; grid-template-columns:1fr; gap:clamp(28px,6svh,80px)}
   .fz-partners h2,.fz-partners p {grid-column:1}
-  .facade-copy p {font-size:clamp(12px,3.55vw,18px); margin-top:4svh}
+  .facade-copy p {margin-top:4svh}
   .facade-marker {top:14%; width:20px; height:auto}
+}
+@media(max-width:760px) {
+  .fz-partners p {font:var(--h28)}
+}
+@media(min-width:1680px) and (max-height:840px) {
+  .fz-partners p {font:var(--h64)}
+}
+@media(max-width:359px), (max-height:620px) {
+  .facade-copy h2,.closing-echo {font:var(--h32)}
 }
 @media(max-height:620px) {
   .closing {--screen:max(400px,100svh - var(--mast-height))}
-  .facade-copy p {font-size:14px}
+  .fz-partners p {font:var(--h28)}
+  .fz-partners {gap:16px}
   .facade-marker {top:6%}
 }
 
