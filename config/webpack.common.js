@@ -17,7 +17,8 @@ module.exports = {
     brief: './src/javascripts/brief-react.jsx'
   },
   output: {
-    filename: '[name].js',
+    // Keep stable filenames in docs while invalidating cached bundles on GitHub Pages.
+    filename: '[name].js?[contenthash:8]',
     path: path.resolve('.', 'docs')
   },
   module: {
@@ -66,7 +67,11 @@ module.exports = {
       }
     ]
   },
-  plugins: [new MiniCssExtractPlugin(), ...htmlPages, new Typography()],
+  plugins: [
+    new MiniCssExtractPlugin({ filename: '[name].css?[contenthash:8]' }),
+    ...htmlPages,
+    new Typography()
+  ],
   optimization: {
     minimizer: ['...', new CssMinimizerPlugin()]
   },
