@@ -11,8 +11,11 @@
   grid-template-columns:var(--columns); column-gap:var(--gap); align-items:start;
 }
 .fz-partners h2 {grid-column:1/5; font:var(--body); letter-spacing:-.02em}
-.fz-partners h2::before {background:url(../assets/form-pentagon.svg) center/contain no-repeat}
+.fz-partners h2::before {clip-path:polygon(50% 0,100% 40%,80% 100%,20% 100%,0 40%)}
 .fz-partners p {grid-column:6/-1; font:var(--heading); letter-spacing:-.02em; max-width:12.25em}
+@media(min-width:761px) and (aspect-ratio > 11/10) {
+  .fz-partners > :is(h2,p) {margin-top:var(--heading-offset)}
+}
 @media(min-width:1360px) and (max-width:1679px) {
   .fz-partners p {font:var(--h56)}
 }

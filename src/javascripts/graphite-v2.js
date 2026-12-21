@@ -490,23 +490,22 @@ function detail({seg,rect,arc,line,add,note,hatch,dim,pencil}) {
 // Preserve negative space at every camera angle, including in-between frames.
 // Coordinates mark the two text columns and the rail, in viewport units.
 // No translucent layer or blur is painted above the drawing.
-function aperture(ctx,W,H,v) {
+function aperture(ctx,W,H,v,titles) {
   const stacked = W/H<=.9 || (W<=760 && H>=W)
   const low = H<=500, compact = H<=690
   const head = low ? .49 : compact ? .51 : .5366
   const foot = low ? .83 : compact ? .78 : .7451
   const edge = W<=1090 ? .929 : compact ? .90 : .823
   const pad = Math.max(12,Math.min(W*.017,H*.029))
-  const font = Math.min(W*.061111,H*.111)
-  const single = 1-ramp(v,.08,.54)
-  const titleStart = head*H - font*(1.30-single*.98) - pad
-  const titleEnd = head*H + font*.74 + pad
-  const rail = W*(stacked?.96:.966667) - (stacked?4:6)
+  const rail = W*(stacked?.96:.966667) - 6
   ctx.beginPath()
   ctx.rect(0,0,W,H)
   if(stacked) {
     ctx.rect(0,H*.46-2.20*Math.min(W*.1115,H*.08)-pad,W*.93,H*.34+2.20*Math.min(W*.1115,H*.08)+pad)
   } else {
+    // The title grows downwards from a fixed first line during the turn.
+    const titleStart = titles.top - pad
+    const titleEnd = mix(titles.firstBottom,titles.maxBottom,ramp(v,.08,.54)) + pad
     ctx.moveTo(W*.015,titleStart)
     ctx.lineTo(W*.49,titleStart)
     ctx.lineTo(W*.49,H*head-pad)
@@ -520,7 +519,7 @@ function aperture(ctx,W,H,v) {
   ctx.clip('evenodd')
   const y0=H*(stacked?.24:low?.21:.2573)
   const y1=H*(stacked?.77:foot)
-  const side=stacked||low?8:12
+  const side=12
   ctx.beginPath()
   ctx.rect(0,0,W,H)
   for(let i=0;i<4;i++){
@@ -535,7 +534,7 @@ function model(){
   const buildings=blocks.map(makeBlock)
   const floor=drawing(plan)
   const joint=drawing(detail)
-  return function project(ctx,W,H,v){
+  return function project(ctx,W,H,v,titles){
     const turn=ramp(v,0,1), approach=ramp(v,1,2), zoom=ramp(v,2,3)
     const rise=turn*(1-approach)
     const floorMix=ramp(v,1.31,1.97)
@@ -556,7 +555,7 @@ function model(){
     const dy=cy-X*b-Y*d+up*104
     const plane=(x,y,h=0,lift=0)=>new DOMMatrix([a,b,c,d,dx+a*x+c*y,dy+b*x+d*y-up*h+lift])
     ctx.save()
-    aperture(ctx,W,H,v)
+    aperture(ctx,W,H,v,titles)
     if(floorMix<1) {
       ctx.globalAlpha=(1-floorMix)*(1-ramp(rise,.03,.84))
       if(ctx.globalAlpha>.001) plot(ctx,plane(0,0))
@@ -651,7 +650,7 @@ export function planView(figure) {
   const wide=matchMedia('(min-width:761px)')
   const mast=document.querySelector('.mast')
   root.classList.add('fz-drawing')
-  let draw,points=[],frame=0,last='',size='',w=0,h=0,ratio=1
+  let draw,titles,points=[],frame=0,last='',size='',w=0,h=0,ratio=1
   let value=0,goal=0,from=0,to=0,start=0,prev=0,ready=false
   const queue=()=>{if(!frame)frame=requestAnimationFrame(tick)}
   function paint(now){
@@ -683,7 +682,7 @@ export function planView(figure) {
     ctx.lineCap='round'
     ctx.fillStyle='white'
     ctx.fillRect(0,0,w,h)
-    draw(ctx,w,h,value)
+    draw(ctx,w,h,value,titles)
   }
   function tick(now){
     frame=0
@@ -716,6 +715,10 @@ export function planView(figure) {
     const key=[w,h,ratio,nav.offsetWidth].join('/')
     const resize=key!==size
     if(resize){
+      // Read the untransformed line boxes only on a layout or font change.
+      const headings=panels.map(panel=>panel.querySelector('h2'))
+      const bottoms=headings.map(el=>el.offsetTop+el.offsetHeight)
+      titles={top:headings[0].offsetTop,firstBottom:bottoms[0],maxBottom:Math.max(...bottoms)}
       const left=nav.getBoundingClientRect().left
       points=tabs.map(tab=>{
         const el=wide.matches?tab.lastElementChild:tab
@@ -733,7 +736,7 @@ export function planView(figure) {
       paint(0)
     }else if(resize||goal!==value||from!==to)queue()
   }
-  const invalidate=()=>{size='';if(ready)render(goal)}
+  const invalidate=()=>{size=last='';if(ready)render(goal)}
   document.fonts?.ready.then(invalidate)
   window.addEventListener('resize',invalidate,{passive:true})
   reduce.addEventListener('change',invalidate)

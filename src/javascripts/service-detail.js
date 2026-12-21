@@ -36,6 +36,10 @@ function turnPaper({layer,axis,stage}, t, w, h, finish, guide) {
 export function mountServiceDetail(motion) {
   const body=document.body, mast=one('.mast')
   const hero=one('.mp-hero'), intro=one('.mp-lead-copy'), plate=one('.mp-plan')
+  const coverImage=plate.firstElementChild
+  const sheetRatio=body.matches('.project,.working')
+    ? Number(coverImage.getAttribute('width'))/Number(coverImage.getAttribute('height'))
+    : 1
   const conditions=one('.mp-conditions')
   const notes=all('.mp-condition'), photos=all('.mp-photo img')
   const work=one('.mp-work .mp-scroll'), rows=all('.mp-rows li')
@@ -125,16 +129,17 @@ export function mountServiceDetail(motion) {
 
   function drawHero(travel) {
     const cover=clamp(travel/opening)
-    const square=ease(((travel-opening)/h-.23)/.99)
-    const side=Math.min(.68*h,.8*w)
+    const zoomOut=ease(((travel-opening)/h-.23)/.99)
+    // Show the entire technical drawing, including its outer dimension lines.
+    const finalWidth=Math.min(.68*h*sheetRatio,.8*w)
     const y=Math.max(0,opening-travel)
     // On short screens let the last lines be read before the image covers them.
     const extra=Math.max(0,opening-h*.82)
     intro.style.transform='translateY('+px(-Math.min(extra,travel)-cover*32)+')'
     intro.style.opacity=1-ease((cover-.38)/.62)
     plate.style.transform='translate3d(0,'+px(y)+',0)'
-    plate.firstElementChild.style.width=px(w+(side-w)*square)
-    plate.firstElementChild.style.height=px(h+(side-h)*square)
+    coverImage.style.width=px(w+(finalWidth-w)*zoomOut)
+    coverImage.style.height=px(h+(finalWidth/sheetRatio-h)*zoomOut)
   }
 
   function drawConditions(pinned) {

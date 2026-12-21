@@ -6,13 +6,11 @@
   background:var(--ink); color:var(--white);
 }
 .rubric,.cap-head h2,.method-subject,.fz-partners h2 {
-  display:flex; align-items:flex-start; gap:12px; font:var(--body); letter-spacing:-.02em;
+  display:flex; align-items:flex-start; gap:16px; font:var(--body); letter-spacing:-.02em;
 }
-.rubric {align-items:center}
 .rubric::before,.cap-head h2::before,.method-subject::before,.fz-partners h2::before {
-  content:""; flex:none; width:20px; height:20px; background:center/contain no-repeat;
+  content:""; flex:none; width:12px; height:12px; margin-top:calc(.5lh - 6px); background:currentColor;
 }
-.rubric::before {background:currentColor; width:12px; height:12px}
 .clients h2,.fz-method h2,.development-motto {font:var(--display); letter-spacing:-.02em; text-indent:11.944444vw}
 /* In the laptop layout only the opening lines use Display / 86 Inset. */
 @media(min-width:1440px) and (max-width:1679px) {
@@ -22,7 +20,7 @@
 .clients-notes {display:grid; grid-template-columns:var(--columns); gap:var(--gap); align-items:start}
 .clients-notes p {grid-column:6/10; max-width:24em; letter-spacing:-.02em}
 .rule-link {grid-column:10/-1; justify-self:end}
-.method-subject::before {background-image:url(../assets/form-circle.svg)}
+.method-subject::before {border-radius:50%}
 .method-prose {max-width:30.625em; font:var(--body); letter-spacing:-.02em}
 .method-prose p + p {margin-top:16px}
 .method-prose .fz-method-link {margin-top:24px; min-height:0; font:var(--body); letter-spacing:-.02em}
@@ -40,8 +38,7 @@
 .capabilities {background:var(--paper)}
 .cap-stage {padding:48px var(--gutter)}
 .cap-head {display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between}
-.cap-head h2 {align-items:center}
-.cap-head h2::before {background-image:url(../assets/form-diamond.svg)}
+.cap-head h2::before {clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .cap-index {display:flex}
 .cap-index a {display:grid; place-items:center; width:44px; height:44px; font:var(--small); letter-spacing:-.025em}
 .cap-entry {display:grid; grid-template-columns:minmax(0,1fr) 1fr; gap:24px; padding-block:40px}
@@ -143,16 +140,15 @@
 .fx-stages-index small {font:inherit; letter-spacing:inherit}
 .fx-stages-index a:is([data-active=true],:hover,:focus-visible) {color:var(--ink)}
 .fx-stages-index span {display:flex; align-items:center}
-.fx-stages-index a:nth-child(1) {--figure:url(../assets/form-circle.svg)}
-.fx-stages-index a:nth-child(2) {--figure:url(../assets/form-diamond.svg)}
-.fx-stages-index a:nth-child(3) {--figure:url(../assets/form-square.svg)}
-.fx-stages-index a:nth-child(4) {--figure:url(../assets/form-pentagon.svg)}
+.fx-stages-index a:nth-child(1) span::before {border-radius:50%}
+.fx-stages-index a:nth-child(2) span::before {clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.fx-stages-index a:nth-child(4) span::before {clip-path:polygon(50% 0,100% 40%,80% 100%,20% 100%,0 40%)}
 .fx-stages-index span::before {
-  content:""; flex:none; height:20px; width:20px; margin-right:-20px;
-  opacity:0; transform:scale(.3); background:var(--figure) center/contain no-repeat;
+  content:""; flex:none; height:12px; width:12px; margin-right:-12px;
+  opacity:0; transform:scale(.3); background:currentColor;
   transition:transform .32s var(--ease), opacity .24s, margin .36s var(--ease);
 }
-.fx-stages-index a[data-active=true] span::before {opacity:1; transform:none; margin-right:clamp(12px,1.666667vw,26px)}
+.fx-stages-index a[data-active=true] span::before {opacity:1; transform:none; margin-right:16px}
 .fx-stage-panel {display:grid; grid-template-columns:28% 1fr; gap:20px 0}
 .fx-static-title {grid-column:1/-1; font:var(--lead); letter-spacing:-.02em}
 .fx-folio {grid-column:1; font:var(--h112); letter-spacing:-.02em}
@@ -194,7 +190,6 @@
   }
   .fx-stages-head h2 {font:var(--h28)}
   .fx-stages-index a {gap:6px; font:var(--small); letter-spacing:-.025em; overflow-wrap:anywhere}
-  .fx-stages-index span::before {width:14px; height:14px; margin-right:-14px}
   .fx-stages-index a[data-active=true] span::before {margin-right:6px}
   .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-stages-grid {grid-template-columns:var(--x) 1fr}
   .fx-stages:is(.is-scroll-story,.is-measuring-story) .fx-stages-panels {grid-column:1/-1; grid-row:1/3}

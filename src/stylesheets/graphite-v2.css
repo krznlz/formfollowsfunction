@@ -146,9 +146,8 @@ body.fz-in-drawing .mast:not(:focus-within) {
 }
 .fz-drawing.pinned .compare-copy h2 {
   position:absolute;
-  /* Onest 600, last baseline at the x-height plus the optical guide. */
-  top:auto;
-  bottom:calc(100% - var(--fz-guide) - .740em);
+  /* The first line shares the description's x-height, even for long titles. */
+  top:calc(var(--fz-guide) - var(--x-top));
   left:var(--edge-fz);
   width:45.7%;
   max-width:none;
@@ -161,7 +160,7 @@ body.fz-in-drawing .mast:not(:focus-within) {
 .fz-drawing.pinned .compare-copy .compare-description {
   position:absolute;
   display:block;
-  top:calc(var(--fz-guide) - .2366em);
+  top:calc(var(--fz-guide) - var(--x-top));
   bottom:calc(100% - var(--fz-base));
   height:auto;
   left:51.1111%;
@@ -270,11 +269,11 @@ body.fz-in-drawing .mast:not(:focus-within) {
   .comparison.fz-drawing {
     --fz-base:77%;
     --fz-top:24%;
-    --fz-square:8px;
     --fz-square-right:4vw;
   }
   .fz-drawing.pinned .compare-copy h2 {
     width:85%;
+    top:auto;
     bottom:54%;
     left:5vw;
   }
@@ -301,7 +300,6 @@ body.fz-in-drawing .mast:not(:focus-within) {
     --fz-guide:49%;
     --fz-base:83%;
     --fz-top:21%;
-    --fz-square:8px;
   }
   .fz-drawing.pinned .compare-copy .compare-description {width:40%;top:26%;display:flex;flex-direction:column;justify-content:center;gap:12px}
   .fz-drawing.pinned .compare-copy h2 {font:var(--h32)}
@@ -310,7 +308,7 @@ body.fz-in-drawing .mast:not(:focus-within) {
 }
 @media(min-height:501px) and (max-height:690px) and (min-aspect-ratio:9/10) {
   .comparison.fz-drawing {--fz-guide:51%; --fz-base:78%}
-  .fz-drawing.pinned .compare-copy .compare-description {width:40%;top:45%}
+  .fz-drawing.pinned .compare-copy .compare-description {width:40%}
 }
 @media (prefers-reduced-motion: reduce) {
   .comparison.fz-drawing.pinned {height:475svh}

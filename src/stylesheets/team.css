@@ -69,7 +69,7 @@
 }
 
 /* Each discipline uses a different spread of the same twelve-column grid. */
-.ordinal {grid-column:1/3;grid-row:1;display:inline-flex;align-items:center;gap:12px}
+.ordinal {grid-column:1/3;grid-row:1;display:inline-flex;align-items:center;gap:16px;width:fit-content}
 .copy {max-width:28em;text-wrap:pretty}
 .person {display:block;position:relative;min-width:0}
 .portrait {

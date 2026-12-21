@@ -69,6 +69,10 @@
   --display:var(--h80);
   --heading:var(--h64);
   --lead:var(--h32);
+  /* Distance from a line box to the top of lowercase Onest letters.
+     Both weights use (970 - 305) / 2 - 527 = -194.5 units per 1000. */
+  --x-top:calc(.5lh - .1945em);
+  --heading-offset:calc(clamp(14px,1.4vw,26px) - var(--x-top));
   --gutter:40px;
   --gap:24px;
   --columns:repeat(12,minmax(0,1fr));

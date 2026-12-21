@@ -1,17 +1,17 @@
 const plates = require.context('../assets/services', false, /\.webp$/)
 const picture = name => plates('./' + name + '.webp')
 const covers = {
-  'master-plan': ['master', 1144, 845, 'Мастер-план жилого квартала с двором, проездами и пешеходными связями'],
-  sketch: ['sketch', 1098, 779, 'Аксонометрический эскиз квартала с жилыми корпусами'],
-  project: ['project', 1800, 687, 'План здания с цветной схемой инженерных сетей'],
-  working: ['working', 1800, 687, 'Рабочие чертежи с планами и разрезами здания']
+  'master-plan': ['master', 'Мастер-план прибрежного района с парком и пешеходным бульваром'],
+  sketch: ['sketch', 'Аксонометрический эскиз жилых корпусов вокруг общего двора'],
+  project: ['project', 'План этажа библиотеки с трассами инженерных сетей'],
+  working: ['working', 'Рабочий чертёж здания в продольном разрезе']
 }
 const number = i => String(i + 1).padStart(2, '0')
 const mark = i => `<i class="form form-${i}" aria-hidden="true"></i>`
 const workShape = i => mark((i+3)%4)
 
 function hero(service, services) {
-  const [asset, width, height, alt] = covers[service.id]
+  const [asset, alt] = covers[service.id]
   const requirement = service.id === 'master-plan'
     ? 'Необходимо оценить возможности участка, сравнить варианты застройки и выбрать направление дальнейшего проектирования'
     : service.when
@@ -37,7 +37,7 @@ function hero(service, services) {
         </div>
       </div>
       <figure class="mp-plan">
-        <img src="${picture(asset)}" width="${width}" height="${height}" fetchpriority="high" alt="${alt}">
+        <img src="${picture(asset)}" width="1672" height="941" fetchpriority="high" alt="${alt}">
       </figure>
     </div>
   </section>`

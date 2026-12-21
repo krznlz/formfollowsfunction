@@ -31,9 +31,6 @@ h3 {font:var(--lead);letter-spacing:-.02em}
 .crumbs [aria-current] {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mast.is-dark.away:not(.is-rising):focus-within {background:var(--ink)}
 /* Small signs keep their size at every breakpoint. */
-.symbol {width:12px;height:12px;background:currentColor;filter:none}
-.symbol.disk {border-radius:50%}
-.symbol.diamond {clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .mast .mast-cta::before {width:12px;height:12px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:none}
 .mast .mast-cta:is(:hover,:focus-visible)::before {transform:rotate(90deg)}
 .bracket {display:inline-flex;gap:3px;white-space:nowrap;letter-spacing:-.02em}
@@ -160,9 +157,12 @@ h3 {font:var(--lead);letter-spacing:-.02em}
   min-height:100svh;padding-block:clamp(64px,18svh,260px) clamp(64px,14svh,220px);
   gap:clamp(62px,10svh,154px)
 }
-.folio-heading {align-items:center}
 .folio h2 {grid-column:1/8;font:var(--heading)}
 .folio-copy {grid-column:9/-1;max-width:48ch}
+@media(min-width:761px) {
+  .folio-heading > *, .evening-stage header > :is(h2,.evening-copy),
+  .system-board header > :is(h2,p) {margin-top:var(--heading-offset)}
+}
 .folio-tray {
   position:relative;margin-inline:var(--gutter);font:var(--body);
   letter-spacing:-.02em;font-variant-numeric:tabular-nums
@@ -277,7 +277,7 @@ figcaption:empty {display:none}
 .article-title i {rotate:var(--spin,0deg)}
 .facts {align-items:start}
 .project-data {grid-column:1/5}
-.project-data h2 {display:flex;gap:8px;align-items:center;font:var(--body);margin-bottom:32px}
+.project-data h2 {display:flex;gap:16px;align-items:center;font:var(--body);margin-bottom:32px}
 .project-data dl>div {display:flex;justify-content:space-between;border-top:var(--hair);padding:16px 0}
 .project-data dt {color:var(--mute)}
 .argument {grid-column:6/-1}

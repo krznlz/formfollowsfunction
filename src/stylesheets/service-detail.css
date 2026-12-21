@@ -7,7 +7,7 @@
 .detail main {padding:0}
 .mp-stats :is(dd,dt),.mp-date p {letter-spacing:-.02em}
 .detail .mp-title {font:var(--display);color:#0d1012}
-.mp-label {font:var(--body);display:flex;align-items:center;gap:12px;align-self:start}
+.mp-label {font:var(--body);display:flex;align-items:center;gap:16px;align-self:start;width:fit-content}
 .detail .mast.is-dark:not(.is-rising) {--pointer:var(--light-pointer)}
 .detail:not(.mp-live) .mast {position:absolute}
 .detail .mp-away:focus-within:not(.is-rising) {background:var(--white)}
@@ -31,12 +31,13 @@
 .mp-services a:is([aria-current],:hover,:focus-visible) {color:white;opacity:1}
 .mp-summary {margin:clamp(48px,4.44444vw,96px) var(--gutter) 0 33.75%;display:grid;gap:clamp(36px,3.3333vw,72px)}
 .mp-summary > div {display:grid;grid-template-columns:7.25em minmax(0,27.375em)}
-.mp-plan {height:50.903vw;background:white;overflow:hidden}
+.mp-plan {background:white;overflow:hidden}
 .mp-plan img {width:100%;height:100%;object-fit:cover}
 .mp-live .mp-hero {height:calc(var(--opening) + 243svh)}
 .mp-live .mp-hero-pin {position:sticky;top:0;height:100svh;overflow:clip;isolation:isolate}
 .mp-live .mp-lead {min-height:100%}
 .mp-live .mp-plan {display:flex;align-items:center;justify-content:center;position:absolute;inset:0;height:100%;transform:translateY(var(--opening))}
+.detail:not(.mp-live) .mp-plan img {display:block;height:auto}
 .mp-live .mp-plan img {min-height:0;min-width:0;grid-area:1/1}
 @media(prefers-reduced-motion:no-preference){
   .detail .mast,.mp-lead :is(.crumbs,.mp-services,h1,.mp-summary > div) {animation:rise .95s var(--ease) backwards}
@@ -65,21 +66,30 @@
 .mp-conditions h2 {grid-column:6/-1;margin-bottom:5vw}
 .mp-photo {grid-column:1/6;grid-row:2/4}
 .mp-photo-frame {display:block;position:relative;overflow:hidden;aspect-ratio:9/16}
-.mp-photo img {width:100%;height:100%;position:absolute;object-fit:cover;object-position:37% center}
+.mp-photo img {width:100%;height:100%;position:absolute;object-fit:cover}
 .mp-photo figcaption {color:var(--graphite);font:var(--caption);margin-top:8px;letter-spacing:var(--caption-tracking)}
 .mp-condition-1 {grid-column:6/-1;grid-row:2}
 .mp-condition {display:grid;grid-template-columns:1fr auto;align-items:start;color:#0d1012}
 .mp-condition div {grid-row:1;grid-column:1/-1;width:min(22.36vw,100%)}
 .mp-condition p {margin-top:clamp(16px,1.66667vw,32px)}
-.mp-condition > span {grid-row:1;grid-column:2;padding-top:.7vw;color:var(--ink)}
+.mp-condition > span {grid-row:1;grid-column:2;color:var(--ink)}
+@media(min-width:761px) {
+  .mp-condition :is(h3,span) {margin-top:calc(clamp(8px,1vw,15px) - var(--x-top))}
+}
 .mp-condition-2 {grid-column:8/-1;grid-row:3}
 .mp-condition-3 {grid-column:10/-1;grid-row:4}
 .mp-condition-3 h3 {padding-right:30px}
 .mp-photo:nth-of-type(2) {grid-column:4/8;grid-row:4}
 .mp-photo:nth-of-type(2) .mp-photo-frame {aspect-ratio:1}
-.mp-photo:nth-of-type(2) img {object-position:center}
 .mp-photo:nth-of-type(2),.mp-condition-3 {margin-top:4.16667vw}
 .mp-live .mp-photo img {height:112%;top:-6%}
+/* Leave room for parallax without clipping the studies or dimension lines. */
+:is(.project,.working) .mp-photo img,.sketch .mp-photo:first-of-type img {
+  object-fit:contain;
+  height:var(--sheet-height,100%);
+  top:var(--sheet-inset,0);
+}
+.mp-live .mp-photo {--sheet-height:90%;--sheet-inset:5%}
 .mp-live .mp-condition > span {color:var(--graphite);transition:color .6s}
 .mp-live .mp-condition.active > span {color:var(--ink)}
 
@@ -106,9 +116,13 @@
 .mp-work-inner .mp-label {margin:0 var(--gutter) var(--head-gap)}
 .mp-rows li {position:relative}
 .mp-expanded {display:grid;grid-template-columns:2fr 1fr;gap:var(--gap);align-items:start;padding:2.77778vw var(--gutter)}
-.mp-expanded h3 {font:var(--heading);display:flex;align-items:center;gap:2.77778vw;min-width:0}
+.mp-expanded h3 {font:var(--heading);display:flex;align-items:flex-start;gap:2.77778vw;min-width:0}
+.mp-expanded h3 .form {margin-top:calc(.5lh - 6px)}
 .mp-expanded h3 > span:last-child {text-wrap:balance}
 .mp-expanded p {max-width:27.375em}
+@media(min-width:761px) {
+  .mp-expanded > :is(h3,p) {margin-top:var(--heading-offset)}
+}
 .mp-small,.mp-choose,.mp-guide {display:none}
 .mp-live .mp-work-inner {padding:var(--head-gap) 0 0}
 .mp-live .mp-rows li {height:calc(var(--step) + var(--open,0)*var(--extra))}
@@ -193,7 +207,8 @@
 .mp-limits h2 {grid-column:6/-1}
 .mp-limits > div {grid-column:1/-1;display:grid;grid-template-columns:var(--columns);column-gap:var(--gap)}
 .mp-limits > div+div {margin-top:2.22222vw}
-.mp-limits h3 {grid-column:3/6;display:flex;gap:12px;align-items:flex-start;font:var(--body)}
+.mp-limits h3 {grid-column:3/6;display:flex;gap:16px;align-items:flex-start;font:var(--body);width:fit-content}
+.mp-limits h3 .form {margin-top:calc(.5lh - 6px)}
 .mp-limits p {grid-column:6/-1;max-width:25.5em}
 .mp-live .mp-limits {padding-block:0;row-gap:min(8.33vw,14svh)}
 .mp-date {padding-block:var(--mp-pad);align-items:start;color:#0d1012;background:white}
@@ -261,7 +276,6 @@
   .mp-summary {margin:36px var(--gutter) 0;gap:24px}
   .mp-summary > div {grid-template-columns:1fr;gap:8px;max-width:28em}
   .mp-summary dt {color:var(--graphite);font:var(--caption);letter-spacing:var(--caption-tracking)}
-  .mp-plan {height:76vw}
   .mp-conditions {display:flex;flex-direction:column;gap:48px}
   .mp-conditions h2 {margin-bottom:0}
   .mp-photo,.mp-condition {width:100%}
@@ -275,7 +289,6 @@
   .mp-expanded,.mp-live .mp-expanded {grid-template-columns:1fr;align-content:start;gap:16px;padding:20px var(--gutter)}
   .mp-expanded h3 {font:var(--h28);gap:10px}
   .mp-expanded h3 span:last-child {max-width:15em;min-width:0;overflow-wrap:anywhere}
-  .mp-expanded h3 .form {width:16px;height:16px}
   .mp-expanded p {max-width:34em}
   .mp-live .mp-choose[aria-expanded="false"] {left:7%;width:86%}
   .mp-live .mp-small {font:var(--small);letter-spacing:-.025em;gap:10px;left:11%;width:78%}
@@ -297,7 +310,7 @@
   .mp-live .mp-stack article {margin:0}
   .mp-limits,.mp-live .mp-limits {row-gap:56px}
   .mp-limits h2,.mp-limits :is(h3,p),.mp-date :is(h2,p) {grid-column:1/-1}
-  .mp-limits p {padding-left:32px;margin-top:16px}
+  .mp-limits p {padding-left:28px;margin-top:16px}
   .mp-date h2 {margin-bottom:40px}
   .mp-date p:last-child {margin-top:32px}
 }
