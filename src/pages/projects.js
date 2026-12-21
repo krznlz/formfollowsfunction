@@ -527,7 +527,8 @@ module.exports = ({htmlWebpackPlugin}) => {
 <meta name="theme-color" content="${dark?'#181916':'#ffffff'}">
 <meta name="description" content="${p?p.title+' · '+p.city:'Градостроительство, архитектура и инженерные сети. Портфолио проектного бюро ФЗ.'}">
 <title>${p?p.title+' — '+p.city+' — ':''}Проекты — ФЗ</title>
-<link rel="icon" href="${require('../assets/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${require('../assets/favicon.png')}" type="image/png" sizes="64x64">
+<link rel="icon" href="${require('../assets/favicon.svg?v=2')}" type="image/svg+xml" sizes="any">
 <link rel="preload" href="${require('../assets/fonts/onest-medium.woff')}" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="${require('../assets/fonts/onest-semibold.woff')}" as="font" type="font/woff" crossorigin>
 </head>

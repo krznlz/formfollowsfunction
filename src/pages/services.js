@@ -117,7 +117,8 @@ module.exports = ({ htmlWebpackPlugin }) => {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${service ? service.when : overview.intro[0]}">
   <title>${service ? service.name : 'Услуги'} — ФЗ</title>
-  <link rel="icon" href="${require('../assets/favicon.svg')}" type="image/svg+xml">
+  <link rel="icon" href="${require('../assets/favicon.png')}" type="image/png" sizes="64x64">
+  <link rel="icon" href="${require('../assets/favicon.svg?v=2')}" type="image/svg+xml" sizes="any">
   <link rel="preload" href="${require('../assets/fonts/onest-medium.woff')}" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="${require('../assets/fonts/onest-semibold.woff')}" as="font" type="font/woff" crossorigin>
 </head>

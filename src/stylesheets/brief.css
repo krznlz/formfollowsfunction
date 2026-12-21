@@ -49,6 +49,7 @@
 }
 .br-button:is(:hover,:focus-visible)::before {transform:rotate(180deg)}
 .br-page .br-switch,.br-page .br-links {background:var(--graphite);color:white}
+.br-switch-short {display:none}
 .br-page .br-switch:is(:hover,:focus-visible) {background:var(--text);color:var(--surface)}
 .br-page .br-button:active {transform:scale(.97)}
 .br-intro {padding-block:calc(64px + var(--extra)) 48px}
@@ -242,6 +243,8 @@
   .br-question h2 {font:var(--h28)}
   .br-header {height:64px}
   .br-page .br-switch {padding-inline:10px; min-height:40px}
+  .br-switch-full {display:none}
+  .br-switch-short {display:inline}
   .br-logo .brand-sign {width:56px; height:28px}
   .br-intro {padding-block:28px 32px}
   .br-grid {grid-template-columns:1fr; gap:20px; position:relative}
@@ -262,7 +265,7 @@
   .br-fields > label:nth-child(3) {margin:0}
   .br-materials {gap:20px}
   .br-materials .br-button {gap:12px}
-  .br-next {width:calc(100% - 12px)}
+  .br-page .br-next {width:calc(100% - 12px); min-width:max-content; margin-left:12px}
   .br-final .br-body {gap:48px}
   .br-done h2 {font:var(--h64)}
   .br-done h3 {margin:48px 0 24px}

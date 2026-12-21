@@ -10,7 +10,7 @@
 
 ## Где вносить изменения
 
-- Меняй исходники в `src/` и настройки в `config/`. Файлы в `docs/` получай командой `npm run build`. Для сайта в подпапке `/main_project/` сохраняй относительные пути и прямые ссылки на страницы.
+- Меняй исходники в `src/` и настройки в `config/`. Файлы в `docs/` получай командой `npm run build`. Для сайта в подпапке `/formfollowsfunction/` сохраняй относительные пути и прямые ссылки на страницы.
 - Смотри точки входа в `config/webpack.common.js`, регистрацию HTML и привязку скриптов в `config/webpack.pages.js`. Режимы разработки и публикации задают `webpack.dev.js` и `webpack.prod.js`.
 - Основные шаблоны находятся в `src/index.html`, `src/team.html`, `src/architect.html`. Общий подвал — `src/footer.html`. Меню также есть в шаблонах услуг и проектов. После изменения проверь все варианты шапки.
 - Услуги собираются из `src/pages/catalogue.json`, `services.js` и `service-detail.js`. Для портфолио используй `src/pages/projects.js`, `project-list.json`, `portfolio.json` и `image-sizes.json`. Сохраняй соответствие идентификаторов, файлов и размеров. Схемы Улан-Удэ формируются в `config/selenga-maps.js` и `config/selenga-drawing.js`.

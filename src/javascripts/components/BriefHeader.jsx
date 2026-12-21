@@ -51,7 +51,12 @@ export default function BriefHeader({ contacts, onSwitch, onClose }) {
         <span className="brand-sign" aria-hidden="true" />
       </button>
       <BriefButton className="br-switch" onClick={onSwitch}>
-        {contacts ? 'Вернуться к брифу' : 'Связаться без брифа'}
+        {contacts ? 'Вернуться к брифу' : (
+          <>
+            <span className="br-switch-full">Связаться без брифа</span>
+            <span className="br-switch-short">Без брифа</span>
+          </>
+        )}
       </BriefButton>
     </div>
   )

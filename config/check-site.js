@@ -6,7 +6,7 @@ const { services } = require('../src/pages/catalogue.json')
 const projects = require('../src/pages/project-list.json')
 
 const root = path.resolve(__dirname, '../docs')
-const base = new URL('https://krznlz.github.io/main_project/')
+const base = new URL('https://krznlz.github.io/formfollowsfunction/')
 const pages = ['index', 'team', 'architect', 'brief', 'services', 'projects',
   ...services.map(item => item.id), ...projects.map(item => item.id)]
 const ids = new Map()

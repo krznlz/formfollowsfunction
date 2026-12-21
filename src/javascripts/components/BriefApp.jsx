@@ -125,6 +125,7 @@ export default function BriefApp({ onClose }) {
   const [contacts, setContacts] = useState(false)
   const page = useRef(null)
   const first = step === 1
+  const last = step === questions.length
   const question = questions[step - 1]
 
   useLayoutEffect(() => {
@@ -146,8 +147,8 @@ export default function BriefApp({ onClose }) {
   }
 
   function next() {
-    if (step < questions.length) setStep(step + 1)
-    else setDone(true)
+    if (last) setDone(true)
+    else setStep(step + 1)
   }
 
   const close = <button className="br-close" type="button" onClick={onClose} aria-label="Закрыть бриф" />
@@ -194,12 +195,14 @@ export default function BriefApp({ onClose }) {
                   aria-labelledby="br-title" placeholder={question.hint} />
               )}
               {step === 5 && <Materials field={field('links')} files={files} setFiles={setFiles} />}
-              {step === 6 && <Contacts field={field} />}
+              {last && <Contacts field={field} />}
             </section>
             <div className="br-actions">
               {!first && <button type="button" className="br-back" onClick={() => setStep(step - 1)}>Назад</button>}
               <span role="status">шаг {step} из {questions.length}</span>
-              <BriefButton className="br-next" onClick={next}>Далее</BriefButton>
+              <BriefButton className="br-next" onClick={next}>
+                {last ? 'Отправить бриф' : 'Далее'}
+              </BriefButton>
             </div>
           </div>
         </div>

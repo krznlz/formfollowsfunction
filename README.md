@@ -1,14 +1,14 @@
 # ФЗ — Форма следует за функцией
 
-[Открыть сайт](https://krznlz.github.io/main_project/) · [Пройти бриф на React](https://krznlz.github.io/main_project/brief.html) · [Макеты и компоненты в Figma](https://www.figma.com/design/jRwPH55l27gwuTJOdLr38I/) · [Правила работы с кодом](AGENTS.md)
+[Открыть сайт](https://krznlz.github.io/formfollowsfunction/) · [Пройти бриф на React](https://krznlz.github.io/formfollowsfunction/brief.html) · [Макеты и компоненты в Figma](https://www.figma.com/design/jRwPH55l27gwuTJOdLr38I/) · [Правила работы с кодом](AGENTS.md)
 
 | Раздел | Содержание |
 | --- | --- |
-| [Главная](https://krznlz.github.io/main_project/index.html) | Направления работы, этапы проектирования, география, интерактивная прогулка |
-| [Услуги](https://krznlz.github.io/main_project/services.html) | [Мастер-план](https://krznlz.github.io/main_project/master-plan.html), [эскизная](https://krznlz.github.io/main_project/sketch.html), [проектная](https://krznlz.github.io/main_project/project.html) и [рабочая документация](https://krznlz.github.io/main_project/working.html) |
-| [Проекты](https://krznlz.github.io/main_project/projects.html) | 11 карточек, фильтры по направлениям, плитка и список, [портфолио в PDF](https://krznlz.github.io/main_project/FZ-portfolio.pdf) |
-| [Команда](https://krznlz.github.io/main_project/team.html) | Специалисты бюро и [пример профиля главного архитектора](https://krznlz.github.io/main_project/architect.html) |
-| [Бриф](https://krznlz.github.io/main_project/brief.html) | Пошаговая форма, экран завершения и контакты |
+| [Главная](https://krznlz.github.io/formfollowsfunction/index.html) | Направления работы, этапы проектирования, география, интерактивная прогулка |
+| [Услуги](https://krznlz.github.io/formfollowsfunction/services.html) | [Мастер-план](https://krznlz.github.io/formfollowsfunction/master-plan.html), [эскизная](https://krznlz.github.io/formfollowsfunction/sketch.html), [проектная](https://krznlz.github.io/formfollowsfunction/project.html) и [рабочая документация](https://krznlz.github.io/formfollowsfunction/working.html) |
+| [Проекты](https://krznlz.github.io/formfollowsfunction/projects.html) | 11 карточек, фильтры по направлениям, плитка и список, [портфолио в PDF](https://krznlz.github.io/formfollowsfunction/FZ-portfolio.pdf) |
+| [Команда](https://krznlz.github.io/formfollowsfunction/team.html) | Специалисты бюро и [пример профиля главного архитектора](https://krznlz.github.io/formfollowsfunction/architect.html) |
+| [Бриф](https://krznlz.github.io/formfollowsfunction/brief.html) | Пошаговая форма, экран завершения и контакты |
 
 ## Интерактивный компонент на React
 
